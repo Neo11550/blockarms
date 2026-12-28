@@ -2,6 +2,7 @@ package com.blockarms.test;
 
 import com.blockarms.Combat;
 import com.blockarms.ModEffects;
+import com.blockarms.ModItems;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -10,6 +11,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 
 import net.minecraft.client.CameraType;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.phys.Vec3;
@@ -32,6 +34,8 @@ public class BlockArmsClientTest implements FabricClientGameTest {
 			server.runCommand("execute at @p run summon minecraft:enderman ~ ~ ~5 {NoAI:1b}");
 			context.waitTicks(60);
 			context.takeScreenshot("1-enderman-screen");
+			context.waitTicks(7);
+			context.takeScreenshot("1b-enderman-screen-later");
 			server.runCommand("kill @e[type=minecraft:enderman]");
 
 			server.runCommand("execute at @p run summon minecraft:husk ~-2 ~ ~7 {NoAI:1b}");
@@ -64,14 +68,33 @@ public class BlockArmsClientTest implements FabricClientGameTest {
 			context.getInput().holdMouse(0);
 			context.waitTicks(3);
 			context.takeScreenshot("3-shooting");
-			context.waitTicks(10);
+			String client = context.computeOnClient(c -> "keyDown=" + c.options.keyAttack.isDown()
+					+ " grabbed=" + c.mouseHandler.isMouseGrabbed());
 			context.getInput().releaseMouse(0);
-			context.waitTicks(10);
+			context.waitTicks(4);
+			context.takeScreenshot("3b-blood");
 			server.runOnServer(s -> {
-				if (mobs(s).stream().anyMatch(mob -> mob.getHealth() >= mob.getMaxHealth())) {
-					throw new AssertionError("Left click did not damage the husk");
+				var player = s.getPlayerList().getPlayers().get(0);
+				Mob husk = mobs(s).stream().filter(mob -> mob.getType() == EntityTypes.HUSK).findFirst().orElse(null);
+
+				if (husk != null && husk.getHealth() >= husk.getMaxHealth()) {
+					throw new AssertionError("Left click did not damage the husk. " + client + " loaded="
+							+ player.getMainHandItem().get(ModItems.LOADED) + " item=" + player.getMainHandItem()
+							+ " look=" + player.getYRot() + "/" + player.getXRot() + " player=" + player.position()
+							+ " husk=" + husk.position());
+				}
+
+				if (husk != null && !husk.hasEffect(ModEffects.BLEEDING)) {
+					throw new AssertionError("Shot husk is not bleeding");
 				}
 			});
+			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 30");
+			context.waitTicks(30);
+			context.takeScreenshot("3c-blood-on-ground");
+			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 5");
+			server.runCommand("effect give @a blockarms:bleeding 3");
+			context.waitTicks(8);
+			context.takeScreenshot("3d-bleeding-player");
 			server.runCommand("kill @e[type=!minecraft:player]");
 			context.waitTicks(30);
 

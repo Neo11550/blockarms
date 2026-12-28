@@ -27,10 +27,11 @@ The ready-built jar is on this repository's Releases page.
 
 ## SCRAMBLE helmet
 - All-black design. Nothing is drawn over your view unless it is needed.
-- Endermen do not get angry when you look at them. An animated computer window floats over each face.
+- Endermen do not get angry when you look at them. A solid black, constantly shifting computer screen floats over each face.
 - Mobs that are after you appear in a bar at the top of the screen, in their own colour, with direction and distance.
 
 ## Damage
+- Hits draw blood. Wounds bleed for 8 seconds, leaving splats on the ground and draining health. Skeletons, golems and slimes do not bleed.
 - Bullets get through armour. Each gun has its own damage and armour piercing (see its tooltip).
 - Head: 90% kill, 10% knock out for 20 seconds (you can look around but not move or fight). Bosses take double damage instead.
 - Arm: less damage, and your aim and gun shake for 15 seconds (mobs hit weaker).

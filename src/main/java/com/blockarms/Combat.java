@@ -44,11 +44,7 @@ public final class Combat {
 		}
 
 		AABB box = target.getBoundingBox();
-		Vec3 start = from.subtract(motion);
-		Vec3 end = from.add(motion.scale(2.0));
-		Vec3 point = box.inflate(0.05).clip(start, end)
-				.or(() -> box.inflate(0.4).clip(start, end))
-				.orElse(from);
+		Vec3 point = hitPoint(target, from, motion);
 
 		double height = (point.y - box.minY) / box.getYsize();
 		double yaw = Math.toRadians(target.yBodyRot);
@@ -83,6 +79,36 @@ public final class Combat {
 		return height < 0.35 ? Part.LEG : Part.BODY;
 	}
 
+	private static Vec3 hitPoint(LivingEntity target, Vec3 from, Vec3 motion) {
+		AABB box = target.getBoundingBox();
+		Vec3 start = from.subtract(motion);
+		Vec3 end = from.add(motion.scale(2.0));
+		return box.inflate(0.05).clip(start, end)
+				.or(() -> box.inflate(0.4).clip(start, end))
+				.orElse(from);
+	}
+
+	/** Damages the target and, if it has blood, sprays it and leaves it bleeding. */
+	private static boolean wound(ServerLevel level, DamageSource source, LivingEntity living, float damage,
+			Vec3 point, Vec3 motion, int drops) {
+		if (!living.hurtServer(level, source, damage)) {
+			return false;
+		}
+
+		if (Blood.bleeds(living)) {
+			Blood.spray(level, point, motion, drops);
+
+			if (living.isAlive() && !living.hasEffect(ModEffects.KNOCKED_OUT)) {
+				MobEffectInstance old = living.getEffect(ModEffects.BLEEDING);
+				// Pellets from one blast count as one wound.
+				int strength = old == null ? 0 : old.getDuration() > 150 ? old.getAmplifier() : Math.min(2, old.getAmplifier() + 1);
+				living.addEffect(new MobEffectInstance(ModEffects.BLEEDING, 160, strength));
+			}
+		}
+
+		return true;
+	}
+
 	static void hit(ServerLevel level, Entity bullet, @Nullable Entity shooter, Entity target, Vec3 from, Vec3 motion,
 			float damage, float penetration) {
 		DamageSource source = new DamageSource(
@@ -104,12 +130,13 @@ public final class Combat {
 		float armour = Math.min(20, living.getArmorValue());
 		float through = damage * (1.0F - armour / 20.0F * 0.5F * (1.0F - penetration));
 		Part part = part(living, from, motion);
+		Vec3 point = hitPoint(living, from, motion);
 
 		switch (part) {
-			case HEAD -> headShot(level, source, shooter, living, through);
-			case BODY -> living.hurtServer(level, source, through);
+			case HEAD -> headShot(level, source, shooter, living, through, point, motion);
+			case BODY -> wound(level, source, living, through, point, motion, 14);
 			case ARM -> {
-				if (living.hurtServer(level, source, through * 0.6F) && living.isAlive()) {
+				if (wound(level, source, living, through * 0.6F, point, motion, 10) && living.isAlive()) {
 					living.addEffect(living instanceof Player
 							? new MobEffectInstance(ModEffects.ARM_WOUND, 300)
 							: new MobEffectInstance(MobEffects.WEAKNESS, 300));
@@ -117,7 +144,7 @@ public final class Combat {
 				}
 			}
 			case LEG -> {
-				if (living.hurtServer(level, source, through * 0.7F) && living.isAlive()) {
+				if (wound(level, source, living, through * 0.7F, point, motion, 10) && living.isAlive()) {
 					living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 200, 2));
 					tell(shooter, "message.blockarms.leg");
 				}
@@ -125,17 +152,18 @@ public final class Combat {
 		}
 	}
 
-	private static void headShot(ServerLevel level, DamageSource source, @Nullable Entity shooter, LivingEntity living, float through) {
+	private static void headShot(ServerLevel level, DamageSource source, @Nullable Entity shooter, LivingEntity living, float through,
+			Vec3 point, Vec3 motion) {
 		if (BOSSES.contains(BuiltInRegistries.ENTITY_TYPE.getKey(living.getType()).getPath())) {
-			living.hurtServer(level, source, through * 2.0F);
+			wound(level, source, living, through * 2.0F, point, motion, 20);
 			return;
 		}
 
 		if (level.getRandom().nextFloat() < 0.9F) {
-			if (living.hurtServer(level, source, 10000.0F)) {
+			if (wound(level, source, living, 10000.0F, point, motion, 40)) {
 				tell(shooter, "message.blockarms.headshot");
 			}
-		} else if (living.hurtServer(level, source, 0.5F) && living.isAlive()) {
+		} else if (wound(level, source, living, 0.5F, point, motion, 24) && living.isAlive()) {
 			knockOut(living);
 			tell(shooter, "message.blockarms.knockout");
 		}
@@ -145,6 +173,8 @@ public final class Combat {
 	public static void knockOut(LivingEntity living) {
 		living.setHealth(Math.max(1.0F, Math.min(living.getHealth(), 4.0F)));
 		living.stopRiding();
+		// Someone knocked out must not then bleed to death on the floor.
+		living.removeEffect(ModEffects.BLEEDING);
 		living.stopUsingItem();
 
 		if (living instanceof Mob mob) {

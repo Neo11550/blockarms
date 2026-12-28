@@ -3,6 +3,8 @@ package com.blockarms.client;
 import com.blockarms.ModEntities;
 import com.blockarms.ModItems;
 
+import com.blockarms.ModParticles;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -19,6 +21,8 @@ public class BlockArmsClient implements ClientModInitializer {
 		GunInput.initialize();
 		ThreatHud.initialize();
 		WoundSway.initialize();
+		BleedHud.initialize();
+		ParticleProviderRegistry.getInstance().register(ModParticles.BLOOD, BloodParticle.Provider::new);
 		EntityRendererRegistry.register(ModEntities.BULLET, ThrownItemRenderer::new);
 		ArmorRenderer.register(new ScrambleHelmetRenderer(), ModItems.SCRAMBLE_HELMET);
 

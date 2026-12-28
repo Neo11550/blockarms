@@ -68,35 +68,6 @@ final class Boxes {
 				.setNormal(pose, nx, ny, nz);
 	}
 
-	/** A yellow line around a rectangle on the front plane, fading out to nothing. */
-	static void fadingFrame(PoseStack poseStack, SubmitNodeCollector collector,
-			float x1, float y1, float x2, float y2, float z, float width) {
-		int solid = 0x99FFD83D;
-		int clear = 0x00FFD83D;
-		float a = x1 / 16, b = y1 / 16, c = x2 / 16, d = y2 / 16, k = z / 16, w = width / 16;
-
-		collector.submitCustomGeometry(poseStack, RenderTypes.debugFilledBox(), (pose, buffer) -> {
-			// Top, right, bottom, left: inner edge solid, outer edge transparent.
-			strip(pose, buffer, k, a, b, c, b, c + w, b - w, a - w, b - w, solid, clear);
-			strip(pose, buffer, k, c, b, c, d, c + w, d + w, c + w, b - w, solid, clear);
-			strip(pose, buffer, k, c, d, a, d, a - w, d + w, c + w, d + w, solid, clear);
-			strip(pose, buffer, k, a, d, a, b, a - w, b - w, a - w, d + w, solid, clear);
-		});
-	}
-
-	private static void strip(PoseStack.Pose pose, VertexConsumer buffer, float z,
-			float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, int inner, int outer) {
-		buffer.addVertex(pose, ax, ay, z).setColor(inner);
-		buffer.addVertex(pose, bx, by, z).setColor(inner);
-		buffer.addVertex(pose, cx, cy, z).setColor(outer);
-		buffer.addVertex(pose, dx, dy, z).setColor(outer);
-
-		buffer.addVertex(pose, dx, dy, z).setColor(outer);
-		buffer.addVertex(pose, cx, cy, z).setColor(outer);
-		buffer.addVertex(pose, bx, by, z).setColor(inner);
-		buffer.addVertex(pose, ax, ay, z).setColor(inner);
-	}
-
 	private Boxes() {
 	}
 }

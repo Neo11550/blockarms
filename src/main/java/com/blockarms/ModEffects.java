@@ -9,6 +9,8 @@ import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
@@ -31,6 +33,34 @@ public final class ModEffects {
 
 	public static final Holder<MobEffect> ARM_WOUND = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
 			BlockArms.id("arm_wound"), new ArmWound());
+
+	public static final Holder<MobEffect> BLEEDING = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
+			BlockArms.id("bleeding"), new Bleeding());
+
+	private static class Bleeding extends MobEffect {
+		Bleeding() {
+			super(MobEffectCategory.HARMFUL, 0x8A0303);
+		}
+
+		@Override
+		public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+			return duration % 5 == 0;
+		}
+
+		@Override
+		public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
+			Blood.drip(level, entity, 1 + amplifier);
+			MobEffectInstance self = entity.getEffect(BLEEDING);
+
+			// Lose a little health every two seconds, more for repeated wounds.
+			if (self != null && self.getDuration() % 40 == 0) {
+				entity.hurtServer(level, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE)
+						.get(BlockArms.id("bleeding")).orElseThrow()), 1.0F + amplifier * 0.5F);
+			}
+
+			return true;
+		}
+	}
 
 	private static class KnockedOut extends MobEffect {
 		KnockedOut() {

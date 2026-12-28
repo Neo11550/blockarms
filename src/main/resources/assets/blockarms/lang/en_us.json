@@ -52,5 +52,7 @@
  "message.blockarms.headshot": "Headshot!",
  "message.blockarms.knockout": "Knocked out!",
  "message.blockarms.arm": "Arm hit",
- "message.blockarms.leg": "Leg hit"
+ "message.blockarms.leg": "Leg hit",
+ "effect.blockarms.bleeding": "Bleeding",
+ "death.attack.blockarms.bleeding": "%1$s bled out"
 }

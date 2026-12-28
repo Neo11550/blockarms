@@ -22,15 +22,8 @@ import net.minecraft.world.entity.EquipmentSlot;
  * Only a player wearing the helmet sees it.
  */
 class EnderCensorLayer<S extends EntityRenderState, M extends EntityModel<S>> extends RenderLayer<S, M> {
-	private static final int BLACK = 0xFF03060A;
-	private static final int PANEL = 0xFF0B141D;
-	private static final int BAR = 0xFF1C2A36;
-	private static final int YELLOW = 0xFFFFD83D;
-	private static final int DIM = 0xFF7A6A22;
-	private static final int GREEN = 0xFF4CFF8A;
-	private static final int RED = 0xFFFF4B4B;
-	private static final String[] STATUS = {"SCANNING", "FACE FOUND", "BLOCKING", "FACE HIDDEN", "SAFE"};
-	private static final String HEX = "0123456789ABCDEF";
+	private static final int BLACK = 0xFF000000;
+	private static final int EDGE = 0xFF2A2D33;
 
 	EnderCensorLayer(RenderLayerParent<S, M> parent) {
 		super(parent);
@@ -72,61 +65,51 @@ class EnderCensorLayer<S extends EntityRenderState, M extends EntityModel<S>> ex
 		float size = 0.75F * (distance - lift) / distance;
 		screen.scale(size, size, size);
 
-		drawWindow(screen, collector, (int) state.ageInTicks);
+		drawScreen(screen, collector, state.ageInTicks);
 	}
 
-	/** Units are 1/16 block. -y is up, smaller z is closer to the viewer. */
-	private static void drawWindow(PoseStack screen, SubmitNodeCollector collector, int tick) {
-		Boxes.box(screen, collector, Boxes.FULL_BRIGHT, BLACK, -8.0F, -7.0F, 0.0F, 8.0F, 7.0F, 0.5F);
-		Boxes.fadingFrame(screen, collector, -8.0F, -7.0F, 8.0F, 7.0F, -0.02F, 1.2F);
-
+	/**
+	 * Solid black windows that never stop moving. The big one always stays over the face;
+	 * smaller ones jump around it. Units are 1/16 block, -y is up, smaller z is closer.
+	 */
+	private static void drawScreen(PoseStack screen, SubmitNodeCollector collector, float age) {
 		List<Boxes.Rect> rects = new ArrayList<>();
 
-		// Border and title bar.
-		rects.add(new Boxes.Rect(-8.0F, -7.0F, 8.0F, -6.7F, -0.1F, YELLOW));
-		rects.add(new Boxes.Rect(-8.0F, 6.7F, 8.0F, 7.0F, -0.1F, YELLOW));
-		rects.add(new Boxes.Rect(-8.0F, -6.7F, -7.7F, 6.7F, -0.1F, YELLOW));
-		rects.add(new Boxes.Rect(7.7F, -6.7F, 8.0F, 6.7F, -0.1F, YELLOW));
-		rects.add(new Boxes.Rect(-7.7F, -6.7F, 7.7F, -4.3F, -0.1F, BAR));
-		PixelFont.text(rects, "SCRAMBLE", -7.0F, -6.3F, 0.32F, -0.2F, YELLOW);
+		window(rects, wander(age, 0, 5, 1.2F), wander(age, 1, 4, 1.0F), 16.0F, 14.0F, 0.0F);
 
-		if (tick / 8 % 2 == 0) {
-			rects.add(new Boxes.Rect(5.8F, -6.1F, 6.9F, -5.0F, -0.2F, RED));
-		}
-
-		// Status message, changes every 1.2 seconds.
-		String status = STATUS[tick / 24 % STATUS.length];
-		PixelFont.text(rects, status, -PixelFont.width(status, 0.32F) / 2, -3.6F, 0.32F, -0.2F, GREEN);
-
-		// Scrolling data readout.
-		rects.add(new Boxes.Rect(-7.0F, -1.4F, 1.0F, 3.6F, -0.1F, PANEL));
-
-		for (int row = 0; row < 3; row++) {
-			StringBuilder line = new StringBuilder();
-			int seed = (tick / 3 + row) * 0x5E37 + 0x1F3;
-
-			for (int i = 0; i < 6; i++) {
-				line.append(HEX.charAt((seed >> (i * 2) ^ seed >> (i + 7)) & 15));
-			}
-
-			PixelFont.text(rects, line.toString(), -6.5F, -1.0F + row * 1.5F, 0.24F, -0.2F, row == 2 ? GREEN : DIM);
-		}
-
-		// Jumping signal bars.
 		for (int i = 0; i < 6; i++) {
-			float height = 0.6F + Math.floorMod((tick / 2 + i * 7) * 13, 44) / 10.0F;
-			rects.add(new Boxes.Rect(1.8F + i, 3.6F - height, 2.4F + i, 3.6F, -0.2F, YELLOW));
+			int speed = 5 + i % 4;
+			float x = wander(age, 10 + i, speed, 9.0F);
+			float y = wander(age, 20 + i, speed, 8.0F);
+			float width = 7.0F + wander(age, 30 + i, speed + 2, 3.0F);
+			float height = 5.0F + wander(age, 40 + i, speed + 1, 2.0F);
+			window(rects, x, y, width, height, -0.1F * (i + 1));
 		}
-
-		// Loading bar.
-		float progress = (tick % 40) / 39.0F;
-		rects.add(new Boxes.Rect(-7.0F, 4.6F, 7.0F, 5.8F, -0.1F, BAR));
-		rects.add(new Boxes.Rect(-7.0F, 4.6F, -7.0F + 14.0F * progress, 5.8F, -0.2F, GREEN));
-
-		// Scan line sweeping down the window.
-		float scan = -4.1F + (tick % 30) * 0.35F;
-		rects.add(new Boxes.Rect(-7.7F, scan, 7.7F, scan + 0.2F, -0.3F, DIM));
 
 		Boxes.rects(screen, collector, rects);
+	}
+
+	private static void window(List<Boxes.Rect> rects, float x, float y, float width, float height, float z) {
+		float left = x - width / 2;
+		float top = y - height / 2;
+		rects.add(new Boxes.Rect(left, top, left + width, top + height, z, BLACK));
+		// A thin title bar and two "buttons" make it read as a computer window.
+		rects.add(new Boxes.Rect(left + 0.3F, top + 1.1F, left + width - 0.3F, top + 1.35F, z - 0.02F, EDGE));
+		rects.add(new Boxes.Rect(left + width - 1.2F, top + 0.3F, left + width - 0.5F, top + 0.9F, z - 0.02F, EDGE));
+		rects.add(new Boxes.Rect(left + width - 2.3F, top + 0.3F, left + width - 1.6F, top + 0.9F, z - 0.02F, EDGE));
+	}
+
+	/** A value between -range and range that slides to a new random spot every few ticks. */
+	private static float wander(float age, int seed, int ticks, float range) {
+		int step = (int) (age / ticks);
+		float blend = Math.min(1.0F, (age / ticks - step) * 2.0F);
+		float from = noise(seed, step);
+		return (from + (noise(seed, step + 1) - from) * blend) * range;
+	}
+
+	private static float noise(int seed, int step) {
+		int hash = (seed * 374761393 + step * 668265263) ^ 0x5F3759DF;
+		hash = (hash ^ (hash >>> 13)) * 1274126177;
+		return ((hash >>> 8) & 1023) / 511.5F - 1.0F;
 	}
 }

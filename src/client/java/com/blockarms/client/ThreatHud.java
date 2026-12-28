@@ -100,7 +100,7 @@ final class ThreatHud {
 
 			graphics.fill(x, 2, x + tag.width(), 16, 0xFF8A8F98);
 			graphics.fill(x + 1, 3, x + tag.width() - 1, 15, 0xFF000000 | tag.colour());
-			graphics.text(font, tag.text(), x + 4, 5, light ? 0xFF101010 : 0xFFFFFFFF);
+			graphics.text(font, tag.text(), x + 4, 5, light ? 0xFF101010 : 0xFFFFFFFF, !light);
 			x += tag.width() + 3;
 		}
 	}
