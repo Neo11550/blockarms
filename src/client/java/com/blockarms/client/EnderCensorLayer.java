@@ -5,7 +5,7 @@ import java.util.List;
 
 import com.blockarms.ModItems;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import net.minecraft.client.Minecraft;
@@ -62,9 +62,10 @@ class EnderCensorLayer<S extends EntityRenderState, M extends EntityModel<S>> ex
 
 		PoseStack screen = new PoseStack();
 		screen.translate(centre.x, centre.y, centre.z);
-		screen.mulPose(Axis.YP.rotation((float) Math.atan2(toCamera.x, toCamera.z)));
-		screen.mulPose(Axis.XP.rotation((float) -Math.asin(toCamera.y)));
-		screen.mulPose(Axis.XP.rotation((float) Math.PI));
+		screen.mulPose(new Matrix4f()
+				.rotateY((float) Math.atan2(toCamera.x, toCamera.z))
+				.rotateX((float) -Math.asin(toCamera.y))
+				.rotateX((float) Math.PI));
 
 		drawWindow(screen, collector, (int) state.ageInTicks);
 	}
