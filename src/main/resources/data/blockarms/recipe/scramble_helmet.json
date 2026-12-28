@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "E": "minecraft:ender_pearl",
+  "H": "minecraft:iron_helmet",
+  "R": "minecraft:redstone",
+  "T": "minecraft:tinted_glass",
+  "Y": "minecraft:yellow_dye",
+  "g": "minecraft:gold_nugget"
+ },
+ "pattern": [
+  "TgT",
+  "EHE",
+  "RYR"
+ ],
+ "result": {
+  "id": "blockarms:scramble_helmet"
+ }
+}

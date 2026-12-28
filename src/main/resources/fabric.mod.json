@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "blockarms",
+	"version": "${version}",
+	"name": "Block Arms",
+	"description": "23 blocky guns and the SCRAMBLE helmet that censors Enderman faces.",
+	"license": "MIT",
+	"icon": "assets/blockarms/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.blockarms.BlockArms"],
+		"client": ["com.blockarms.client.BlockArmsClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

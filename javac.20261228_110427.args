@@ -1,0 +1,16 @@
+-d
+/tmp/claude-0/jc
+src/main/java/com/blockarms/AmmoType.java
+src/main/java/com/blockarms/ScrambleMaterial.java
+src/main/java/com/blockarms/ModItems.java
+src/main/java/com/blockarms/ModSounds.java
+src/main/java/com/blockarms/BlockArms.java
+src/main/java/com/blockarms/GunItem.java
+src/main/java/com/blockarms/GunSpec.java
+src/client/java/com/blockarms/client/PixelFont.java
+src/client/java/com/blockarms/client/Boxes.java
+src/client/java/com/blockarms/client/ScrambleHelmetRenderer.java
+src/client/java/com/blockarms/client/EnderCensorLayer.java
+src/client/java/com/blockarms/client/BlockArmsClient.java
+-Xmaxerrs
+1000

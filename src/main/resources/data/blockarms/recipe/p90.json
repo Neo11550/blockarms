@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "K": "minecraft:black_dye",
+  "O": "minecraft:slime_ball",
+  "P": "blockarms:gun_parts"
+ },
+ "pattern": [
+  "KIP",
+  "IOK"
+ ],
+ "result": {
+  "id": "blockarms:p90"
+ }
+}

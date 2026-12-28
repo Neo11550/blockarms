@@ -1,0 +1,44 @@
+{
+ "shot_pistol": {
+  "subtitle": "subtitles.blockarms.shot_pistol",
+  "sounds": [
+   "blockarms:shot_pistol"
+  ]
+ },
+ "shot_smg": {
+  "subtitle": "subtitles.blockarms.shot_smg",
+  "sounds": [
+   "blockarms:shot_smg"
+  ]
+ },
+ "shot_rifle": {
+  "subtitle": "subtitles.blockarms.shot_rifle",
+  "sounds": [
+   "blockarms:shot_rifle"
+  ]
+ },
+ "shot_sniper": {
+  "subtitle": "subtitles.blockarms.shot_sniper",
+  "sounds": [
+   "blockarms:shot_sniper"
+  ]
+ },
+ "shot_shotgun": {
+  "subtitle": "subtitles.blockarms.shot_shotgun",
+  "sounds": [
+   "blockarms:shot_shotgun"
+  ]
+ },
+ "reload": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload"
+  ]
+ },
+ "empty": {
+  "subtitle": "subtitles.blockarms.empty",
+  "sounds": [
+   "blockarms:empty"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "K": "minecraft:black_dye",
+  "P": "blockarms:gun_parts",
+  "S": "minecraft:stick"
+ },
+ "pattern": [
+  "IIP",
+  "KSK"
+ ],
+ "result": {
+  "id": "blockarms:m4_carbine"
+ }
+}

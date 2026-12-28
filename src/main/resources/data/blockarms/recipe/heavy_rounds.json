@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  "minecraft:iron_ingot",
+  "minecraft:flint",
+  "minecraft:flint",
+  "minecraft:gold_ingot"
+ ],
+ "result": {
+  "id": "blockarms:heavy_rounds",
+  "count": 4
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "P": "blockarms:gun_parts",
+  "S": "minecraft:stick",
+  "W": "#minecraft:planks"
+ },
+ "pattern": [
+  "IIP",
+  "WSW"
+ ],
+ "result": {
+  "id": "blockarms:ak47"
+ }
+}

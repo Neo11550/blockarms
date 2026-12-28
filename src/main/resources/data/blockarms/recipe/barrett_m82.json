@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "A": "minecraft:amethyst_shard",
+  "B": "minecraft:iron_block",
+  "D": "minecraft:diamond",
+  "I": "minecraft:iron_ingot",
+  "P": "blockarms:gun_parts"
+ },
+ "pattern": [
+  "ADA",
+  "BIP"
+ ],
+ "result": {
+  "id": "blockarms:barrett_m82"
+ }
+}

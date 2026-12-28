@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "P": "blockarms:gun_parts",
+  "W": "#minecraft:planks"
+ },
+ "pattern": [
+  "IIP",
+  "W W"
+ ],
+ "result": {
+  "id": "blockarms:remington_870"
+ }
+}

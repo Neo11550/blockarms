@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "A": "minecraft:amethyst_shard",
+  "I": "minecraft:iron_ingot",
+  "K": "minecraft:black_dye",
+  "P": "blockarms:gun_parts"
+ },
+ "pattern": [
+  "KAK",
+  "IIP"
+ ],
+ "result": {
+  "id": "blockarms:hk_g36"
+ }
+}

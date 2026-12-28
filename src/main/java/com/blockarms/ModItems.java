@@ -1,0 +1,102 @@
+package com.blockarms;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+
+import com.mojang.serialization.Codec;
+
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.UseEffects;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.Equippable;
+
+public final class ModItems {
+	private static final List<Item> ALL = new ArrayList<>();
+
+	/** Rounds currently loaded in a gun. */
+	public static final DataComponentType<Integer> LOADED = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			BlockArms.id("loaded"),
+			DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+	public static final Item SMALL_ROUNDS = register("small_rounds", Item::new, new Item.Properties());
+	public static final Item RIFLE_ROUNDS = register("rifle_rounds", Item::new, new Item.Properties());
+	public static final Item HEAVY_ROUNDS = register("heavy_rounds", Item::new, new Item.Properties());
+	public static final Item SHOTGUN_SHELLS = register("shotgun_shells", Item::new, new Item.Properties());
+	public static final Item GUN_PARTS = register("gun_parts", Item::new, new Item.Properties());
+
+	public static final Item SCRAMBLE_HELMET = register("scramble_helmet", Item::new, new Item.Properties()
+			.humanoidArmor(ScrambleMaterial.INSTANCE, ArmorType.HELMET)
+			.durability(ArmorType.HELMET.getDurability(ScrambleMaterial.BASE_DURABILITY))
+			.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)
+					.setEquipSound(SoundEvents.ARMOR_EQUIP_NETHERITE)
+					.setAsset(ScrambleMaterial.ASSET)
+					.setCameraOverlay(BlockArms.id("misc/scramble_overlay"))
+					.build()));
+
+	public static final Item AK47 = gun("ak47", new GunSpec(6.0F, 2, true, 30, 50, 80.0, 2.2F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
+	public static final Item M16 = gun("m16", new GunSpec(5.0F, 2, true, 30, 46, 96.0, 1.2F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
+	public static final Item M4_CARBINE = gun("m4_carbine", new GunSpec(5.0F, 2, true, 30, 42, 80.0, 1.5F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
+	public static final Item AR15 = gun("ar15", new GunSpec(6.0F, 4, false, 30, 42, 96.0, 0.8F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
+	public static final Item GLOCK17 = gun("glock17", new GunSpec(4.0F, 4, false, 17, 24, 48.0, 2.0F, 1, AmmoType.SMALL, ModSounds.SHOT_PISTOL));
+	public static final Item DESERT_EAGLE = gun("desert_eagle", new GunSpec(10.0F, 10, false, 7, 32, 64.0, 2.5F, 1, AmmoType.SMALL, ModSounds.SHOT_SNIPER));
+	public static final Item UZI = gun("uzi", new GunSpec(3.0F, 1, true, 32, 36, 40.0, 5.0F, 1, AmmoType.SMALL, ModSounds.SHOT_SMG));
+	public static final Item MP5 = gun("mp5", new GunSpec(4.0F, 2, true, 30, 36, 48.0, 1.8F, 1, AmmoType.SMALL, ModSounds.SHOT_SMG));
+	public static final Item P90 = gun("p90", new GunSpec(3.0F, 1, true, 50, 52, 56.0, 2.2F, 1, AmmoType.SMALL, ModSounds.SHOT_SMG));
+	public static final Item BARRETT_M82 = gun("barrett_m82", new GunSpec(30.0F, 30, false, 10, 70, 160.0, 0.1F, 1, AmmoType.HEAVY, ModSounds.SHOT_SNIPER));
+	public static final Item REMINGTON_870 = gun("remington_870", new GunSpec(2.5F, 18, false, 6, 60, 32.0, 6.0F, 8, AmmoType.SHELL, ModSounds.SHOT_SHOTGUN));
+	public static final Item MOSSBERG_500 = gun("mossberg_500", new GunSpec(2.5F, 16, false, 6, 56, 32.0, 7.0F, 8, AmmoType.SHELL, ModSounds.SHOT_SHOTGUN));
+	public static final Item COLT_M1911 = gun("colt_m1911", new GunSpec(6.0F, 5, false, 7, 26, 48.0, 1.8F, 1, AmmoType.SMALL, ModSounds.SHOT_PISTOL));
+	public static final Item BERETTA_92FS = gun("beretta_92fs", new GunSpec(4.0F, 4, false, 15, 26, 48.0, 1.8F, 1, AmmoType.SMALL, ModSounds.SHOT_PISTOL));
+	public static final Item SIG_P226 = gun("sig_p226", new GunSpec(5.0F, 5, false, 15, 26, 56.0, 1.5F, 1, AmmoType.SMALL, ModSounds.SHOT_PISTOL));
+	public static final Item RUGER_1022 = gun("ruger_1022", new GunSpec(3.0F, 3, false, 10, 30, 64.0, 0.8F, 1, AmmoType.SMALL, ModSounds.SHOT_PISTOL));
+	public static final Item WINCHESTER_1894 = gun("winchester_1894", new GunSpec(11.0F, 14, false, 7, 50, 96.0, 0.6F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
+	public static final Item STEYR_AUG = gun("steyr_aug", new GunSpec(5.0F, 2, true, 30, 46, 96.0, 1.1F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
+	public static final Item FN_FAL = gun("fn_fal", new GunSpec(8.0F, 3, true, 20, 50, 96.0, 1.8F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
+	public static final Item HK_G36 = gun("hk_g36", new GunSpec(5.0F, 2, true, 30, 44, 96.0, 1.2F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
+	public static final Item THOMPSON = gun("thompson", new GunSpec(5.0F, 2, true, 50, 60, 48.0, 2.5F, 1, AmmoType.SMALL, ModSounds.SHOT_SMG));
+	public static final Item LEE_ENFIELD = gun("lee_enfield", new GunSpec(16.0F, 22, false, 10, 60, 128.0, 0.3F, 1, AmmoType.RIFLE, ModSounds.SHOT_SNIPER));
+	public static final Item MOSIN_NAGANT = gun("mosin_nagant", new GunSpec(18.0F, 26, false, 5, 50, 128.0, 0.3F, 1, AmmoType.RIFLE, ModSounds.SHOT_SNIPER));
+
+	private static Item gun(String name, GunSpec spec) {
+		return register(name, properties -> new GunItem(properties, spec), new Item.Properties()
+				.stacksTo(1)
+				.component(LOADED, 0)
+				// No slow-down while firing, and sprinting stays possible.
+				.component(DataComponents.USE_EFFECTS, new UseEffects(true, false, 1.0F)));
+	}
+
+	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, BlockArms.id(name));
+		Item item = factory.apply(properties.setId(key));
+		Registry.register(BuiltInRegistries.ITEM, key, item);
+		ALL.add(item);
+		return item;
+	}
+
+	public static void initialize() {
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, BlockArms.id("main"), FabricCreativeModeTab.builder()
+				.icon(() -> new ItemStack(AK47))
+				.title(Component.translatable("creativeTab.blockarms"))
+				.displayItems((parameters, output) -> ALL.forEach(output::accept))
+				.build());
+	}
+
+	private ModItems() {
+	}
+}

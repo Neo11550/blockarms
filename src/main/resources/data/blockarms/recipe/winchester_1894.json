@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "I": "minecraft:iron_ingot",
+  "P": "blockarms:gun_parts",
+  "W": "#minecraft:planks"
+ },
+ "pattern": [
+  "IIP",
+  "WGW"
+ ],
+ "result": {
+  "id": "blockarms:winchester_1894"
+ }
+}

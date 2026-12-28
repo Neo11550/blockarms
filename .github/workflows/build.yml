@@ -1,0 +1,35 @@
+name: build
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: chmod +x gradlew && ./gradlew build --stacktrace 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+        shell: bash
+      - name: Publish the jar
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest build/libs/blockarms-1.0.0.jar --title "Block Arms (latest build)" --notes "Minecraft 26.3, needs Fabric API." --target "$GITHUB_SHA"
+      - name: Save the error log
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -E 'error:|warning: \[|What went wrong|Exception|FAILED' -A4 build.log | head -300 > errors.txt || true
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan build-log
+          git rm -rqf --cached .
+          git add -f errors.txt
+          git commit -qm "Build errors for $GITHUB_SHA"
+          git push -f origin build-log

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "A": "minecraft:amethyst_shard",
+  "I": "minecraft:iron_ingot",
+  "N": "minecraft:iron_nugget",
+  "P": "blockarms:gun_parts",
+  "S": "minecraft:stick",
+  "W": "#minecraft:planks"
+ },
+ "pattern": [
+  "ANS",
+  "WIP"
+ ],
+ "result": {
+  "id": "blockarms:lee_enfield"
+ }
+}
