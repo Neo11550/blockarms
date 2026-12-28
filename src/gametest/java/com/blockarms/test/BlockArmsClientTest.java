@@ -65,12 +65,12 @@ public class BlockArmsClientTest implements FabricClientGameTest {
 			});
 
 			// Left click must fire and hurt what is under the crosshair.
-			context.getInput().holdMouse(0);
+			context.getInput().holdKey(options -> options.keyAttack);
 			context.waitTicks(3);
 			context.takeScreenshot("3-shooting");
 			String input = context.computeOnClient(c -> "keyDown=" + c.options.keyAttack.isDown()
 					+ " grabbed=" + c.mouseHandler.isMouseGrabbed());
-			context.getInput().releaseMouse(0);
+			context.getInput().releaseKey(options -> options.keyAttack);
 			context.waitTicks(4);
 			context.takeScreenshot("3b-blood");
 			server.runOnServer(s -> {
@@ -98,10 +98,10 @@ public class BlockArmsClientTest implements FabricClientGameTest {
 			server.runCommand("kill @e[type=!minecraft:player]");
 			context.waitTicks(30);
 
-			context.getInput().holdMouse(1);
+			context.getInput().holdKey(options -> options.keyUse);
 			context.waitTicks(15);
 			context.takeScreenshot("4-aiming");
-			context.getInput().releaseMouse(1);
+			context.getInput().releaseKey(options -> options.keyUse);
 
 			server.runCommand("effect give @a blockarms:arm_wound 3");
 			context.waitTicks(20);
