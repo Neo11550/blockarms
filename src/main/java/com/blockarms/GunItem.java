@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -102,7 +104,25 @@ public class GunItem extends Item {
 		Vec3 far = eye.add(look.scale(this.spec.range()));
 		BlockHitResult block = level.clip(new ClipContext(eye, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
 		Vec3 target = block.getType() == HitResult.Type.MISS ? far : block.getLocation();
-		Vec3 direction = target.distanceToSqr(eye) > 4.0 ? target.subtract(muzzle).normalize() : look;
+		Vec3 aim = target;
+		// A mob or player under the crosshair counts too, otherwise the bullet lands beside the spot you aimed at.
+		double nearest = eye.distanceToSqr(target);
+
+		for (Entity other : level.getEntities(player, new AABB(eye, target).inflate(1.0), e -> e.isPickable() && !e.isSpectator())) {
+			Vec3 point = other.getBoundingBox().clip(eye, target).orElse(null);
+
+			if (point != null && eye.distanceToSqr(point) < nearest) {
+				nearest = eye.distanceToSqr(point);
+				aim = point;
+			}
+		}
+
+		// Point blank there is no room for the bullet to start off to the side.
+		if (eye.distanceToSqr(aim) < 4.0) {
+			muzzle = eye;
+		}
+
+		Vec3 direction = aim.subtract(muzzle).normalize();
 		float spread = this.spec.spread() * (aiming ? 0.4F : 1.0F) + (player.hasEffect(ModEffects.ARM_WOUND) ? 6.0F : 0.0F);
 
 		for (int i = 0; i < this.spec.pellets(); i++) {
@@ -112,7 +132,12 @@ public class GunItem extends Item {
 			level.addFreshEntity(bullet);
 		}
 
-		level.sendParticles(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z, 2, 0.02, 0.02, 0.02, 0.01);
+		// Smoke right in front of your own eyes would block the view, so only others get it.
+		for (ServerPlayer other : level.players()) {
+			if (other != player) {
+				level.sendParticles(other, ParticleTypes.SMOKE, false, false, muzzle.x, muzzle.y, muzzle.z, 2, 0.02, 0.02, 0.02, 0.01);
+			}
+		}
 	}
 
 	void reload(ServerPlayer player, ItemStack stack) {

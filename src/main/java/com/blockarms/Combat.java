@@ -4,12 +4,14 @@ import java.util.Set;
 
 import org.jspecify.annotations.Nullable;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -102,7 +104,7 @@ public final class Combat {
 				MobEffectInstance old = living.getEffect(ModEffects.BLEEDING);
 				// Pellets from one blast count as one wound.
 				int strength = old == null ? 0 : old.getDuration() > 150 ? old.getAmplifier() : Math.min(2, old.getAmplifier() + 1);
-				living.addEffect(new MobEffectInstance(ModEffects.BLEEDING, 160, strength));
+				living.addEffect(hidden(ModEffects.BLEEDING, 160, strength));
 			}
 		}
 
@@ -138,14 +140,14 @@ public final class Combat {
 			case ARM -> {
 				if (wound(level, source, living, through * 0.6F, point, motion, 10) && living.isAlive()) {
 					living.addEffect(living instanceof Player
-							? new MobEffectInstance(ModEffects.ARM_WOUND, 300)
-							: new MobEffectInstance(MobEffects.WEAKNESS, 300));
+							? hidden(ModEffects.ARM_WOUND, 300, 0)
+							: hidden(MobEffects.WEAKNESS, 300, 0));
 					tell(shooter, "message.blockarms.arm");
 				}
 			}
 			case LEG -> {
 				if (wound(level, source, living, through * 0.7F, point, motion, 10) && living.isAlive()) {
-					living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 200, 2));
+					living.addEffect(hidden(MobEffects.SLOWNESS, 200, 2));
 					tell(shooter, "message.blockarms.leg");
 				}
 			}
@@ -182,7 +184,12 @@ public final class Combat {
 			mob.getNavigation().stop();
 		}
 
-		living.addEffect(new MobEffectInstance(ModEffects.KNOCKED_OUT, KNOCKOUT_TICKS));
+		living.addEffect(hidden(ModEffects.KNOCKED_OUT, KNOCKOUT_TICKS, 0));
+	}
+
+	/** An effect with its icon but without the swirling particles. */
+	private static MobEffectInstance hidden(Holder<MobEffect> effect, int ticks, int amplifier) {
+		return new MobEffectInstance(effect, ticks, amplifier, false, false, true);
 	}
 
 	private static void tell(@Nullable Entity shooter, String key) {

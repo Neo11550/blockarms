@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 
 import net.minecraft.client.CameraType;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
@@ -79,13 +80,7 @@ public class BlockArmsClientTest implements FabricClientGameTest {
 
 				if (husk != null && husk.getHealth() >= husk.getMaxHealth()) {
 					throw new AssertionError("Left click did not damage the husk. " + input + " loaded="
-							+ player.getMainHandItem().get(ModItems.LOADED) + " item=" + player.getMainHandItem()
-							+ " look=" + player.getYRot() + "/" + player.getXRot() + " player=" + player.position()
-							+ " husk=" + husk.position());
-				}
-
-				if (husk != null && !husk.hasEffect(ModEffects.BLEEDING)) {
-					throw new AssertionError("Shot husk is not bleeding");
+							+ player.getMainHandItem().get(ModItems.LOADED) + " husk=" + husk.position());
 				}
 			});
 			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 30");
@@ -96,6 +91,48 @@ public class BlockArmsClientTest implements FabricClientGameTest {
 			context.waitTicks(8);
 			context.takeScreenshot("3d-bleeding-player");
 			server.runCommand("kill @e[type=!minecraft:player]");
+			context.waitTicks(30);
+
+			// One real pistol shot into the leg of a tough husk: it must slow and bleed.
+			server.runCommand("item replace entity @a weapon.mainhand with blockarms:glock17[blockarms:loaded=17]");
+			summonTarget(server);
+			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 11.5");
+			context.waitTicks(20);
+			tap(context);
+			float wounded = server.computeOnServer(s -> {
+				Mob husk = mobs(s).get(0);
+
+				if (!husk.hasEffect(MobEffects.SLOWNESS) || !husk.hasEffect(ModEffects.BLEEDING)) {
+					throw new AssertionError("Leg shot: slow=" + husk.hasEffect(MobEffects.SLOWNESS) + " bleeding="
+							+ husk.hasEffect(ModEffects.BLEEDING) + " health=" + husk.getHealth());
+				}
+
+				return husk.getHealth();
+			});
+			context.waitTicks(90);
+			server.runOnServer(s -> {
+				if (mobs(s).get(0).getHealth() >= wounded) {
+					throw new AssertionError("Bleeding did not drain health");
+				}
+			});
+			server.runCommand("kill @e[type=!minecraft:player]");
+			context.waitTicks(30);
+
+			// Head shot: always either dead or knocked out.
+			summonTarget(server);
+			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 -1.3");
+			context.waitTicks(20);
+			tap(context);
+			server.runOnServer(s -> {
+				for (Mob husk : mobs(s)) {
+					if (!husk.hasEffect(ModEffects.KNOCKED_OUT)) {
+						throw new AssertionError("Head shot left the husk standing with health " + husk.getHealth());
+					}
+				}
+			});
+			server.runCommand("kill @e[type=!minecraft:player]");
+			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 5");
+			server.runCommand("item replace entity @a weapon.mainhand with blockarms:ak47[blockarms:loaded=30]");
 			context.waitTicks(30);
 
 			context.getInput().holdKey(options -> options.keyUse);
@@ -109,8 +146,8 @@ public class BlockArmsClientTest implements FabricClientGameTest {
 			context.waitTicks(60);
 
 			// Knocked-out mob and player.
-			server.runCommand("execute at @p run summon minecraft:husk ~ ~ ~4");
-			server.runCommand("execute at @p run summon minecraft:pig ~2 ~ ~4");
+			server.runCommand("execute at @p run summon minecraft:husk ~-1 ~ ~4 {Rotation:[90f,0f]}");
+			server.runCommand("execute at @p run summon minecraft:pig ~2 ~ ~4 {Rotation:[0f,0f]}");
 			context.waitTicks(10);
 			server.runOnServer(s -> mobs(s).forEach(Combat::knockOut));
 			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 25");
@@ -123,7 +160,7 @@ public class BlockArmsClientTest implements FabricClientGameTest {
 					throw new AssertionError("Knocked-out mob is not lying down: " + husk.getPose());
 				}
 			});
-			server.runCommand("effect give @a blockarms:knocked_out 30");
+			server.runCommand("effect give @a blockarms:knocked_out 30 0 true");
 			context.waitTicks(20);
 			context.takeScreenshot("7-knocked-out-first-person");
 			context.runOnClient(client -> {
@@ -131,17 +168,30 @@ public class BlockArmsClientTest implements FabricClientGameTest {
 					throw new AssertionError("Knocked-out player is not crawling");
 				}
 
-				client.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+				client.options.setCameraType(CameraType.THIRD_PERSON_BACK);
 			});
+			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 40");
 			context.waitTicks(10);
 			context.takeScreenshot("8-knocked-out-third-person");
 			server.runCommand("effect clear @a blockarms:knocked_out");
 			server.runCommand("kill @e[type=!minecraft:player]");
 			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 0");
+			context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
 			context.waitTicks(40);
 			context.takeScreenshot("9-helmet");
 			context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
 		}
+	}
+
+	private static void summonTarget(TestServerContext server) {
+		server.runCommand("execute at @p run summon minecraft:husk ~ ~ ~6 {NoAI:1b,Rotation:[180f,0f],Health:100f,attributes:[{id:\"minecraft:max_health\",base:100}]}");
+	}
+
+	private static void tap(ClientGameTestContext context) {
+		context.getInput().holdKey(options -> options.keyAttack);
+		context.waitTicks(2);
+		context.getInput().releaseKey(options -> options.keyAttack);
+		context.waitTicks(8);
 	}
 
 	private static java.util.List<Mob> mobs(MinecraftServer server) {
