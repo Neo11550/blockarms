@@ -23,6 +23,14 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-vulkan-drivers libgl1-mesa-dri
           set -o pipefail
           timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest --stacktrace 2>&1 | tee test.log
+      - name: Start a test server
+        run: |
+          mkdir -p run && echo eula=true > run/eula.txt
+          timeout 300 ./gradlew runServer --args=nogui > server.log 2>&1 < <(sleep 150; echo stop) || true
+          cat server.log
+          grep -q 'Done (' server.log || { echo "What went wrong: server did not start" >> build.log; grep -E 'ERROR|Exception|Caused by' -A5 server.log | head -200 >> build.log; exit 1; }
+          if grep -E 'ERROR.*blockarms|blockarms.*(Exception|Couldn.t)' server.log; then echo "What went wrong: server errors" >> build.log; grep -E 'blockarms' -A5 server.log >> build.log; exit 1; fi
+        shell: bash
       - name: Save test results
         if: always()
         shell: bash
