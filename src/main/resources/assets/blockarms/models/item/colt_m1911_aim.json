@@ -1,0 +1,22 @@
+{
+ "parent": "blockarms:item/colt_m1911",
+ "display": {
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "translation": [
+    -8.96,
+    4.88,
+    0
+   ],
+   "scale": [
+    0.62,
+    0.62,
+    0.62
+   ]
+  }
+ }
+}

@@ -1,6 +1,14 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "blockarms:item/beretta_92fs"
+  "type": "minecraft:condition",
+  "property": "minecraft:using_item",
+  "on_true": {
+   "type": "minecraft:model",
+   "model": "blockarms:item/beretta_92fs_aim"
+  },
+  "on_false": {
+   "type": "minecraft:model",
+   "model": "blockarms:item/beretta_92fs"
+  }
  }
 }

@@ -1,0 +1,22 @@
+{
+ "parent": "blockarms:item/remington_870",
+ "display": {
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "translation": [
+    -8.96,
+    4.77,
+    -6.06
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  }
+ }
+}

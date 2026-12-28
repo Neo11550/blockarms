@@ -1,0 +1,22 @@
+{
+ "parent": "blockarms:item/ar15",
+ "display": {
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "translation": [
+    -8.96,
+    2.6,
+    -5.5
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  }
+ }
+}

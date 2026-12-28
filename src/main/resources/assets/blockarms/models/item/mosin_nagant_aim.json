@@ -1,0 +1,22 @@
+{
+ "parent": "blockarms:item/mosin_nagant",
+ "display": {
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "translation": [
+    -8.96,
+    4.56,
+    -7.25
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  }
+ }
+}

@@ -20,8 +20,9 @@ The ready-built jar is on this repository's Releases page.
 3. Everything is in the **Block Arms** tab in Creative.
 
 ## Controls
-- Right-click: shoot (hold for automatic guns)
-- Sneak + right-click: reload (an empty gun also reloads when you right-click)
+- Left-click: shoot (hold for automatic guns)
+- Right-click (hold): aim and zoom
+- R: reload (an empty gun also reloads when you shoot)
 - The yellow bar under a gun shows the ammo left. Creative needs no ammo.
 
 ## SCRAMBLE helmet

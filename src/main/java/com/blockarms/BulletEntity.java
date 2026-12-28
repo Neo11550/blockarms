@@ -1,0 +1,92 @@
+package com.blockarms;
+
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+/** A flying bullet: no gravity, damages what it touches, vanishes on any hit or at max range. */
+public class BulletEntity extends ThrowableItemProjectile {
+	/** Blocks per tick (78 blocks a second), slow enough to see. */
+	public static final float SPEED = 3.9F;
+
+	private float damage;
+	private int lifetime = 60;
+
+	public BulletEntity(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+		super(type, level);
+	}
+
+	public BulletEntity(Level level, LivingEntity owner, float damage, double range) {
+		super(ModEntities.BULLET, owner, level, new ItemStack(ModItems.BULLET));
+		this.damage = damage;
+		this.lifetime = (int) Math.ceil(range / SPEED);
+	}
+
+	@Override
+	protected Item getDefaultItem() {
+		return ModItems.BULLET;
+	}
+
+	@Override
+	protected double getDefaultGravity() {
+		return 0.0;
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+
+		if (level().isClientSide()) {
+			// Short tracer behind the bullet.
+			Vec3 step = getDeltaMovement();
+
+			if (this.tickCount > 1) {
+				level().addParticle(ParticleTypes.CRIT, getX() - step.x * 0.5, getY() - step.y * 0.5, getZ() - step.z * 0.5, 0, 0, 0);
+			}
+		} else if (this.tickCount >= this.lifetime) {
+			discard();
+		}
+	}
+
+	@Override
+	protected void onHitEntity(EntityHitResult hit) {
+		if (level() instanceof ServerLevel level) {
+			DamageSource source = new DamageSource(
+					level.registryAccess()
+							.lookupOrThrow(Registries.DAMAGE_TYPE)
+							.get(BlockArms.id("bullet")).orElseThrow(),
+					this, getOwner());
+			hit.getEntity().hurtServer(level, source, this.damage);
+		}
+	}
+
+	@Override
+	protected void onHitBlock(BlockHitResult hit) {
+		super.onHitBlock(hit);
+
+		if (level() instanceof ServerLevel level) {
+			Vec3 at = hit.getLocation();
+			level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, 3, 0.03, 0.03, 0.03, 0.01);
+		}
+	}
+
+	@Override
+	protected void onHit(HitResult hit) {
+		super.onHit(hit);
+
+		if (!level().isClientSide()) {
+			discard();
+		}
+	}
+}

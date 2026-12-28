@@ -1,6 +1,14 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "blockarms:item/sig_p226"
+  "type": "minecraft:condition",
+  "property": "minecraft:using_item",
+  "on_true": {
+   "type": "minecraft:model",
+   "model": "blockarms:item/sig_p226_aim"
+  },
+  "on_false": {
+   "type": "minecraft:model",
+   "model": "blockarms:item/sig_p226"
+  }
  }
 }

@@ -40,6 +40,9 @@ public final class ModItems {
 	public static final Item SHOTGUN_SHELLS = register("shotgun_shells", Item::new, new Item.Properties());
 	public static final Item GUN_PARTS = register("gun_parts", Item::new, new Item.Properties());
 
+	/** Only used to draw the flying bullet. */
+	public static final Item BULLET = register("bullet", Item::new, new Item.Properties());
+
 	public static final Item SCRAMBLE_HELMET = register("scramble_helmet", Item::new, new Item.Properties()
 			.humanoidArmor(ScrambleMaterial.INSTANCE, ArmorType.HELMET)
 			.durability(ArmorType.HELMET.getDurability(ScrambleMaterial.BASE_DURABILITY))
@@ -77,8 +80,8 @@ public final class ModItems {
 		return register(name, properties -> new GunItem(properties, spec), new Item.Properties()
 				.stacksTo(1)
 				.component(LOADED, 0)
-				// No slow-down while firing, and sprinting stays possible.
-				.component(DataComponents.USE_EFFECTS, new UseEffects(true, false, 1.0F)));
+				// Right-click aiming: walk slower, no sprinting.
+				.component(DataComponents.USE_EFFECTS, new UseEffects(false, false, 0.5F)));
 	}
 
 	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
@@ -93,7 +96,7 @@ public final class ModItems {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, BlockArms.id("main"), FabricCreativeModeTab.builder()
 				.icon(() -> new ItemStack(AK47))
 				.title(Component.translatable("creativeTab.blockarms"))
-				.displayItems((parameters, output) -> ALL.forEach(output::accept))
+				.displayItems((parameters, output) -> ALL.stream().filter(item -> item != BULLET).forEach(output::accept))
 				.build());
 	}
 

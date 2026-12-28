@@ -1,18 +1,23 @@
 package com.blockarms.client;
 
+import com.blockarms.ModEntities;
 import com.blockarms.ModItems;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 
 import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 public class BlockArmsClient implements ClientModInitializer {
 	@Override
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	public void onInitializeClient() {
+		GunInput.initialize();
+		EntityRendererRegistry.register(ModEntities.BULLET, ThrownItemRenderer::new);
 		ArmorRenderer.register(new ScrambleHelmetRenderer(), ModItems.SCRAMBLE_HELMET);
 
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {

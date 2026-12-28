@@ -30,9 +30,9 @@
  "item.blockarms.scramble_helmet": "SCRAMBLE Helmet",
  "creativeTab.blockarms": "Block Arms",
  "tooltip.blockarms.ammo": "Ammo: %s/%s (%s)",
- "tooltip.blockarms.auto": "Automatic: hold right-click",
- "tooltip.blockarms.semi": "One shot per right-click",
- "tooltip.blockarms.reload": "Sneak + right-click to reload",
+ "tooltip.blockarms.auto": "Automatic: hold left-click",
+ "tooltip.blockarms.semi": "One shot per left-click",
+ "tooltip.blockarms.reload": "Right-click to aim, R to reload",
  "message.blockarms.no_ammo": "Out of ammo: %s",
  "death.attack.blockarms.bullet": "%1$s was shot by %2$s",
  "subtitles.blockarms.shot_pistol": "Pistol fires",
@@ -41,5 +41,9 @@
  "subtitles.blockarms.shot_sniper": "Heavy rifle fires",
  "subtitles.blockarms.shot_shotgun": "Shotgun fires",
  "subtitles.blockarms.reload": "Gun reloads",
- "subtitles.blockarms.empty": "Gun clicks"
+ "subtitles.blockarms.empty": "Gun clicks",
+ "key.blockarms.reload": "Reload gun",
+ "key.category.blockarms.guns": "Block Arms",
+ "entity.blockarms.bullet": "Bullet",
+ "item.blockarms.bullet": "Bullet"
 }

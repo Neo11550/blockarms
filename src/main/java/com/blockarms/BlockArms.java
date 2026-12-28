@@ -15,5 +15,7 @@ public class BlockArms implements ModInitializer {
 	public void onInitialize() {
 		ModSounds.initialize();
 		ModItems.initialize();
+		ModEntities.initialize();
+		GunControls.initialize();
 	}
 }

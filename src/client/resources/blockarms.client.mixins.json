@@ -1,0 +1,11 @@
+{
+ "required": true,
+ "package": "com.blockarms.client.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "client": [
+  "AimZoomMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}
