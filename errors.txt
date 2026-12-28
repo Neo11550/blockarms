@@ -1,0 +1,68 @@
+> Task :compileClientJava FAILED
+/home/runner/work/blockarms/blockarms/src/client/java/com/blockarms/client/EnderCensorLayer.java:65: error: no suitable method found for mulPose(Quaternionf)
+		screen.mulPose(Axis.YP.rotation((float) Math.atan2(toCamera.x, toCamera.z)));
+		      ^
+    method PoseStack.mulPose(Matrix4fc) is not applicable
+      (argument mismatch; Quaternionf cannot be converted to Matrix4fc)
+--
+/home/runner/work/blockarms/blockarms/src/client/java/com/blockarms/client/EnderCensorLayer.java:66: error: no suitable method found for mulPose(Quaternionf)
+		screen.mulPose(Axis.XP.rotation((float) -Math.asin(toCamera.y)));
+		      ^
+    method PoseStack.mulPose(Matrix4fc) is not applicable
+      (argument mismatch; Quaternionf cannot be converted to Matrix4fc)
+--
+/home/runner/work/blockarms/blockarms/src/client/java/com/blockarms/client/EnderCensorLayer.java:67: error: no suitable method found for mulPose(Quaternionf)
+		screen.mulPose(Axis.XP.rotation((float) Math.PI));
+		      ^
+    method PoseStack.mulPose(Matrix4fc) is not applicable
+      (argument mismatch; Quaternionf cannot be converted to Matrix4fc)
+--
+* What went wrong:
+Execution failed for task ':compileClientJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/blockarms/blockarms/src/client/java/com/blockarms/client/EnderCensorLayer.java:65: error: no suitable method found for mulPose(Quaternionf)
+  		screen.mulPose(Axis.YP.rotation((float) Math.atan2(toCamera.x, toCamera.z)));
+  		      ^
+      method PoseStack.mulPose(Matrix4fc) is not applicable
+        (argument mismatch; Quaternionf cannot be converted to Matrix4fc)
+--
+  /home/runner/work/blockarms/blockarms/src/client/java/com/blockarms/client/EnderCensorLayer.java:66: error: no suitable method found for mulPose(Quaternionf)
+  		screen.mulPose(Axis.XP.rotation((float) -Math.asin(toCamera.y)));
+  		      ^
+      method PoseStack.mulPose(Matrix4fc) is not applicable
+        (argument mismatch; Quaternionf cannot be converted to Matrix4fc)
+--
+  /home/runner/work/blockarms/blockarms/src/client/java/com/blockarms/client/EnderCensorLayer.java:67: error: no suitable method found for mulPose(Quaternionf)
+  		screen.mulPose(Axis.XP.rotation((float) Math.PI));
+  		      ^
+      method PoseStack.mulPose(Matrix4fc) is not applicable
+        (argument mismatch; Quaternionf cannot be converted to Matrix4fc)
+--
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compileClientJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.lambda$doExecute$1(DefaultTaskNodeExecutor.java:367)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:365)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeTrackingTaskIdentity(DefaultTaskNodeExecutor.java:332)
+--
+Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
+/home/runner/work/blockarms/blockarms/src/client/java/com/blockarms/client/EnderCensorLayer.java:65: error: no suitable method found for mulPose(Quaternionf)
+		screen.mulPose(Axis.YP.rotation((float) Math.atan2(toCamera.x, toCamera.z)));
+		      ^
+    method PoseStack.mulPose(Matrix4fc) is not applicable
+      (argument mismatch; Quaternionf cannot be converted to Matrix4fc)
+--
+/home/runner/work/blockarms/blockarms/src/client/java/com/blockarms/client/EnderCensorLayer.java:66: error: no suitable method found for mulPose(Quaternionf)
+		screen.mulPose(Axis.XP.rotation((float) -Math.asin(toCamera.y)));
+		      ^
+    method PoseStack.mulPose(Matrix4fc) is not applicable
+      (argument mismatch; Quaternionf cannot be converted to Matrix4fc)
+--
+/home/runner/work/blockarms/blockarms/src/client/java/com/blockarms/client/EnderCensorLayer.java:67: error: no suitable method found for mulPose(Quaternionf)
+		screen.mulPose(Axis.XP.rotation((float) Math.PI));
+		      ^
+    method PoseStack.mulPose(Matrix4fc) is not applicable
+      (argument mismatch; Quaternionf cannot be converted to Matrix4fc)
+--
+BUILD FAILED in 32s
+3 actionable tasks: 3 executed
