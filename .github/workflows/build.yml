@@ -21,8 +21,8 @@ jobs:
           CP=$(find ~/.gradle .gradle -name '*.jar' 2>/dev/null | grep -i minecraft | grep -v -i -E 'sources|natives' | tr '\n' ':')
           mkdir -p out
           for j in $(echo $CP | tr ':' ' '); do unzip -Z1 $j | grep '\.class$'; done | sed 's/\.class$//' | sort -u > out/classes.txt
-          while read -r n; do f=$(grep -E "(^|/)${n}$" out/classes.txt | head -1); [ -n "$f" ] && javap -protected -classpath "$CP" "${f//\//.}" >> out/sig.txt 2>&1; done < probe.txt
+          while read -r n; do f=$(grep -E "(^|/)${n}$" out/classes.txt | head -1); [ -n "$f" ] && javap -p -classpath "$CP" "${f//\//.}" >> out/sig.txt 2>&1; done < probe.txt
           grep -E 'ArmPose|FirstPerson|Skin|HandRender|RenderStateDataKey|Sound(Instance|Manager)|GuiGraphics|/EditBox|ChatScreen|ChatComponent' out/classes.txt > out/matches.txt
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
           git checkout -q --orphan probe-out; git rm -rqf --cached .
-          git add -f out/sig.txt out/matches.txt; git commit -qm probe; git push -qf origin probe-out
+          git add -f out/sig.txt out/matches.txt; git commit -qm probe; git push -qf origin probe-out; true
