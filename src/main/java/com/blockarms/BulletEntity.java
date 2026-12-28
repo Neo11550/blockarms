@@ -1,9 +1,7 @@
 package com.blockarms;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
@@ -21,15 +19,19 @@ public class BulletEntity extends ThrowableItemProjectile {
 	public static final float SPEED = 3.9F;
 
 	private float damage;
+	private float penetration;
 	private int lifetime = 60;
+	private Vec3 from = Vec3.ZERO;
+	private Vec3 motion = Vec3.ZERO;
 
 	public BulletEntity(EntityType<? extends ThrowableItemProjectile> type, Level level) {
 		super(type, level);
 	}
 
-	public BulletEntity(Level level, LivingEntity owner, float damage, double range) {
+	public BulletEntity(Level level, LivingEntity owner, float damage, float penetration, double range) {
 		super(ModEntities.BULLET, owner, level, new ItemStack(ModItems.BULLET));
 		this.damage = damage;
+		this.penetration = penetration;
 		this.lifetime = (int) Math.ceil(range / SPEED);
 	}
 
@@ -45,6 +47,9 @@ public class BulletEntity extends ThrowableItemProjectile {
 
 	@Override
 	public void tick() {
+		// Remember the flight path so a hit can be placed on the body.
+		this.from = position();
+		this.motion = getDeltaMovement();
 		super.tick();
 
 		if (level().isClientSide()) {
@@ -62,12 +67,7 @@ public class BulletEntity extends ThrowableItemProjectile {
 	@Override
 	protected void onHitEntity(EntityHitResult hit) {
 		if (level() instanceof ServerLevel level) {
-			DamageSource source = new DamageSource(
-					level.registryAccess()
-							.lookupOrThrow(Registries.DAMAGE_TYPE)
-							.get(BlockArms.id("bullet")).orElseThrow(),
-					this, getOwner());
-			hit.getEntity().hurtServer(level, source, this.damage);
+			Combat.hit(level, this, getOwner(), hit.getEntity(), this.from, this.motion, this.damage, this.penetration);
 		}
 	}
 

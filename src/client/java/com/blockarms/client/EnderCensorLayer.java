@@ -58,7 +58,8 @@ class EnderCensorLayer<S extends EntityRenderState, M extends EntityModel<S>> ex
 
 		// Move the window off the face, toward the viewer, and turn it to face the viewer.
 		Vector3f toCamera = new Vector3f(head).negate().normalize();
-		Vector3f centre = new Vector3f(toCamera).mul(Math.min(0.65F, distance * 0.4F)).add(head);
+		float lift = Math.min(0.65F, distance * 0.4F);
+		Vector3f centre = new Vector3f(toCamera).mul(lift).add(head);
 
 		PoseStack screen = new PoseStack();
 		screen.translate(centre.x, centre.y, centre.z);
@@ -66,6 +67,10 @@ class EnderCensorLayer<S extends EntityRenderState, M extends EntityModel<S>> ex
 				.rotateY((float) Math.atan2(toCamera.x, toCamera.z))
 				.rotateX((float) -Math.asin(toCamera.y))
 				.rotateX((float) Math.PI));
+
+		// Shrink by how much closer it is, so it only ever covers the face and no more of your view.
+		float size = 0.75F * (distance - lift) / distance;
+		screen.scale(size, size, size);
 
 		drawWindow(screen, collector, (int) state.ageInTicks);
 	}

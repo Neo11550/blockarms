@@ -69,7 +69,7 @@ public class GunItem extends Item {
 		ServerLevel level = (ServerLevel) player.level();
 		long now = level.getGameTime();
 
-		if (player.getCooldowns().isOnCooldown(stack) || now < NEXT_SHOT.getOrDefault(player.getUUID(), 0L)) {
+		if (player.hasEffect(ModEffects.KNOCKED_OUT) || player.getCooldowns().isOnCooldown(stack) || now < NEXT_SHOT.getOrDefault(player.getUUID(), 0L)) {
 			return;
 		}
 
@@ -103,10 +103,10 @@ public class GunItem extends Item {
 		BlockHitResult block = level.clip(new ClipContext(eye, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
 		Vec3 target = block.getType() == HitResult.Type.MISS ? far : block.getLocation();
 		Vec3 direction = target.distanceToSqr(eye) > 4.0 ? target.subtract(muzzle).normalize() : look;
-		float spread = this.spec.spread() * (aiming ? 0.4F : 1.0F);
+		float spread = this.spec.spread() * (aiming ? 0.4F : 1.0F) + (player.hasEffect(ModEffects.ARM_WOUND) ? 6.0F : 0.0F);
 
 		for (int i = 0; i < this.spec.pellets(); i++) {
-			BulletEntity bullet = new BulletEntity(level, player, this.spec.damage(), this.spec.range());
+			BulletEntity bullet = new BulletEntity(level, player, this.spec.damage(), this.spec.penetration(), this.spec.range());
 			bullet.setPos(muzzle.x, muzzle.y, muzzle.z);
 			bullet.shoot(direction.x, direction.y, direction.z, BulletEntity.SPEED, spread);
 			level.addFreshEntity(bullet);
@@ -119,7 +119,7 @@ public class GunItem extends Item {
 		ServerLevel level = (ServerLevel) player.level();
 		int missing = this.spec.magazine() - loaded(stack);
 
-		if (missing <= 0 || player.getCooldowns().isOnCooldown(stack)) {
+		if (missing <= 0 || player.hasEffect(ModEffects.KNOCKED_OUT) || player.getCooldowns().isOnCooldown(stack)) {
 			return;
 		}
 
@@ -190,6 +190,9 @@ public class GunItem extends Item {
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
 		lines.accept(Component.translatable("tooltip.blockarms.ammo", loaded(stack), this.spec.magazine(),
 				Component.translatable(this.spec.ammo().item().getDescriptionId())).withStyle(ChatFormatting.GOLD));
+		lines.accept(Component.translatable("tooltip.blockarms.damage",
+				this.spec.pellets() > 1 ? (int) this.spec.damage() + " x " + this.spec.pellets() : String.valueOf((int) this.spec.damage()),
+				Math.round(this.spec.penetration() * 100)).withStyle(ChatFormatting.RED));
 		lines.accept(Component.translatable(this.spec.auto() ? "tooltip.blockarms.auto" : "tooltip.blockarms.semi").withStyle(ChatFormatting.GRAY));
 		lines.accept(Component.translatable("tooltip.blockarms.reload").withStyle(ChatFormatting.DARK_GRAY));
 	}

@@ -1,0 +1,12 @@
+{
+ "required": true,
+ "package": "com.blockarms.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "mixins": [
+  "KnockedOutMobMixin",
+  "PlayerPoseMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

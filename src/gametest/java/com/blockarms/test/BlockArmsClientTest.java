@@ -1,0 +1,138 @@
+package com.blockarms.test;
+
+import com.blockarms.Combat;
+import com.blockarms.ModEffects;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+
+import net.minecraft.client.CameraType;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.phys.Vec3;
+
+@SuppressWarnings("UnstableApiUsage")
+public class BlockArmsClientTest implements FabricClientGameTest {
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		try (TestSingleplayerContext game = context.worldBuilder().create()) {
+			game.getConnection().waitForChunksRender();
+			TestServerContext server = game.getServer();
+			server.runCommand("difficulty normal");
+			server.runCommand("time set noon");
+			server.runCommand("gamemode survival @a");
+			server.runCommand("effect give @a minecraft:resistance infinite 4 true");
+			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 5");
+			server.runCommand("item replace entity @a armor.head with blockarms:scramble_helmet");
+			server.runCommand("item replace entity @a weapon.mainhand with blockarms:ak47[blockarms:loaded=30]");
+
+			server.runCommand("execute at @p run summon minecraft:enderman ~ ~ ~5 {NoAI:1b}");
+			context.waitTicks(60);
+			context.takeScreenshot("1-enderman-screen");
+			server.runCommand("kill @e[type=minecraft:enderman]");
+
+			server.runCommand("execute at @p run summon minecraft:husk ~-2 ~ ~7 {NoAI:1b}");
+			server.runCommand("execute at @p run summon minecraft:creeper ~2 ~ ~7 {NoAI:1b}");
+			server.runCommand("execute at @p run summon minecraft:spider ~5 ~ ~ {NoAI:1b}");
+			server.runCommand("execute at @p run summon minecraft:wither_skeleton ~ ~ ~-6 {NoAI:1b}");
+			context.waitTicks(20);
+			server.runOnServer(s -> {
+				var player = s.getPlayerList().getPlayers().get(0);
+				mobs(s).forEach(mob -> mob.setTarget(player));
+			});
+			context.waitTicks(40);
+			context.takeScreenshot("2-threat-bar");
+			server.runCommand("kill @e[type=!minecraft:player]");
+			context.waitTicks(30);
+
+			// Hit zones, using straight shots from in front of a husk.
+			server.runCommand("execute at @p run summon minecraft:husk ~ ~ ~6 {NoAI:1b,Rotation:[180f,0f]}");
+			context.waitTicks(10);
+			server.runOnServer(s -> {
+				Mob husk = mobs(s).get(0);
+				husk.yBodyRot = 180.0F;
+				expect(husk, 0.0, 1.7, Combat.Part.HEAD);
+				expect(husk, 0.0, 1.1, Combat.Part.BODY);
+				expect(husk, 0.27, 1.1, Combat.Part.ARM);
+				expect(husk, 0.1, 0.4, Combat.Part.LEG);
+			});
+
+			// Left click must fire and hurt what is under the crosshair.
+			context.getInput().holdMouse(0);
+			context.waitTicks(3);
+			context.takeScreenshot("3-shooting");
+			context.waitTicks(10);
+			context.getInput().releaseMouse(0);
+			context.waitTicks(10);
+			server.runOnServer(s -> {
+				if (mobs(s).stream().anyMatch(mob -> mob.getHealth() >= mob.getMaxHealth())) {
+					throw new AssertionError("Left click did not damage the husk");
+				}
+			});
+			server.runCommand("kill @e[type=!minecraft:player]");
+			context.waitTicks(30);
+
+			context.getInput().holdMouse(1);
+			context.waitTicks(15);
+			context.takeScreenshot("4-aiming");
+			context.getInput().releaseMouse(1);
+
+			server.runCommand("effect give @a blockarms:arm_wound 3");
+			context.waitTicks(20);
+			context.takeScreenshot("5-wounded-arm");
+			context.waitTicks(60);
+
+			// Knocked-out mob and player.
+			server.runCommand("execute at @p run summon minecraft:husk ~ ~ ~4");
+			server.runCommand("execute at @p run summon minecraft:pig ~2 ~ ~4");
+			context.waitTicks(10);
+			server.runOnServer(s -> mobs(s).forEach(Combat::knockOut));
+			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 25");
+			context.waitTicks(40);
+			context.takeScreenshot("6-knocked-out-mobs");
+			server.runOnServer(s -> {
+				Mob husk = mobs(s).get(0);
+
+				if (husk.getPose() != Pose.SWIMMING) {
+					throw new AssertionError("Knocked-out mob is not lying down: " + husk.getPose());
+				}
+			});
+			server.runCommand("effect give @a blockarms:knocked_out 30");
+			context.waitTicks(20);
+			context.takeScreenshot("7-knocked-out-first-person");
+			context.runOnClient(client -> {
+				if (client.player.getPose() != Pose.SWIMMING || !client.player.hasEffect(ModEffects.KNOCKED_OUT)) {
+					throw new AssertionError("Knocked-out player is not crawling");
+				}
+
+				client.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+			});
+			context.waitTicks(10);
+			context.takeScreenshot("8-knocked-out-third-person");
+			server.runCommand("effect clear @a blockarms:knocked_out");
+			server.runCommand("kill @e[type=!minecraft:player]");
+			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ 0 0");
+			context.waitTicks(40);
+			context.takeScreenshot("9-helmet");
+			context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+		}
+	}
+
+	private static java.util.List<Mob> mobs(MinecraftServer server) {
+		var player = server.getPlayerList().getPlayers().get(0);
+		return ((net.minecraft.server.level.ServerLevel) player.level())
+				.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(20.0), Mob::isAlive);
+	}
+
+	private static void expect(Mob mob, double sideways, double up, Combat.Part expected) {
+		Vec3 from = new Vec3(mob.getX() + sideways, mob.getY() + up, mob.getZ() - 2.0);
+		Combat.Part got = Combat.part(mob, from, new Vec3(0.0, 0.0, 3.9));
+
+		if (got != expected) {
+			throw new AssertionError("Shot at " + sideways + "," + up + " hit " + got + ", expected " + expected);
+		}
+	}
+}

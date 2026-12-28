@@ -3,7 +3,9 @@
  "package": "com.blockarms.client.mixin",
  "compatibilityLevel": "JAVA_25",
  "client": [
-  "AimZoomMixin"
+  "AimZoomMixin",
+  "GunShakeMixin",
+  "LyingMobMixin"
  ],
  "injectors": {
   "defaultRequire": 1

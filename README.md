@@ -26,9 +26,15 @@ The ready-built jar is on this repository's Releases page.
 - The yellow bar under a gun shows the ammo left. Creative needs no ammo.
 
 ## SCRAMBLE helmet
-- Endermen do not get angry when you look at them (Creakings are not frozen by your look either).
-- A floating, animated computer window with a faded yellow edge hovers in front of each Enderman's face and always turns toward you.
-- An Enderman you have already hit, or that is already angry, will still attack.
+- All-black design. Nothing is drawn over your view unless it is needed.
+- Endermen do not get angry when you look at them. An animated computer window floats over each face.
+- Mobs that are after you appear in a bar at the top of the screen, in their own colour, with direction and distance.
+
+## Damage
+- Bullets get through armour. Each gun has its own damage and armour piercing (see its tooltip).
+- Head: 90% kill, 10% knock out for 20 seconds (you can look around but not move or fight). Bosses take double damage instead.
+- Arm: less damage, and your aim and gun shake for 15 seconds (mobs hit weaker).
+- Leg: less damage, and slowness for 10 seconds.
 
 ## Survival crafting  (rows are separated by /, _ is an empty slot)
 I iron ingot, N iron nugget, B iron block, C copper ingot, G gold ingot, g gold nugget,

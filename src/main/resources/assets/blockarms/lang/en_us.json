@@ -45,5 +45,12 @@
  "key.blockarms.reload": "Reload gun",
  "key.category.blockarms.guns": "Block Arms",
  "entity.blockarms.bullet": "Bullet",
- "item.blockarms.bullet": "Bullet"
+ "item.blockarms.bullet": "Bullet",
+ "tooltip.blockarms.damage": "Damage: %s, armor piercing: %s%%",
+ "effect.blockarms.knocked_out": "Knocked Out",
+ "effect.blockarms.arm_wound": "Wounded Arm",
+ "message.blockarms.headshot": "Headshot!",
+ "message.blockarms.knockout": "Knocked out!",
+ "message.blockarms.arm": "Arm hit",
+ "message.blockarms.leg": "Leg hit"
 }

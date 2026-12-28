@@ -1,0 +1,12 @@
+{
+ "schemaVersion": 1,
+ "id": "blockarms-test",
+ "version": "1.0.0",
+ "name": "Block Arms Test",
+ "environment": "*",
+ "entrypoints": {
+  "fabric-client-gametest": [
+   "com.blockarms.test.BlockArmsClientTest"
+  ]
+ }
+}

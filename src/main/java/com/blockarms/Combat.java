@@ -1,0 +1,166 @@
+package com.blockarms;
+
+import java.util.Set;
+
+import org.jspecify.annotations.Nullable;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/** Where a bullet landed and what that does to the target. */
+public final class Combat {
+	public enum Part {
+		HEAD, BODY, ARM, LEG
+	}
+
+	public static final int KNOCKOUT_TICKS = 400;
+
+	/** Two arms, two legs, stands upright. */
+	private static final Set<String> HUMANOIDS = Set.of("player", "zombie", "husk", "drowned", "zombie_villager",
+			"skeleton", "stray", "wither_skeleton", "bogged", "parched", "piglin", "piglin_brute", "zombified_piglin",
+			"villager", "wandering_trader", "pillager", "vindicator", "evoker", "illusioner", "witch", "enderman",
+			"iron_golem", "mannequin");
+	/** Too big to kill or knock out with one head shot. */
+	private static final Set<String> BOSSES = Set.of("wither", "warden", "ender_dragon", "elder_guardian");
+
+	public static Part part(LivingEntity target, Vec3 from, Vec3 motion) {
+		// Someone lying down is just one big target.
+		if (target.getPose() == Pose.SWIMMING || target.getPose() == Pose.SLEEPING) {
+			return Part.BODY;
+		}
+
+		AABB box = target.getBoundingBox();
+		Vec3 start = from.subtract(motion);
+		Vec3 end = from.add(motion.scale(2.0));
+		Vec3 point = box.inflate(0.05).clip(start, end)
+				.or(() -> box.inflate(0.4).clip(start, end))
+				.orElse(from);
+
+		double height = (point.y - box.minY) / box.getYsize();
+		double yaw = Math.toRadians(target.yBodyRot);
+		double dx = point.x - target.getX();
+		double dz = point.z - target.getZ();
+		String type = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).getPath();
+
+		if (HUMANOIDS.contains(type)) {
+			if (height >= (type.equals("enderman") ? 0.82 : 0.75)) {
+				return Part.HEAD;
+			}
+
+			if (height < 0.42) {
+				return Part.LEG;
+			}
+
+			double sideways = Math.abs(dx * Math.cos(yaw) + dz * Math.sin(yaw));
+			return sideways > box.getXsize() * 0.36 ? Part.ARM : Part.BODY;
+		}
+
+		if (type.equals("creeper")) {
+			return height >= 0.72 ? Part.HEAD : height < 0.25 ? Part.LEG : Part.BODY;
+		}
+
+		// Animals and other shapes: the head is high up at the front.
+		double forward = -dx * Math.sin(yaw) + dz * Math.cos(yaw);
+
+		if (height >= 0.5 && forward > box.getXsize() * 0.3) {
+			return Part.HEAD;
+		}
+
+		return height < 0.35 ? Part.LEG : Part.BODY;
+	}
+
+	static void hit(ServerLevel level, Entity bullet, @Nullable Entity shooter, Entity target, Vec3 from, Vec3 motion,
+			float damage, float penetration) {
+		DamageSource source = new DamageSource(
+				level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).get(BlockArms.id("bullet")).orElseThrow(),
+				bullet, shooter);
+
+		if (!(target instanceof LivingEntity living) || target instanceof ArmorStand) {
+			target.hurtServer(level, source, damage);
+			return;
+		}
+
+		MobEffectInstance knockout = living.getEffect(ModEffects.KNOCKED_OUT);
+
+		// Half a second of grace, so the rest of a burst does not finish off a fresh knockout.
+		if (knockout != null && knockout.getDuration() > KNOCKOUT_TICKS - 10) {
+			return;
+		}
+
+		float armour = Math.min(20, living.getArmorValue());
+		float through = damage * (1.0F - armour / 20.0F * 0.5F * (1.0F - penetration));
+		Part part = part(living, from, motion);
+
+		switch (part) {
+			case HEAD -> headShot(level, source, shooter, living, through);
+			case BODY -> living.hurtServer(level, source, through);
+			case ARM -> {
+				if (living.hurtServer(level, source, through * 0.6F) && living.isAlive()) {
+					living.addEffect(living instanceof Player
+							? new MobEffectInstance(ModEffects.ARM_WOUND, 300)
+							: new MobEffectInstance(MobEffects.WEAKNESS, 300));
+					tell(shooter, "message.blockarms.arm");
+				}
+			}
+			case LEG -> {
+				if (living.hurtServer(level, source, through * 0.7F) && living.isAlive()) {
+					living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 200, 2));
+					tell(shooter, "message.blockarms.leg");
+				}
+			}
+		}
+	}
+
+	private static void headShot(ServerLevel level, DamageSource source, @Nullable Entity shooter, LivingEntity living, float through) {
+		if (BOSSES.contains(BuiltInRegistries.ENTITY_TYPE.getKey(living.getType()).getPath())) {
+			living.hurtServer(level, source, through * 2.0F);
+			return;
+		}
+
+		if (level.getRandom().nextFloat() < 0.9F) {
+			if (living.hurtServer(level, source, 10000.0F)) {
+				tell(shooter, "message.blockarms.headshot");
+			}
+		} else if (living.hurtServer(level, source, 0.5F) && living.isAlive()) {
+			knockOut(living);
+			tell(shooter, "message.blockarms.knockout");
+		}
+	}
+
+	/** Leaves the target alive on the floor: able to look around, unable to move or fight. */
+	public static void knockOut(LivingEntity living) {
+		living.setHealth(Math.max(1.0F, Math.min(living.getHealth(), 4.0F)));
+		living.stopRiding();
+		living.stopUsingItem();
+
+		if (living instanceof Mob mob) {
+			mob.setTarget(null);
+			mob.getNavigation().stop();
+		}
+
+		living.addEffect(new MobEffectInstance(ModEffects.KNOCKED_OUT, KNOCKOUT_TICKS));
+	}
+
+	private static void tell(@Nullable Entity shooter, String key) {
+		if (shooter instanceof ServerPlayer player) {
+			player.sendOverlayMessage(Component.translatable(key));
+		}
+	}
+
+	private Combat() {
+	}
+}

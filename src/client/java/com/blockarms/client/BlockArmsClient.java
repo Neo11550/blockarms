@@ -17,6 +17,8 @@ public class BlockArmsClient implements ClientModInitializer {
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	public void onInitializeClient() {
 		GunInput.initialize();
+		ThreatHud.initialize();
+		WoundSway.initialize();
 		EntityRendererRegistry.register(ModEntities.BULLET, ThrownItemRenderer::new);
 		ArmorRenderer.register(new ScrambleHelmetRenderer(), ModItems.SCRAMBLE_HELMET);
 

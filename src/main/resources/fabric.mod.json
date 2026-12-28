@@ -12,6 +12,7 @@
 		"client": ["com.blockarms.client.BlockArmsClient"]
 	},
 	"mixins": [
+		"blockarms.mixins.json",
 		{ "config": "blockarms.client.mixins.json", "environment": "client" }
 	],
 	"depends": {
