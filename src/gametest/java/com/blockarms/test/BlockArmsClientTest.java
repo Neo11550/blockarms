@@ -68,7 +68,7 @@ public class BlockArmsClientTest implements FabricClientGameTest {
 			context.getInput().holdMouse(0);
 			context.waitTicks(3);
 			context.takeScreenshot("3-shooting");
-			String client = context.computeOnClient(c -> "keyDown=" + c.options.keyAttack.isDown()
+			String input = context.computeOnClient(c -> "keyDown=" + c.options.keyAttack.isDown()
 					+ " grabbed=" + c.mouseHandler.isMouseGrabbed());
 			context.getInput().releaseMouse(0);
 			context.waitTicks(4);
@@ -78,7 +78,7 @@ public class BlockArmsClientTest implements FabricClientGameTest {
 				Mob husk = mobs(s).stream().filter(mob -> mob.getType() == EntityTypes.HUSK).findFirst().orElse(null);
 
 				if (husk != null && husk.getHealth() >= husk.getMaxHealth()) {
-					throw new AssertionError("Left click did not damage the husk. " + client + " loaded="
+					throw new AssertionError("Left click did not damage the husk. " + input + " loaded="
 							+ player.getMainHandItem().get(ModItems.LOADED) + " item=" + player.getMainHandItem()
 							+ " look=" + player.getYRot() + "/" + player.getXRot() + " player=" + player.position()
 							+ " husk=" + husk.position());
