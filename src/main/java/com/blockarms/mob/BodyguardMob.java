@@ -11,6 +11,7 @@ import com.blockarms.ModSounds;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,6 +19,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -32,7 +34,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -93,6 +94,10 @@ public class BodyguardMob extends PathfinderMob implements Gunner {
 		return !(other instanceof Player player) || !player.getUUID().equals(this.owner) && !player.hasInfiniteMaterials();
 	}
 
+	private static boolean isKind(Entity entity, String name) {
+		return BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath().equals(name);
+	}
+
 	/** Picks who to shoot: whoever hurt the owner, whoever the owner is fighting, then nearby monsters. */
 	private class GuardGoal extends Goal {
 		GuardGoal() {
@@ -133,7 +138,7 @@ public class BodyguardMob extends PathfinderMob implements Gunner {
 				chosen = guard.level().getEntitiesOfClass(Mob.class, guard.getBoundingBox().inflate(20.0, 8.0, 20.0), mob -> isThreat(mob)
 								// Endermen and pig-men mind their own business until provoked.
 								&& (boss != null && mob.getTarget() == boss || mob.getTarget() == guard
-										|| mob instanceof Enemy && !(mob instanceof EnderMan) && !(mob instanceof ZombifiedPiglin))
+										|| mob instanceof Enemy && !isKind(mob, "enderman") && !(mob instanceof ZombifiedPiglin))
 								&& guard.getSensing().hasLineOfSight(mob))
 						.stream()
 						.min(Comparator.comparingDouble(mob -> mob.distanceToSqr(guard)))
@@ -292,7 +297,7 @@ public class BodyguardMob extends PathfinderMob implements Gunner {
 	}
 
 	/** True if a bullet fired by {@code shooter} should pass harmlessly by {@code target}. */
-	public static boolean friendly(@Nullable net.minecraft.world.entity.Entity shooter, net.minecraft.world.entity.Entity target) {
+	public static boolean friendly(@Nullable Entity shooter, Entity target) {
 		if (shooter instanceof SoldierMob) {
 			return target instanceof SoldierMob;
 		}
