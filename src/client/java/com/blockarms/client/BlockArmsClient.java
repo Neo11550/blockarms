@@ -1,5 +1,8 @@
 package com.blockarms.client;
 
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.WritableRegistry;
 import com.blockarms.ModEntities;
 import com.blockarms.ModMenus;
 import com.blockarms.client.gun.AmmoHud;
