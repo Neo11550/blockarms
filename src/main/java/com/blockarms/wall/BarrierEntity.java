@@ -159,7 +159,7 @@ public class BarrierEntity extends Entity {
 			ItemStack item = new ItemStack(ModItems.WALL_DEPLOYER);
 
 			if (!player.getInventory().add(item)) {
-				player.drop(item, false);
+				spawnAtLocation(level, item);
 			}
 
 			level.playSound(null, getX(), getY() + 1, getZ(), ModSounds.ATTACH, SoundSource.BLOCKS, 1.0F, 0.8F);
