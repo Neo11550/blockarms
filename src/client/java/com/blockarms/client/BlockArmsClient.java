@@ -1,8 +1,6 @@
 package com.blockarms.client;
 
-import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.core.WritableRegistry;
 import com.blockarms.ModEntities;
 import com.blockarms.ModMenus;
 import com.blockarms.client.gun.AmmoHud;
@@ -35,8 +33,7 @@ public class BlockArmsClient implements ClientModInitializer {
 		ParticleProviderRegistry.getInstance().register(ModParticles.BLOOD, BloodParticle.Provider::new);
 		ParticleProviderRegistry.getInstance().register(ModParticles.CASING, CasingParticle.Provider::new);
 		ParticleProviderRegistry.getInstance().register(ModParticles.SHELL_CASING, CasingParticle.Provider::new);
-		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
-				ModMenus.BULLET_HOLDER, BulletHolderScreen::new);
+		MenuScreens.register(ModMenus.BULLET_HOLDER, BulletHolderScreen::new);
 		EntityRendererRegistry.register(ModEntities.BULLET, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(ModEntities.BARRIER, BarrierRenderer::new);
 		ArmorRenderer.register(new ScrambleHelmetRenderer(), ModItems.SCRAMBLE_HELMET);
