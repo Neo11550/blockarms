@@ -27,6 +27,10 @@ import net.minecraft.world.item.equipment.Equippable;
 
 import com.blockarms.radio.WalkieTalkieItem;
 import com.blockarms.gear.AttachmentItem;
+import com.blockarms.mob.ModMobs;
+
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.SpawnEggItem;
 import com.blockarms.gear.MedicalItem;
 import com.blockarms.gear.MilitaryMaterial;
 import com.blockarms.wall.WallDeployerItem;
@@ -86,6 +90,13 @@ public final class ModItems {
 	public static final Item BANDAGE = register("bandage", properties -> new MedicalItem(properties, false), new Item.Properties().stacksTo(16));
 	public static final Item MEDKIT = register("medkit", properties -> new MedicalItem(properties, true), new Item.Properties().stacksTo(8));
 
+	// Spawn eggs for the mobs.
+	public static final Item BODYGUARD_SPAWN_EGG = egg("bodyguard", ModMobs.BODYGUARD);
+	public static final Item THUG_SPAWN_EGG = egg("thug", ModMobs.THUG);
+	public static final Item RAIDER_SPAWN_EGG = egg("raider", ModMobs.RAIDER);
+	public static final Item MERCENARY_SPAWN_EGG = egg("mercenary", ModMobs.MERCENARY);
+	public static final Item JUGGERNAUT_SPAWN_EGG = egg("juggernaut", ModMobs.JUGGERNAUT);
+
 	/** Only used to draw the flying bullet. */
 	public static final Item BULLET = register("bullet", Item::new, new Item.Properties());
 
@@ -127,6 +138,10 @@ public final class ModItems {
 	public static final Item COLT_PYTHON = gun("colt_python", new GunSpec(16.0F, 0.45F, 8, false, 6, 44, 64.0, 1.5F, 1, AmmoType.SMALL));
 	public static final Item SPAS12 = gun("spas12", new GunSpec(4.0F, 0.15F, 10, false, 8, 70, 32.0, 6.5F, 9, AmmoType.SHELL));
 	public static final Item KRISS_VECTOR = gun("kriss_vector", new GunSpec(9.0F, 0.2F, 1, true, 25, 34, 48.0, 2.2F, 1, AmmoType.SMALL));
+
+	private static Item egg(String name, EntityType<?> type) {
+		return register(name + "_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(type));
+	}
 
 	private static Item.Properties headGear() {
 		return new Item.Properties().stacksTo(1)

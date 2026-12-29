@@ -5,6 +5,8 @@ import com.blockarms.ModEntities;
 import com.blockarms.ModMenus;
 import com.blockarms.client.gear.GearClient;
 import com.blockarms.client.gun.AmmoHud;
+import com.blockarms.client.mob.GunnerRenderer;
+import com.blockarms.mob.ModMobs;
 import com.blockarms.client.radio.RadioClient;
 import com.blockarms.client.wall.BarrierRenderer;
 import com.blockarms.client.gun.CasingParticle;
@@ -40,6 +42,11 @@ public class BlockArmsClient implements ClientModInitializer {
 		MenuScreens.register(ModMenus.BULLET_HOLDER, BulletHolderScreen::new);
 		EntityRendererRegistry.register(ModEntities.BULLET, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(ModEntities.BARRIER, BarrierRenderer::new);
+		EntityRendererRegistry.register(ModMobs.THUG, context -> new GunnerRenderer<>(context, "thug"));
+		EntityRendererRegistry.register(ModMobs.RAIDER, context -> new GunnerRenderer<>(context, "raider"));
+		EntityRendererRegistry.register(ModMobs.MERCENARY, context -> new GunnerRenderer<>(context, "mercenary"));
+		EntityRendererRegistry.register(ModMobs.JUGGERNAUT, context -> new GunnerRenderer<>(context, "juggernaut"));
+		EntityRendererRegistry.register(ModMobs.BODYGUARD, context -> new GunnerRenderer<>(context, "bodyguard"));
 		ArmorRenderer.register(new ScrambleHelmetRenderer(), ModItems.SCRAMBLE_HELMET);
 
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {

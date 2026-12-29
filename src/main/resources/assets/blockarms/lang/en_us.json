@@ -102,5 +102,19 @@
  "message.blockarms.goggles_up": "Goggles up",
  "message.blockarms.goggles_down": "Goggles down",
  "key.blockarms.goggles": "Flip night vision goggles",
- "key.blockarms.detach": "Take off vest and attachments"
+ "key.blockarms.detach": "Take off vest and attachments",
+ "entity.blockarms.thug": "Thug",
+ "item.blockarms.thug_spawn_egg": "Thug Spawn Egg",
+ "entity.blockarms.raider": "Raider",
+ "item.blockarms.raider_spawn_egg": "Raider Spawn Egg",
+ "entity.blockarms.mercenary": "Mercenary",
+ "item.blockarms.mercenary_spawn_egg": "Mercenary Spawn Egg",
+ "entity.blockarms.juggernaut": "Juggernaut",
+ "item.blockarms.juggernaut_spawn_egg": "Juggernaut Spawn Egg",
+ "entity.blockarms.bodyguard": "Bodyguard",
+ "item.blockarms.bodyguard_spawn_egg": "Bodyguard Spawn Egg",
+ "message.blockarms.helmet": "Their helmet took it!",
+ "message.blockarms.guard.hired": "Your bodyguard is with you",
+ "message.blockarms.guard.stay": "Bodyguard: holding here (%s/%s health)",
+ "message.blockarms.guard.follow": "Bodyguard: following you (%s/%s health)"
 }

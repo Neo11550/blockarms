@@ -1,5 +1,6 @@
 package com.blockarms;
 
+import com.blockarms.mob.ModMobs;
 import com.blockarms.gear.Gear;
 import com.blockarms.radio.Radio;
 import net.fabricmc.api.ModInitializer;
@@ -23,6 +24,7 @@ public class BlockArms implements ModInitializer {
 		ModMenus.initialize();
 		Radio.initialize();
 		Gear.initialize();
+		ModMobs.initialize();
 		GunControls.initialize();
 		Threats.initialize();
 	}

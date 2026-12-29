@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "blockarms:item/thug_spawn_egg"
+ }
+}
