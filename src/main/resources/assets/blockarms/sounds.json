@@ -1,44 +1,392 @@
 {
- "shot_pistol": {
-  "subtitle": "subtitles.blockarms.shot_pistol",
+ "shot_ak47": {
+  "subtitle": "subtitles.blockarms.shot",
   "sounds": [
-   "blockarms:shot_pistol"
+   "blockarms:shot_ak47"
   ]
  },
- "shot_smg": {
-  "subtitle": "subtitles.blockarms.shot_smg",
-  "sounds": [
-   "blockarms:shot_smg"
-  ]
- },
- "shot_rifle": {
-  "subtitle": "subtitles.blockarms.shot_rifle",
-  "sounds": [
-   "blockarms:shot_rifle"
-  ]
- },
- "shot_sniper": {
-  "subtitle": "subtitles.blockarms.shot_sniper",
-  "sounds": [
-   "blockarms:shot_sniper"
-  ]
- },
- "shot_shotgun": {
-  "subtitle": "subtitles.blockarms.shot_shotgun",
-  "sounds": [
-   "blockarms:shot_shotgun"
-  ]
- },
- "reload": {
+ "reload_ak47": {
   "subtitle": "subtitles.blockarms.reload",
   "sounds": [
-   "blockarms:reload"
+   "blockarms:reload_ak47"
+  ]
+ },
+ "shot_m16": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_m16"
+  ]
+ },
+ "reload_m16": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_m16"
+  ]
+ },
+ "shot_m4_carbine": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_m4_carbine"
+  ]
+ },
+ "reload_m4_carbine": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_m4_carbine"
+  ]
+ },
+ "shot_ar15": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_ar15"
+  ]
+ },
+ "reload_ar15": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_ar15"
+  ]
+ },
+ "shot_steyr_aug": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_steyr_aug"
+  ]
+ },
+ "reload_steyr_aug": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_steyr_aug"
+  ]
+ },
+ "shot_fn_fal": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_fn_fal"
+  ]
+ },
+ "reload_fn_fal": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_fn_fal"
+  ]
+ },
+ "shot_hk_g36": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_hk_g36"
+  ]
+ },
+ "reload_hk_g36": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_hk_g36"
+  ]
+ },
+ "shot_scar_h": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_scar_h"
+  ]
+ },
+ "reload_scar_h": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_scar_h"
+  ]
+ },
+ "shot_m249_saw": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_m249_saw"
+  ]
+ },
+ "reload_m249_saw": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_m249_saw"
+  ]
+ },
+ "shot_barrett_m82": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_barrett_m82"
+  ]
+ },
+ "reload_barrett_m82": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_barrett_m82"
+  ]
+ },
+ "shot_awm": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_awm"
+  ]
+ },
+ "reload_awm": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_awm"
+  ]
+ },
+ "shot_lee_enfield": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_lee_enfield"
+  ]
+ },
+ "reload_lee_enfield": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_lee_enfield"
+  ]
+ },
+ "shot_mosin_nagant": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_mosin_nagant"
+  ]
+ },
+ "reload_mosin_nagant": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_mosin_nagant"
+  ]
+ },
+ "shot_winchester_1894": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_winchester_1894"
+  ]
+ },
+ "reload_winchester_1894": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_winchester_1894"
+  ]
+ },
+ "shot_ruger_1022": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_ruger_1022"
+  ]
+ },
+ "reload_ruger_1022": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_ruger_1022"
+  ]
+ },
+ "shot_remington_870": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_remington_870"
+  ]
+ },
+ "reload_remington_870": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_remington_870"
+  ]
+ },
+ "shot_mossberg_500": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_mossberg_500"
+  ]
+ },
+ "reload_mossberg_500": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_mossberg_500"
+  ]
+ },
+ "shot_spas12": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_spas12"
+  ]
+ },
+ "reload_spas12": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_spas12"
+  ]
+ },
+ "shot_uzi": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_uzi"
+  ]
+ },
+ "reload_uzi": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_uzi"
+  ]
+ },
+ "shot_mp5": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_mp5"
+  ]
+ },
+ "reload_mp5": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_mp5"
+  ]
+ },
+ "shot_p90": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_p90"
+  ]
+ },
+ "reload_p90": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_p90"
+  ]
+ },
+ "shot_thompson": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_thompson"
+  ]
+ },
+ "reload_thompson": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_thompson"
+  ]
+ },
+ "shot_kriss_vector": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_kriss_vector"
+  ]
+ },
+ "reload_kriss_vector": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_kriss_vector"
+  ]
+ },
+ "shot_glock17": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_glock17"
+  ]
+ },
+ "reload_glock17": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_glock17"
+  ]
+ },
+ "shot_desert_eagle": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_desert_eagle"
+  ]
+ },
+ "reload_desert_eagle": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_desert_eagle"
+  ]
+ },
+ "shot_colt_m1911": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_colt_m1911"
+  ]
+ },
+ "reload_colt_m1911": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_colt_m1911"
+  ]
+ },
+ "shot_beretta_92fs": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_beretta_92fs"
+  ]
+ },
+ "reload_beretta_92fs": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_beretta_92fs"
+  ]
+ },
+ "shot_sig_p226": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_sig_p226"
+  ]
+ },
+ "reload_sig_p226": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_sig_p226"
+  ]
+ },
+ "shot_colt_python": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_colt_python"
+  ]
+ },
+ "reload_colt_python": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_colt_python"
   ]
  },
  "empty": {
   "subtitle": "subtitles.blockarms.empty",
   "sounds": [
    "blockarms:empty"
+  ]
+ },
+ "radio_in": {
+  "subtitle": "subtitles.blockarms.radio",
+  "sounds": [
+   "blockarms:radio_in"
+  ]
+ },
+ "radio_out": {
+  "subtitle": "subtitles.blockarms.radio",
+  "sounds": [
+   "blockarms:radio_out"
+  ]
+ },
+ "radio_tune": {
+  "subtitle": "subtitles.blockarms.radio",
+  "sounds": [
+   "blockarms:radio_tune"
+  ]
+ },
+ "wall_deploy": {
+  "subtitle": "subtitles.blockarms.wall",
+  "sounds": [
+   "blockarms:wall_deploy"
+  ]
+ },
+ "hit": {
+  "subtitle": "subtitles.blockarms.hit",
+  "sounds": [
+   "blockarms:hit"
+  ]
+ },
+ "attach": {
+  "subtitle": "subtitles.blockarms.attach",
+  "sounds": [
+   "blockarms:attach"
   ]
  }
 }

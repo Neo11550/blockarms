@@ -1,7 +1,5 @@
 package com.blockarms;
 
-import net.minecraft.sounds.SoundEvent;
-
 /**
  * Stats for one gun. Change the numbers in ModItems to rebalance.
  *
@@ -16,5 +14,5 @@ import net.minecraft.sounds.SoundEvent;
  * @param pellets     bullets per shot (more than 1 for shotguns)
  */
 public record GunSpec(float damage, float penetration, int interval, boolean auto, int magazine, int reload,
-		double range, float spread, int pellets, AmmoType ammo, SoundEvent sound) {
+		double range, float spread, int pellets, AmmoType ammo) {
 }

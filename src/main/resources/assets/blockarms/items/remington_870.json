@@ -1,14 +1,6 @@
 {
  "model": {
-  "type": "minecraft:condition",
-  "property": "minecraft:using_item",
-  "on_true": {
-   "type": "minecraft:model",
-   "model": "blockarms:item/remington_870_aim"
-  },
-  "on_false": {
-   "type": "minecraft:model",
-   "model": "blockarms:item/remington_870"
-  }
+  "type": "minecraft:model",
+  "model": "blockarms:item/remington_870"
  }
 }

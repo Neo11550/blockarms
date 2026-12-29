@@ -3,6 +3,7 @@ package com.blockarms.client;
 import com.blockarms.ModEntities;
 import com.blockarms.ModMenus;
 import com.blockarms.client.gun.AmmoHud;
+import com.blockarms.client.wall.BarrierRenderer;
 import com.blockarms.client.gun.CasingParticle;
 import com.blockarms.client.gun.GunAnim;
 import com.blockarms.ModItems;
@@ -34,6 +35,7 @@ public class BlockArmsClient implements ClientModInitializer {
 		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
 				ModMenus.BULLET_HOLDER, BulletHolderScreen::new);
 		EntityRendererRegistry.register(ModEntities.BULLET, ThrownItemRenderer::new);
+		EntityRendererRegistry.register(ModEntities.BARRIER, BarrierRenderer::new);
 		ArmorRenderer.register(new ScrambleHelmetRenderer(), ModItems.SCRAMBLE_HELMET);
 
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {

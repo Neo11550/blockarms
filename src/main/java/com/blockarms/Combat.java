@@ -35,9 +35,10 @@ public final class Combat {
 	private static final Set<String> HUMANOIDS = Set.of("player", "zombie", "husk", "drowned", "zombie_villager",
 			"skeleton", "stray", "wither_skeleton", "bogged", "parched", "piglin", "piglin_brute", "zombified_piglin",
 			"villager", "wandering_trader", "pillager", "vindicator", "evoker", "illusioner", "witch", "enderman",
-			"iron_golem", "mannequin");
+			"iron_golem", "mannequin", "warden", "giant", "copper_golem",
+			"thug", "bandit", "raider", "mercenary", "marksman", "breacher", "heavy_gunner", "juggernaut", "bodyguard", "field_medic");
 	/** Too big to kill or knock out with one head shot. */
-	private static final Set<String> BOSSES = Set.of("wither", "warden", "ender_dragon", "elder_guardian");
+	private static final Set<String> BOSSES = Set.of("wither", "ender_dragon", "elder_guardian");
 
 	public static Part part(LivingEntity target, Vec3 from, Vec3 motion) {
 		// Someone lying down is just one big target.
@@ -55,7 +56,7 @@ public final class Combat {
 		String type = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).getPath();
 
 		if (HUMANOIDS.contains(type)) {
-			if (height >= (type.equals("enderman") ? 0.82 : 0.75)) {
+			if (height >= (type.equals("enderman") ? 0.82 : type.equals("warden") ? 0.72 : 0.75)) {
 				return Part.HEAD;
 			}
 

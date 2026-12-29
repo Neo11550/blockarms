@@ -1,5 +1,7 @@
 package com.blockarms;
 
+import com.blockarms.wall.BarrierEntity;
+
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -16,6 +18,14 @@ public final class ModEntities {
 					.clientTrackingRange(10)
 					.updateInterval(1)
 					.build(BULLET_KEY));
+
+	private static final ResourceKey<EntityType<?>> BARRIER_KEY = ResourceKey.create(Registries.ENTITY_TYPE, BlockArms.id("barrier"));
+
+	public static final EntityType<BarrierEntity> BARRIER = Registry.register(BuiltInRegistries.ENTITY_TYPE, BARRIER_KEY,
+			EntityType.Builder.<BarrierEntity>of(BarrierEntity::new, MobCategory.MISC)
+					.sized(BarrierEntity.WIDTH, BarrierEntity.HEIGHT)
+					.clientTrackingRange(10)
+					.build(BARRIER_KEY));
 
 	public static void initialize() {
 	}
