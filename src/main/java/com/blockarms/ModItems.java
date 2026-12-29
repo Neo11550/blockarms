@@ -51,32 +51,39 @@ public final class ModItems {
 					.setAsset(ScrambleMaterial.ASSET)
 					.build()));
 
-	public static final Item AK47 = gun("ak47", new GunSpec(15.0F, 0.6F, 2, true, 30, 50, 80.0, 2.2F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
-	public static final Item M16 = gun("m16", new GunSpec(14.0F, 0.65F, 2, true, 30, 46, 96.0, 1.2F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
-	public static final Item M4_CARBINE = gun("m4_carbine", new GunSpec(13.0F, 0.65F, 2, true, 30, 42, 80.0, 1.5F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
-	public static final Item AR15 = gun("ar15", new GunSpec(14.0F, 0.65F, 4, false, 30, 42, 96.0, 0.8F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
-	public static final Item GLOCK17 = gun("glock17", new GunSpec(7.0F, 0.25F, 4, false, 17, 24, 48.0, 2.0F, 1, AmmoType.SMALL, ModSounds.SHOT_PISTOL));
-	public static final Item DESERT_EAGLE = gun("desert_eagle", new GunSpec(14.0F, 0.45F, 10, false, 7, 32, 64.0, 2.5F, 1, AmmoType.SMALL, ModSounds.SHOT_SNIPER));
-	public static final Item UZI = gun("uzi", new GunSpec(7.0F, 0.25F, 1, true, 32, 36, 40.0, 5.0F, 1, AmmoType.SMALL, ModSounds.SHOT_SMG));
-	public static final Item MP5 = gun("mp5", new GunSpec(8.0F, 0.3F, 2, true, 30, 36, 48.0, 1.8F, 1, AmmoType.SMALL, ModSounds.SHOT_SMG));
-	public static final Item P90 = gun("p90", new GunSpec(7.0F, 0.55F, 1, true, 50, 52, 56.0, 2.2F, 1, AmmoType.SMALL, ModSounds.SHOT_SMG));
-	public static final Item BARRETT_M82 = gun("barrett_m82", new GunSpec(60.0F, 0.95F, 30, false, 10, 70, 160.0, 0.1F, 1, AmmoType.HEAVY, ModSounds.SHOT_SNIPER));
-	public static final Item REMINGTON_870 = gun("remington_870", new GunSpec(4.0F, 0.15F, 18, false, 6, 60, 32.0, 6.0F, 8, AmmoType.SHELL, ModSounds.SHOT_SHOTGUN));
-	public static final Item MOSSBERG_500 = gun("mossberg_500", new GunSpec(4.0F, 0.15F, 16, false, 6, 56, 32.0, 7.0F, 8, AmmoType.SHELL, ModSounds.SHOT_SHOTGUN));
-	public static final Item COLT_M1911 = gun("colt_m1911", new GunSpec(9.0F, 0.2F, 5, false, 7, 26, 48.0, 1.8F, 1, AmmoType.SMALL, ModSounds.SHOT_PISTOL));
-	public static final Item BERETTA_92FS = gun("beretta_92fs", new GunSpec(7.0F, 0.25F, 4, false, 15, 26, 48.0, 1.8F, 1, AmmoType.SMALL, ModSounds.SHOT_PISTOL));
-	public static final Item SIG_P226 = gun("sig_p226", new GunSpec(8.0F, 0.3F, 5, false, 15, 26, 56.0, 1.5F, 1, AmmoType.SMALL, ModSounds.SHOT_PISTOL));
-	public static final Item RUGER_1022 = gun("ruger_1022", new GunSpec(5.0F, 0.1F, 3, false, 10, 30, 64.0, 0.8F, 1, AmmoType.SMALL, ModSounds.SHOT_PISTOL));
-	public static final Item WINCHESTER_1894 = gun("winchester_1894", new GunSpec(17.0F, 0.55F, 14, false, 7, 50, 96.0, 0.6F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
-	public static final Item STEYR_AUG = gun("steyr_aug", new GunSpec(14.0F, 0.65F, 2, true, 30, 46, 96.0, 1.1F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
-	public static final Item FN_FAL = gun("fn_fal", new GunSpec(18.0F, 0.75F, 3, true, 20, 50, 96.0, 1.8F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
-	public static final Item HK_G36 = gun("hk_g36", new GunSpec(14.0F, 0.65F, 2, true, 30, 44, 96.0, 1.2F, 1, AmmoType.RIFLE, ModSounds.SHOT_RIFLE));
-	public static final Item THOMPSON = gun("thompson", new GunSpec(9.0F, 0.2F, 2, true, 50, 60, 48.0, 2.5F, 1, AmmoType.SMALL, ModSounds.SHOT_SMG));
-	public static final Item LEE_ENFIELD = gun("lee_enfield", new GunSpec(19.0F, 0.75F, 22, false, 10, 60, 128.0, 0.3F, 1, AmmoType.RIFLE, ModSounds.SHOT_SNIPER));
-	public static final Item MOSIN_NAGANT = gun("mosin_nagant", new GunSpec(20.0F, 0.75F, 26, false, 5, 50, 128.0, 0.3F, 1, AmmoType.RIFLE, ModSounds.SHOT_SNIPER));
+	public static final Item AK47 = gun("ak47", new GunSpec(15.0F, 0.6F, 2, true, 30, 50, 80.0, 2.2F, 1, AmmoType.RIFLE));
+	public static final Item M16 = gun("m16", new GunSpec(14.0F, 0.65F, 2, true, 30, 46, 96.0, 1.2F, 1, AmmoType.RIFLE));
+	public static final Item M4_CARBINE = gun("m4_carbine", new GunSpec(13.0F, 0.65F, 2, true, 30, 42, 80.0, 1.5F, 1, AmmoType.RIFLE));
+	public static final Item AR15 = gun("ar15", new GunSpec(14.0F, 0.65F, 4, false, 30, 42, 96.0, 0.8F, 1, AmmoType.RIFLE));
+	public static final Item GLOCK17 = gun("glock17", new GunSpec(7.0F, 0.25F, 4, false, 17, 24, 48.0, 2.0F, 1, AmmoType.SMALL));
+	public static final Item DESERT_EAGLE = gun("desert_eagle", new GunSpec(14.0F, 0.45F, 10, false, 7, 32, 64.0, 2.5F, 1, AmmoType.SMALL));
+	public static final Item UZI = gun("uzi", new GunSpec(7.0F, 0.25F, 1, true, 32, 36, 40.0, 5.0F, 1, AmmoType.SMALL));
+	public static final Item MP5 = gun("mp5", new GunSpec(8.0F, 0.3F, 2, true, 30, 36, 48.0, 1.8F, 1, AmmoType.SMALL));
+	public static final Item P90 = gun("p90", new GunSpec(7.0F, 0.55F, 1, true, 50, 52, 56.0, 2.2F, 1, AmmoType.SMALL));
+	public static final Item BARRETT_M82 = gun("barrett_m82", new GunSpec(60.0F, 0.95F, 30, false, 10, 70, 160.0, 0.1F, 1, AmmoType.HEAVY));
+	public static final Item REMINGTON_870 = gun("remington_870", new GunSpec(4.0F, 0.15F, 18, false, 6, 60, 32.0, 6.0F, 8, AmmoType.SHELL));
+	public static final Item MOSSBERG_500 = gun("mossberg_500", new GunSpec(4.0F, 0.15F, 16, false, 6, 56, 32.0, 7.0F, 8, AmmoType.SHELL));
+	public static final Item COLT_M1911 = gun("colt_m1911", new GunSpec(9.0F, 0.2F, 5, false, 7, 26, 48.0, 1.8F, 1, AmmoType.SMALL));
+	public static final Item BERETTA_92FS = gun("beretta_92fs", new GunSpec(7.0F, 0.25F, 4, false, 15, 26, 48.0, 1.8F, 1, AmmoType.SMALL));
+	public static final Item SIG_P226 = gun("sig_p226", new GunSpec(8.0F, 0.3F, 5, false, 15, 26, 56.0, 1.5F, 1, AmmoType.SMALL));
+	public static final Item RUGER_1022 = gun("ruger_1022", new GunSpec(5.0F, 0.1F, 3, false, 10, 30, 64.0, 0.8F, 1, AmmoType.SMALL));
+	public static final Item WINCHESTER_1894 = gun("winchester_1894", new GunSpec(17.0F, 0.55F, 14, false, 7, 50, 96.0, 0.6F, 1, AmmoType.RIFLE));
+	public static final Item STEYR_AUG = gun("steyr_aug", new GunSpec(14.0F, 0.65F, 2, true, 30, 46, 96.0, 1.1F, 1, AmmoType.RIFLE));
+	public static final Item FN_FAL = gun("fn_fal", new GunSpec(18.0F, 0.75F, 3, true, 20, 50, 96.0, 1.8F, 1, AmmoType.RIFLE));
+	public static final Item HK_G36 = gun("hk_g36", new GunSpec(14.0F, 0.65F, 2, true, 30, 44, 96.0, 1.2F, 1, AmmoType.RIFLE));
+	public static final Item THOMPSON = gun("thompson", new GunSpec(9.0F, 0.2F, 2, true, 50, 60, 48.0, 2.5F, 1, AmmoType.SMALL));
+	public static final Item LEE_ENFIELD = gun("lee_enfield", new GunSpec(19.0F, 0.75F, 22, false, 10, 60, 128.0, 0.3F, 1, AmmoType.RIFLE));
+	public static final Item MOSIN_NAGANT = gun("mosin_nagant", new GunSpec(20.0F, 0.75F, 26, false, 5, 50, 128.0, 0.3F, 1, AmmoType.RIFLE));
+
+	public static final Item SCAR_H = gun("scar_h", new GunSpec(18.0F, 0.75F, 3, true, 20, 48, 96.0, 1.5F, 1, AmmoType.RIFLE));
+	public static final Item AWM = gun("awm", new GunSpec(45.0F, 0.9F, 30, false, 5, 56, 160.0, 0.1F, 1, AmmoType.HEAVY));
+	public static final Item M249_SAW = gun("m249_saw", new GunSpec(13.0F, 0.65F, 1, true, 100, 110, 96.0, 2.4F, 1, AmmoType.RIFLE));
+	public static final Item COLT_PYTHON = gun("colt_python", new GunSpec(16.0F, 0.45F, 8, false, 6, 44, 64.0, 1.5F, 1, AmmoType.SMALL));
+	public static final Item SPAS12 = gun("spas12", new GunSpec(4.0F, 0.15F, 10, false, 8, 70, 32.0, 6.5F, 9, AmmoType.SHELL));
+	public static final Item KRISS_VECTOR = gun("kriss_vector", new GunSpec(9.0F, 0.2F, 1, true, 25, 34, 48.0, 2.2F, 1, AmmoType.SMALL));
 
 	private static Item gun(String name, GunSpec spec) {
-		return register(name, properties -> new GunItem(properties, spec), new Item.Properties()
+		return register(name, properties -> new GunItem(properties, name, spec), new Item.Properties()
 				.stacksTo(1)
 				.component(LOADED, 0)
 				// Right-click aiming: walk slower, no sprinting.

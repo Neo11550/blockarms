@@ -17,7 +17,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -34,11 +33,33 @@ import net.minecraft.world.phys.Vec3;
 public class GunItem extends Item {
 	private static final Map<UUID, Long> NEXT_SHOT = new HashMap<>();
 
+	private final String name;
 	private final GunSpec spec;
+	private final SoundEvent shotSound;
+	private final SoundEvent reloadSound;
 
-	public GunItem(Properties properties, GunSpec spec) {
+	public GunItem(Properties properties, String name, GunSpec spec) {
 		super(properties);
+		this.name = name;
 		this.spec = spec;
+		this.shotSound = ModSounds.register("shot_" + name);
+		this.reloadSound = ModSounds.register("reload_" + name);
+	}
+
+	public String gunName() {
+		return this.name;
+	}
+
+	public GunSpec spec() {
+		return this.spec;
+	}
+
+	public SoundEvent shotSound() {
+		return this.shotSound;
+	}
+
+	public SoundEvent reloadSound() {
+		return this.reloadSound;
 	}
 
 	/** Right-click aims. Shooting and reloading arrive through {@link GunControls}. */
@@ -71,12 +92,12 @@ public class GunItem extends Item {
 		ServerLevel level = (ServerLevel) player.level();
 		long now = level.getGameTime();
 
-		if (player.hasEffect(ModEffects.KNOCKED_OUT) || player.getCooldowns().isOnCooldown(stack) || now < NEXT_SHOT.getOrDefault(player.getUUID(), 0L)) {
+		if (player.hasEffect(ModEffects.KNOCKED_OUT) || GunControls.isReloading(player) || player.getCooldowns().isOnCooldown(stack) || now < NEXT_SHOT.getOrDefault(player.getUUID(), 0L)) {
 			return;
 		}
 
 		if (loaded(stack) <= 0) {
-			reload(player, stack);
+			startReload(player, stack);
 			return;
 		}
 
@@ -86,7 +107,9 @@ public class GunItem extends Item {
 
 	private void shoot(ServerLevel level, Player player, ItemStack stack) {
 		stack.set(ModItems.LOADED, loaded(stack) - 1);
-		play(level, player, this.spec.sound(), 1.6F, 0.95F + level.getRandom().nextFloat() * 0.1F);
+		float volume = this.spec.range() >= 128 ? 3.0F : 2.0F;
+		play(level, player, this.shotSound, volume, 0.96F + level.getRandom().nextFloat() * 0.08F);
+		GunEvents.broadcast(player, GunEventPayload.FIRE, 0);
 
 		boolean aiming = player.isUsingItem();
 		Vec3 eye = player.getEyePosition();
@@ -140,52 +163,40 @@ public class GunItem extends Item {
 		}
 	}
 
-	void reload(ServerPlayer player, ItemStack stack) {
-		ServerLevel level = (ServerLevel) player.level();
-		int missing = this.spec.magazine() - loaded(stack);
-
-		if (missing <= 0 || player.hasEffect(ModEffects.KNOCKED_OUT) || player.getCooldowns().isOnCooldown(stack)) {
+	/** Begins a reload. The ammo goes in when the animation is over, see {@link GunControls}. */
+	void startReload(ServerPlayer player, ItemStack stack) {
+		if (loaded(stack) >= this.spec.magazine() || player.hasEffect(ModEffects.KNOCKED_OUT)
+				|| GunControls.isReloading(player) || player.getCooldowns().isOnCooldown(stack)) {
 			return;
 		}
 
-		int added = player.hasInfiniteMaterials() ? missing : takeAmmo(player, missing);
-
-		if (added == 0) {
-			play(level, player, ModSounds.EMPTY, 1.0F, 1.0F);
+		if (!player.hasInfiniteMaterials() && Ammo.count(player, this.spec.ammo()) == 0) {
+			play((ServerLevel) player.level(), player, ModSounds.EMPTY, 1.0F, 1.0F);
 			player.getCooldowns().addCooldown(stack, 10);
 			player.sendOverlayMessage(Component.translatable("message.blockarms.no_ammo",
 					Component.translatable(this.spec.ammo().item().getDescriptionId())));
 			return;
 		}
 
-		stack.set(ModItems.LOADED, loaded(stack) + added);
-		player.getCooldowns().addCooldown(stack, this.spec.reload());
-		play(level, player, ModSounds.RELOAD, 1.0F, 1.0F);
+		player.stopUsingItem();
+		GunControls.beginReload(player, stack, this.spec.reload());
+		GunEvents.broadcast(player, GunEventPayload.RELOAD, this.spec.reload());
 	}
 
-	private int takeAmmo(Player player, int wanted) {
-		Item ammo = this.spec.ammo().item();
-		Inventory inventory = player.getInventory();
-		int taken = 0;
+	void finishReload(ServerPlayer player, ItemStack stack) {
+		int missing = this.spec.magazine() - loaded(stack);
 
-		for (int slot = 0; slot < inventory.getContainerSize() && taken < wanted; slot++) {
-			ItemStack candidate = inventory.getItem(slot);
-
-			if (candidate.getItem() == ammo) {
-				int amount = Math.min(wanted - taken, candidate.getCount());
-				candidate.shrink(amount);
-				taken += amount;
-			}
+		if (missing > 0) {
+			int added = player.hasInfiniteMaterials() ? missing : Ammo.take(player, this.spec.ammo(), missing);
+			stack.set(ModItems.LOADED, loaded(stack) + added);
 		}
-
-		return taken;
 	}
 
 	private static void play(ServerLevel level, Player player, SoundEvent sound, float volume, float pitch) {
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), sound, SoundSource.PLAYERS, volume, pitch);
 	}
 
-	private static int loaded(ItemStack stack) {
+	public static int loaded(ItemStack stack) {
 		return stack.getOrDefault(ModItems.LOADED, 0);
 	}
 
