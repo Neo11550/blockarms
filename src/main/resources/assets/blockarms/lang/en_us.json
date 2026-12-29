@@ -54,5 +54,10 @@
  "message.blockarms.arm": "Arm hit",
  "message.blockarms.leg": "Leg hit",
  "effect.blockarms.bleeding": "Bleeding",
- "death.attack.blockarms.bleeding": "%1$s bled out"
+ "death.attack.blockarms.bleeding": "%1$s bled out",
+ "item.blockarms.bullet_holder": "Bullet Holder",
+ "tooltip.blockarms.holder.rounds": "%s rounds inside",
+ "tooltip.blockarms.holder.use": "Right-click to open. Guns reload from it.",
+ "hud.blockarms.reloading": "Reloading",
+ "hud.blockarms.empty": "EMPTY - press R"
 }

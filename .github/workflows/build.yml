@@ -1,5 +1,8 @@
 name: build
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -47,6 +50,7 @@ jobs:
           git commit -qm "${{ job.status }} $GITHUB_SHA"
           git push -qf origin test-results
       - name: Publish the jar
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

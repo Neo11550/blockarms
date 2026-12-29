@@ -40,6 +40,8 @@ public final class ModItems {
 	public static final Item SHOTGUN_SHELLS = register("shotgun_shells", Item::new, new Item.Properties());
 	public static final Item GUN_PARTS = register("gun_parts", Item::new, new Item.Properties());
 
+	public static final Item BULLET_HOLDER = register("bullet_holder", BulletHolderItem::new, new Item.Properties().stacksTo(1));
+
 	/** Only used to draw the flying bullet. */
 	public static final Item BULLET = register("bullet", Item::new, new Item.Properties());
 

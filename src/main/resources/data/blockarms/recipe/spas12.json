@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "B": "minecraft:iron_block",
+  "I": "minecraft:iron_ingot",
+  "K": "minecraft:black_dye",
+  "P": "blockarms:gun_parts"
+ },
+ "pattern": [
+  "BIP",
+  "IKK"
+ ],
+ "result": {
+  "id": "blockarms:spas12"
+ }
+}

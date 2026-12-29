@@ -18,6 +18,7 @@ public class BlockArms implements ModInitializer {
 		ModEntities.initialize();
 		ModParticles.initialize();
 		ModEffects.initialize();
+		ModMenus.initialize();
 		GunControls.initialize();
 		Threats.initialize();
 	}

@@ -1,6 +1,10 @@
 package com.blockarms.client;
 
 import com.blockarms.ModEntities;
+import com.blockarms.ModMenus;
+import com.blockarms.client.gun.AmmoHud;
+import com.blockarms.client.gun.CasingParticle;
+import com.blockarms.client.gun.GunAnim;
 import com.blockarms.ModItems;
 
 import com.blockarms.ModParticles;
@@ -18,11 +22,17 @@ public class BlockArmsClient implements ClientModInitializer {
 	@Override
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	public void onInitializeClient() {
+		GunAnim.initialize();
 		GunInput.initialize();
+		AmmoHud.initialize();
 		ThreatHud.initialize();
 		WoundSway.initialize();
 		BleedHud.initialize();
 		ParticleProviderRegistry.getInstance().register(ModParticles.BLOOD, BloodParticle.Provider::new);
+		ParticleProviderRegistry.getInstance().register(ModParticles.CASING, CasingParticle.Provider::new);
+		ParticleProviderRegistry.getInstance().register(ModParticles.SHELL_CASING, CasingParticle.Provider::new);
+		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
+				ModMenus.BULLET_HOLDER, BulletHolderScreen::new);
 		EntityRendererRegistry.register(ModEntities.BULLET, ThrownItemRenderer::new);
 		ArmorRenderer.register(new ScrambleHelmetRenderer(), ModItems.SCRAMBLE_HELMET);
 
