@@ -24,7 +24,7 @@ public class BarrierRenderer extends EntityRenderer<BarrierEntity, BarrierRender
 	}
 
 	/** Boxes in model pixels, the wall running along x and centred on the origin. */
-	private static final List<String> MATERIALS = List.of("steel", "black", "gun", "brass", "silver");
+	private static final List<String> MATERIALS = List.of("steel", "black", "metal", "brass", "silver");
 	private static final List<List<GunShapes.Box>> BOXES = build();
 
 	public BarrierRenderer(EntityRendererProvider.Context context) {
@@ -61,8 +61,8 @@ public class BarrierRenderer extends EntityRenderer<BarrierEntity, BarrierRender
 			// Raised ribs and corner bolts on both faces.
 			for (int side = -1; side <= 1; side += 2) {
 				float z1 = side > 0 ? 2 : -2.6F;
-				add(boxes, "gun", x + 2, 6, z1, x + 14, 7.5F, z1 + 0.6F);
-				add(boxes, "gun", x + 2, 33, z1, x + 14, 34.5F, z1 + 0.6F);
+				add(boxes, "metal", x + 2, 6, z1, x + 14, 7.5F, z1 + 0.6F);
+				add(boxes, "metal", x + 2, 33, z1, x + 14, 34.5F, z1 + 0.6F);
 
 				for (float bx : new float[] {x + 1.6F, x + 12.9F}) {
 					for (float by : new float[] {3.5F, 36}) {
@@ -75,7 +75,7 @@ public class BarrierRenderer extends EntityRenderer<BarrierEntity, BarrierRender
 		// Posts between and beside the plates, feet, and a striped top rail.
 		for (float x : new float[] {-24.0F, -8.75F, 7.25F, 22.5F}) {
 			add(boxes, "black", x, 0, -3, x + 1.5F, 40, 3);
-			add(boxes, "gun", x - 0.5F, 0, -7, x + 2, 2, 7);
+			add(boxes, "metal", x - 0.5F, 0, -7, x + 2, 2, 7);
 		}
 
 		for (int i = 0; i < 12; i++) {
