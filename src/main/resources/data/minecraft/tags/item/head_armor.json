@@ -1,5 +1,7 @@
 {
+ "replace": false,
  "values": [
+  "blockarms:ballistic_helmet",
   "blockarms:scramble_helmet"
  ]
 }

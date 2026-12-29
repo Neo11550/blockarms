@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "L": "minecraft:leather",
+  "G": "minecraft:glass_pane",
+  "C": "minecraft:charcoal",
+  "I": "minecraft:iron_ingot"
+ },
+ "pattern": [
+  "LLL",
+  "GIG",
+  " C "
+ ],
+ "result": {
+  "id": "blockarms:gas_mask",
+  "count": 1
+ }
+}

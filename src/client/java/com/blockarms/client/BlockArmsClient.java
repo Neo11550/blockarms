@@ -3,6 +3,7 @@ package com.blockarms.client;
 import net.minecraft.client.gui.screens.MenuScreens;
 import com.blockarms.ModEntities;
 import com.blockarms.ModMenus;
+import com.blockarms.client.gear.GearClient;
 import com.blockarms.client.gun.AmmoHud;
 import com.blockarms.client.radio.RadioClient;
 import com.blockarms.client.wall.BarrierRenderer;
@@ -29,6 +30,7 @@ public class BlockArmsClient implements ClientModInitializer {
 		GunInput.initialize();
 		AmmoHud.initialize();
 		RadioClient.initialize(GunInput.CATEGORY);
+		GearClient.initialize(GunInput.CATEGORY);
 		ThreatHud.initialize();
 		WoundSway.initialize();
 		BleedHud.initialize();

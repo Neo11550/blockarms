@@ -26,7 +26,15 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
 
 import com.blockarms.radio.WalkieTalkieItem;
+import com.blockarms.gear.AttachmentItem;
+import com.blockarms.gear.MedicalItem;
+import com.blockarms.gear.MilitaryMaterial;
 import com.blockarms.wall.WallDeployerItem;
+
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 public final class ModItems {
 	private static final List<Item> ALL = new ArrayList<>();
@@ -48,6 +56,35 @@ public final class ModItems {
 	public static final Item WALL_DEPLOYER = register("wall_deployer", WallDeployerItem::new, new Item.Properties().stacksTo(16));
 
 	public static final Item WALKIE_TALKIE = register("walkie_talkie", WalkieTalkieItem::new, new Item.Properties().stacksTo(1));
+
+	// Military gear.
+	public static final Item PLATE_CARRIER = register("plate_carrier",
+			properties -> new AttachmentItem(properties, EquipmentSlot.CHEST, "tooltip.blockarms.vest"),
+			new Item.Properties()
+					.humanoidArmor(MilitaryMaterial.INSTANCE, ArmorType.CHESTPLATE)
+					.durability(ArmorType.CHESTPLATE.getDurability(MilitaryMaterial.BASE_DURABILITY)));
+	public static final Item BALLISTIC_HELMET = register("ballistic_helmet", Item::new, new Item.Properties()
+			.humanoidArmor(MilitaryMaterial.INSTANCE, ArmorType.HELMET)
+			.durability(ArmorType.HELMET.getDurability(MilitaryMaterial.BASE_DURABILITY)));
+	public static final Item NIGHT_VISION_GOGGLES = register("night_vision_goggles",
+			properties -> new AttachmentItem(properties, EquipmentSlot.HEAD, "tooltip.blockarms.goggles"),
+			headGear());
+	public static final Item GAS_MASK = register("gas_mask",
+			properties -> new AttachmentItem(properties, EquipmentSlot.HEAD, "tooltip.blockarms.gas_mask"),
+			headGear());
+	public static final Item COMBAT_PANTS = register("combat_pants", Item::new, new Item.Properties()
+			.humanoidArmor(MilitaryMaterial.INSTANCE, ArmorType.LEGGINGS)
+			.durability(ArmorType.LEGGINGS.getDurability(MilitaryMaterial.BASE_DURABILITY)));
+	public static final Item COMBAT_BOOTS = register("combat_boots", Item::new, new Item.Properties()
+			.humanoidArmor(MilitaryMaterial.INSTANCE, ArmorType.BOOTS)
+			.durability(ArmorType.BOOTS.getDurability(MilitaryMaterial.BASE_DURABILITY))
+			.attributes(ItemAttributeModifiers.builder()
+					.add(Attributes.ARMOR, new AttributeModifier(BlockArms.id("boots_armor"), 2.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET)
+					.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(BlockArms.id("boots_toughness"), 2.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET)
+					.add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(BlockArms.id("boots_landing"), -0.4, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.FEET)
+					.build()));
+	public static final Item BANDAGE = register("bandage", properties -> new MedicalItem(properties, false), new Item.Properties().stacksTo(16));
+	public static final Item MEDKIT = register("medkit", properties -> new MedicalItem(properties, true), new Item.Properties().stacksTo(8));
 
 	/** Only used to draw the flying bullet. */
 	public static final Item BULLET = register("bullet", Item::new, new Item.Properties());
@@ -90,6 +127,13 @@ public final class ModItems {
 	public static final Item COLT_PYTHON = gun("colt_python", new GunSpec(16.0F, 0.45F, 8, false, 6, 44, 64.0, 1.5F, 1, AmmoType.SMALL));
 	public static final Item SPAS12 = gun("spas12", new GunSpec(4.0F, 0.15F, 10, false, 8, 70, 32.0, 6.5F, 9, AmmoType.SHELL));
 	public static final Item KRISS_VECTOR = gun("kriss_vector", new GunSpec(9.0F, 0.2F, 1, true, 25, 34, 48.0, 2.2F, 1, AmmoType.SMALL));
+
+	private static Item.Properties headGear() {
+		return new Item.Properties().stacksTo(1)
+				.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)
+						.setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
+						.build());
+	}
 
 	private static Item gun(String name, GunSpec spec) {
 		return register(name, properties -> new GunItem(properties, name, spec), new Item.Properties()
