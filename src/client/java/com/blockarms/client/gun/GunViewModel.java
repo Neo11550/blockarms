@@ -104,9 +104,9 @@ public final class GunViewModel {
 		}
 
 		// Where the whole gun sits, in camera space.
-		float scale = shortGun ? 0.55F : 0.52F;
-		Vector3f hip = shortGun ? new Vector3f(0.17F * side, -0.215F, -0.58F) : new Vector3f(0.23F * side, -0.265F, -0.52F);
-		Vector3f sights = new Vector3f(0, -(gun.sight() - gun.gripY()) * scale / 16, -gun.eye() * scale / 16);
+		float scale = shortGun ? 0.55F : 0.5F;
+		Vector3f hip = shortGun ? new Vector3f(0.17F * side, -0.2F, -0.62F) : new Vector3f(0.21F * side, -0.215F, -0.64F);
+		Vector3f sights = new Vector3f(0, -(gun.sight() - gun.gripY()) * scale / 16, -(gun.eye() + 3) * scale / 16);
 		Vector3f place = hip.lerp(sights, aiming);
 
 		float kick = 0;

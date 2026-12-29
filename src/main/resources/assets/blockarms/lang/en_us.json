@@ -75,5 +75,13 @@
  "entity.blockarms.barrier": "Ballistic Barrier",
  "tooltip.blockarms.wall": "Right-click to stand a bulletproof wall in front of you",
  "tooltip.blockarms.wall.pack": "Sneak + right-click the wall with an empty hand to pack it up",
- "message.blockarms.no_room": "No room for a barrier here"
+ "message.blockarms.no_room": "No room for a barrier here",
+ "item.blockarms.walkie_talkie": "Walkie-Talkie",
+ "tooltip.blockarms.radio.channel": "Channel %s",
+ "tooltip.blockarms.radio.use": "Right-click or press Y to talk",
+ "key.blockarms.radio": "Open radio",
+ "screen.blockarms.radio": "Radio",
+ "screen.blockarms.radio.title": "RADIO  CH %s",
+ "screen.blockarms.radio.message": "Message, then Enter",
+ "screen.blockarms.radio.code": "Channel code, then Enter"
 }

@@ -25,6 +25,7 @@ import net.minecraft.world.item.component.UseEffects;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
 
+import com.blockarms.radio.WalkieTalkieItem;
 import com.blockarms.wall.WallDeployerItem;
 
 public final class ModItems {
@@ -45,6 +46,8 @@ public final class ModItems {
 	public static final Item BULLET_HOLDER = register("bullet_holder", BulletHolderItem::new, new Item.Properties().stacksTo(1));
 
 	public static final Item WALL_DEPLOYER = register("wall_deployer", WallDeployerItem::new, new Item.Properties().stacksTo(16));
+
+	public static final Item WALKIE_TALKIE = register("walkie_talkie", WalkieTalkieItem::new, new Item.Properties().stacksTo(1));
 
 	/** Only used to draw the flying bullet. */
 	public static final Item BULLET = register("bullet", Item::new, new Item.Properties());

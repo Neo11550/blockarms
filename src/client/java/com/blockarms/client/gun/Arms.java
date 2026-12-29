@@ -47,7 +47,7 @@ final class Arms {
 		poseStack.mulPose(frame);
 		box(poseStack, collector, light, skin, half, length, depth, right ? 40 : 32, right ? 16 : 48, width);
 		// The sleeve layer of the skin, a touch bigger.
-		box(poseStack, collector, light, skin, half + 0.006F, length + 0.006F, depth + 0.006F, right ? 40 : 48, right ? 32 : 48, width);
+		box(poseStack, collector, light, skin, half + 0.011F, length + 0.011F, depth + 0.011F, right ? 40 : 48, right ? 32 : 48, width);
 		poseStack.popPose();
 	}
 

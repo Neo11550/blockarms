@@ -16,10 +16,11 @@ import net.minecraft.client.KeyMapping;
 /** Left mouse fires the gun instead of punching or mining; R reloads. */
 final class GunInput {
 	private static boolean held;
+	static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(BlockArms.id("guns"));
 
 	static void initialize() {
 		KeyMapping reload = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.blockarms.reload",
-				InputConstants.Type.KEYBOARD, InputConstants.KEY_R, KeyMapping.Category.register(BlockArms.id("guns"))));
+				InputConstants.Type.KEYBOARD, InputConstants.KEY_R, CATEGORY));
 
 		ClientPreAttackCallback.EVENT.register((client, player, clickCount) -> {
 			if (!(player.getMainHandItem().getItem() instanceof GunItem)) {
