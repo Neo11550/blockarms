@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "blockarms:mission_flare"
+  },
+  "title": {
+   "translate": "advancements.blockarms.wave3.title"
+  },
+  "description": {
+   "translate": "advancements.blockarms.wave3.description"
+  },
+  "frame": "task",
+  "announce_to_chat": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "blockarms:root"
+}

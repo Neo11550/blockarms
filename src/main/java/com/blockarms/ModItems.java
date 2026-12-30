@@ -158,7 +158,7 @@ public final class ModItems {
 				.component(DataComponents.USE_EFFECTS, new UseEffects(false, false, 0.5F)));
 	}
 
-	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
+	public static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, BlockArms.id(name));
 		Item item = factory.apply(properties.setId(key));
 		Registry.register(BuiltInRegistries.ITEM, key, item);

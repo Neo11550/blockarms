@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "blockarms:desert_eagle"
+  },
+  "title": {
+   "translate": "advancements.blockarms.rob.title"
+  },
+  "description": {
+   "translate": "advancements.blockarms.rob.description"
+  },
+  "frame": "task",
+  "announce_to_chat": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "blockarms:root"
+}

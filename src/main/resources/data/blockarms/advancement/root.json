@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "blockarms:glock17"
+  },
+  "title": {
+   "translate": "advancements.blockarms.root.title"
+  },
+  "description": {
+   "translate": "advancements.blockarms.root.description"
+  },
+  "frame": "task",
+  "announce_to_chat": false,
+  "background": "minecraft:gui/advancements/backgrounds/stone"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "blockarms:m249_saw"
+  },
+  "title": {
+   "translate": "advancements.blockarms.juggernaut.title"
+  },
+  "description": {
+   "translate": "advancements.blockarms.juggernaut.description"
+  },
+  "frame": "challenge",
+  "announce_to_chat": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "blockarms:root"
+}

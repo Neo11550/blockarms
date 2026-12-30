@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "blockarms:practice_target"
+  },
+  "title": {
+   "translate": "advancements.blockarms.bullseye.title"
+  },
+  "description": {
+   "translate": "advancements.blockarms.bullseye.description"
+  },
+  "frame": "task",
+  "announce_to_chat": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "blockarms:root"
+}

@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "blockarms:plate_carrier"
+  },
+  "title": {
+   "translate": "advancements.blockarms.mission.title"
+  },
+  "description": {
+   "translate": "advancements.blockarms.mission.description"
+  },
+  "frame": "challenge",
+  "announce_to_chat": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "blockarms:wave3"
+}

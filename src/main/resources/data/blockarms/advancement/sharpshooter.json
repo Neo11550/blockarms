@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "blockarms:awm"
+  },
+  "title": {
+   "translate": "advancements.blockarms.sharpshooter.title"
+  },
+  "description": {
+   "translate": "advancements.blockarms.sharpshooter.description"
+  },
+  "frame": "challenge",
+  "announce_to_chat": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "blockarms:bullseye"
+}

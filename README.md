@@ -30,6 +30,11 @@ All keys can be changed in Options > Controls.
 Hold a gun and point it at a villager (within 10 blocks). They drop emeralds and diamonds, then turn into a broke villager
 for 5 minutes, after which they can be robbed again. Babies are left alone.
 
+## Things to do
+- **Practice Target**: right-click to set it up, then shoot it. The middle scores 10. Sneak + right-click with an empty hand to pick it up. Recipe: plank, redstone, plank on top, then two sticks down the middle.
+- **Mission Flare**: right-click to fight 5 waves of enemies for emeralds, diamonds, ammo and first aid kits. Recipe: redstone, gunpowder, paper in a column.
+- **Goals**: press L to see the ArmedBlocks advancement tab.
+
 ## Bullet Holder
 Holds up to 8 stacks of any mix of ammo. Right-click to open it. Guns reload straight from it.
 

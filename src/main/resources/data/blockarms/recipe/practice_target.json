@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "W": "minecraft:oak_planks",
+  "S": "minecraft:stick",
+  "R": "minecraft:redstone"
+ },
+ "pattern": [
+  "WRW",
+  " S ",
+  " S "
+ ],
+ "result": {
+  "id": "blockarms:practice_target",
+  "count": 1
+ }
+}

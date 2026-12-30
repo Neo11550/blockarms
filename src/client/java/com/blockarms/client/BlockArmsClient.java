@@ -42,6 +42,7 @@ public class BlockArmsClient implements ClientModInitializer {
 		MenuScreens.register(ModMenus.BULLET_HOLDER, BulletHolderScreen::new);
 		EntityRendererRegistry.register(ModEntities.BULLET, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(ModEntities.BARRIER, BarrierRenderer::new);
+		EntityRendererRegistry.register(com.blockarms.play.PlayItems.TARGET_ENTITY, com.blockarms.client.play.TargetRenderer::new);
 		EntityRendererRegistry.register(ModMobs.THUG, context -> new GunnerRenderer<>(context, "thug"));
 		EntityRendererRegistry.register(ModMobs.RAIDER, context -> new GunnerRenderer<>(context, "raider"));
 		EntityRendererRegistry.register(ModMobs.MERCENARY, context -> new GunnerRenderer<>(context, "mercenary"));

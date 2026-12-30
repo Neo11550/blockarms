@@ -66,6 +66,7 @@ public final class Robbery {
 	private static void rob(ServerLevel level, ServerPlayer player, Villager villager) {
 		villager.setAttached(BROKE_UNTIL, level.getGameTime() + BROKE_TICKS);
 		villager.setUnhappyCounter(60);
+		com.blockarms.play.Goals.award(player, "rob");
 		villager.spawnAtLocation(level, new ItemStack(Items.EMERALD, 2 + level.getRandom().nextInt(4)));
 		villager.spawnAtLocation(level, new ItemStack(Items.DIAMOND, 1 + level.getRandom().nextInt(2)));
 		level.playSound(null, villager.getX(), villager.getY(), villager.getZ(), SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, 1.0F, 1.2F);

@@ -412,6 +412,7 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		check(felled, "head shot did not fell the warden (health was " + health[0] + ")");
 		run("kill @e[type=!minecraft:player]");
 		robbery();
+		play();
 	}
 
 	/** Pointing a gun at a villager empties their pockets, once, and changes their look. */
@@ -432,6 +433,71 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		check(emeralds >= 2 && emeralds <= 5, "robbery gave " + emeralds + " emeralds");
 		check(diamonds >= 1 && diamonds <= 2, "robbery gave " + diamonds + " diamonds");
 		run("kill @e[type=!minecraft:player]");
+	}
+
+	/** The practice target scores a shot, and a whole mission can be won. */
+	private void play() {
+		clear();
+		face(0, 0);
+		hold("blockarms:practice_target");
+		use();
+		int targets = this.server.computeOnServer(s -> targets(s).size());
+		check(targets == 1, "practice target was not set up");
+		hold("blockarms:glock17[blockarms:loaded=5]");
+		this.server.runOnServer(s -> {
+			ServerPlayer player = player(s);
+			var target = targets(s).get(0);
+			double up = target.getY() + com.blockarms.play.TargetEntity.CENTRE - player.getEyeY();
+			double dx = target.getX() - player.getX();
+			double dz = target.getZ() - player.getZ();
+			player.connection.teleport(player.getX(), player.getY(), player.getZ(), (float) Math.toDegrees(Math.atan2(-dx, dz)),
+					(float) -Math.toDegrees(Math.atan2(up, Math.hypot(dx, dz))));
+		});
+		this.context.getInput().holdKey(options -> options.keyUse);
+		this.context.waitTicks(20);
+		tap();
+		this.context.waitTicks(3);
+		shot("target-hit");
+		this.context.getInput().releaseKey(options -> options.keyUse);
+		this.context.waitTicks(20);
+		int score = this.server.computeOnServer(s -> targets(s).get(0).total());
+		check(score >= 8, "a centred shot scored " + score);
+		check(goal("root") && (score < 10 || goal("bullseye")), "shooting goals not awarded");
+		run("kill @e[type=!minecraft:player]");
+
+		clear();
+		face(0, 10);
+		run("effect give @a minecraft:resistance infinite 4 true");
+		hold("blockarms:mission_flare");
+		use();
+		this.context.waitTicks(80);
+		shot("mission");
+
+		for (int wave = 1; wave <= 5; wave++) {
+			int enemies = this.server.computeOnServer(s -> near(s).size());
+			check(enemies >= 2, "wave " + wave + " had " + enemies + " enemies");
+			run("kill @e[type=!minecraft:player]");
+			this.context.waitTicks(150);
+		}
+
+		check(goal("mission"), "mission was not completed");
+		check(this.server.computeOnServer(s -> player(s).getInventory().countItem(net.minecraft.world.item.Items.DIAMOND)) >= 6, "no mission reward");
+		run("advancement grant @a until blockarms:juggernaut");
+		this.context.getInput().pressKey(options -> options.keyAdvancements);
+		this.context.waitTicks(20);
+		shot("goals");
+		this.context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+		this.context.waitTicks(10);
+	}
+
+	private boolean goal(String name) {
+		return this.server.computeOnServer(s -> player(s).getAdvancements()
+				.getOrStartProgress(s.getAdvancements().get(com.blockarms.BlockArms.id(name))).isDone());
+	}
+
+	private static List<com.blockarms.play.TargetEntity> targets(MinecraftServer s) {
+		ServerPlayer player = player(s);
+		return ((ServerLevel) player.level()).getEntitiesOfClass(com.blockarms.play.TargetEntity.class, player.getBoundingBox().inflate(16.0));
 	}
 
 	private static int loose(MinecraftServer s, Item item) {
