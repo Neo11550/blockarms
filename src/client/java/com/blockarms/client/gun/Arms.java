@@ -13,9 +13,9 @@ import net.minecraft.world.entity.player.PlayerModelType;
 
 /** The player's own arms, holding the gun, at their normal Minecraft shape. */
 final class Arms {
-	private static final float THICKNESS = 0.155F;
-	/** A Minecraft arm is three times as long as it is wide. Keeping that shape means it never stretches. */
-	private static final float LENGTH = THICKNESS * 3;
+	private static final float THICKNESS = 0.17F;
+	/** Always the same size, close to a Minecraft arm's shape, so it never stretches. */
+	private static final float LENGTH = 0.6F;
 
 	/**
 	 * Draws one arm, using the player's skin.
@@ -27,6 +27,12 @@ final class Arms {
 			boolean right, Vector3f shoulder, Vector3f hand) {
 		Vector3f along = new Vector3f(hand).sub(shoulder);
 		along.normalize();
+
+		// Point steeply enough up from below that the far end of the arm stays off the screen.
+		if (along.y < 0.75F) {
+			float flat = (float) Math.sqrt((1 - 0.75F * 0.75F) / Math.max(1.0E-4F, along.x * along.x + along.z * along.z));
+			along.set(along.x * flat, 0.75F, along.z * flat);
+		}
 
 		// Build the arm's own axes: y runs from the elbow to the hand.
 		Vector3f side = new Vector3f(along).cross(0, 0.35F, -1).normalize();

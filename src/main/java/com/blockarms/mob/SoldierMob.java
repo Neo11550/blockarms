@@ -142,6 +142,12 @@ public class SoldierMob extends Monster implements Gunner {
 		}
 	}
 
+	/** They stay where they are, however far away the players go. */
+	@Override
+	public boolean removeWhenFarAway(double distanceSquared) {
+		return false;
+	}
+
 	@Override
 	public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason,
 			@Nullable SpawnGroupData data) {
