@@ -19,7 +19,12 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew build -x runClientGameTest --stacktrace 2>&1 | tee build.log
+          # Mojang's download server sometimes drops a request, so try a few times.
+          for attempt in 1 2 3; do
+            ./gradlew build -x runClientGameTest --stacktrace 2>&1 | tee build.log && break
+            grep -q 'DownloadException' build.log && [ "$attempt" -lt 3 ] || exit 1
+            sleep 30
+          done
       - name: Play-test in the real game
         shell: bash
         run: |
