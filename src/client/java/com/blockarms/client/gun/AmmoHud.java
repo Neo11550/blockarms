@@ -42,6 +42,12 @@ public final class AmmoHud {
 		String small = " / " + (player.hasInfiniteMaterials() ? "∞" : String.valueOf(Ammo.count(player, gun.spec().ammo())));
 		int width = Math.max(92, font.width(stack.getHoverName()) + 12);
 
+		// On a narrow screen a long gun name would cover the hunger bar, so the panel moves up above it.
+		if (right - width < graphics.guiWidth() / 2 + 94) {
+			bottom -= 46;
+		}
+
+
 		graphics.fill(right - width, bottom - 30, right, bottom, 0x90000000);
 		graphics.fill(right - width, bottom - 30, right - width + 2, bottom, 0xFFF2C230);
 		graphics.text(font, stack.getHoverName(), right - width + 7, bottom - 25, 0xFFB8BCC4);
