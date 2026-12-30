@@ -11,26 +11,27 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.PlayerModelType;
 
-/** The player's own arms, reaching from the bottom of the screen to the gun. */
+/** The player's own arms, holding the gun, at their normal Minecraft shape. */
 final class Arms {
-	private static final float THICKNESS = 0.115F;
+	private static final float THICKNESS = 0.155F;
+	/** A Minecraft arm is three times as long as it is wide. Keeping that shape means it never stretches. */
+	private static final float LENGTH = THICKNESS * 3;
 
 	/**
 	 * Draws one arm, using the player's skin.
 	 *
-	 * @param shoulder where the arm comes from, in camera space
+	 * @param shoulder the direction the arm comes from, in camera space
 	 * @param hand     where the hand ends up, in camera space
 	 */
 	static void arm(PoseStack poseStack, SubmitNodeCollector collector, int light, AbstractClientPlayer player,
 			boolean right, Vector3f shoulder, Vector3f hand) {
 		Vector3f along = new Vector3f(hand).sub(shoulder);
-		float length = Math.max(0.85F, along.length());
 		along.normalize();
 
 		// Build the arm's own axes: y runs from the elbow to the hand.
 		Vector3f side = new Vector3f(along).cross(0, 0.35F, -1).normalize();
 		Vector3f front = new Vector3f(side).cross(along).normalize();
-		Vector3f start = new Vector3f(along).mul(-length + 0.035F).add(hand);
+		Vector3f start = new Vector3f(along).mul(-LENGTH + 0.035F).add(hand);
 		Matrix4f frame = new Matrix4f(
 				side.x, side.y, side.z, 0,
 				along.x, along.y, along.z, 0,
@@ -45,9 +46,9 @@ final class Arms {
 
 		poseStack.pushPose();
 		poseStack.mulPose(frame);
-		box(poseStack, collector, light, skin, half, length, depth, right ? 40 : 32, right ? 16 : 48, width);
+		box(poseStack, collector, light, skin, half, LENGTH, depth, right ? 40 : 32, right ? 16 : 48, width);
 		// The sleeve layer of the skin, a touch bigger.
-		box(poseStack, collector, light, skin, half + 0.011F, length + 0.011F, depth + 0.011F, right ? 40 : 48, right ? 32 : 48, width);
+		box(poseStack, collector, light, skin, half + 0.011F, LENGTH + 0.011F, depth + 0.011F, right ? 40 : 48, right ? 32 : 48, width);
 		poseStack.popPose();
 	}
 

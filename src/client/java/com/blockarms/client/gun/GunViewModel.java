@@ -23,18 +23,14 @@ import net.minecraft.world.item.ItemStack;
 public final class GunViewModel {
 	private static final Identifier FLASH = BlockArms.id("textures/misc/muzzle_flash.png");
 
-	/** How far along aiming and sprinting are, stepped every tick. */
+	/** How far along aiming is, stepped every tick. */
 	private static float aim;
 	private static float oldAim;
-	private static float sprint;
-	private static float oldSprint;
 
 	static void tick(LocalPlayer player) {
 		boolean aiming = player.isUsingItem() && player.getUseItem().getItem() instanceof GunItem;
 		oldAim = aim;
 		aim = Mth.clamp(aim + (aiming ? 0.34F : -0.34F), 0, 1);
-		oldSprint = sprint;
-		sprint = Mth.clamp(sprint + (player.isSprinting() && !aiming ? 0.2F : -0.2F), 0, 1);
 	}
 
 	/** 0 before {@code from}, 1 after {@code to}, smooth in between. */
@@ -87,7 +83,6 @@ public final class GunViewModel {
 		float reload = sameGun ? state.reloadProgress(now) : -1;
 		float side = player.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;
 		float aiming = reload >= 0 ? 0 : Mth.lerp(partial, oldAim, aim);
-		float running = reload >= 0 ? 0 : Mth.lerp(partial, oldSprint, sprint);
 		boolean shortGun = gun.isShort();
 
 		Motion m = new Motion();
@@ -104,8 +99,8 @@ public final class GunViewModel {
 		}
 
 		// Where the whole gun sits, in camera space.
-		float scale = shortGun ? 0.55F : 0.5F;
-		Vector3f hip = shortGun ? new Vector3f(0.16F * side, -0.2F, -0.64F) : new Vector3f(0.22F * side, -0.232F, -0.76F);
+		float scale = shortGun ? 0.5F : 0.45F;
+		Vector3f hip = shortGun ? new Vector3f(0.13F * side, -0.232F, -0.66F) : new Vector3f(0.18F * side, -0.268F, -0.78F);
 		Vector3f sights = new Vector3f(0, -(gun.sight() - gun.gripY()) * scale / 16, -(gun.eye() + 3) * scale / 16);
 		Vector3f place = hip.lerp(sights, aiming);
 
@@ -121,9 +116,6 @@ public final class GunViewModel {
 		Matrix4f transform = new Matrix4f()
 				.translate(place)
 				.translate(0, -equip * 0.7F, 0)
-				.translate(-0.06F * running * side, -0.05F * running, 0)
-				.rotateY(0.75F * running * side)
-				.rotateX(-0.35F * running)
 				.translate(-0.07F * m.gunLift * side, m.gunLift * 0.14F, kick * push * 0.07F)
 				// At the hip the muzzle angles in towards the crosshair, showing more of the gun's side.
 				.rotateY((shortGun ? 4.0F : 7.0F) * (1 - aiming) * side * Mth.DEG_TO_RAD)
