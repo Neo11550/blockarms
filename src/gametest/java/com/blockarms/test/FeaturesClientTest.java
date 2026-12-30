@@ -411,5 +411,32 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		boolean felled = this.server.computeOnServer(s -> near(s).stream().allMatch(mob -> mob.hasEffect(ModEffects.KNOCKED_OUT)));
 		check(felled, "head shot did not fell the warden (health was " + health[0] + ")");
 		run("kill @e[type=!minecraft:player]");
+		robbery();
+	}
+
+	/** Pointing a gun at a villager empties their pockets, once, and changes their look. */
+	private void robbery() {
+		clear();
+		face(0, 12);
+		run("execute at @p run summon minecraft:villager ~ ~ ~4 {NoAI:1b,Rotation:[180f,0f],VillagerData:{profession:\"minecraft:farmer\",type:\"minecraft:plains\",level:1}}");
+		this.context.waitTicks(20);
+		shot("villager-before");
+		hold("blockarms:glock17[blockarms:loaded=5]");
+		this.context.waitTicks(25);
+		shot("villager-robbed");
+		this.context.waitTicks(40);
+		int emeralds = this.server.computeOnServer(s -> player(s).getInventory().countItem(net.minecraft.world.item.Items.EMERALD)
+				+ loose(s, net.minecraft.world.item.Items.EMERALD));
+		int diamonds = this.server.computeOnServer(s -> player(s).getInventory().countItem(net.minecraft.world.item.Items.DIAMOND)
+				+ loose(s, net.minecraft.world.item.Items.DIAMOND));
+		check(emeralds >= 2 && emeralds <= 5, "robbery gave " + emeralds + " emeralds");
+		check(diamonds >= 1 && diamonds <= 2, "robbery gave " + diamonds + " diamonds");
+		run("kill @e[type=!minecraft:player]");
+	}
+
+	private static int loose(MinecraftServer s, Item item) {
+		ServerPlayer player = player(s);
+		return ((ServerLevel) player.level()).getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, player.getBoundingBox().inflate(16.0))
+				.stream().filter(drop -> drop.getItem().getItem() == item).mapToInt(drop -> drop.getItem().getCount()).sum();
 	}
 }

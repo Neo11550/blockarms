@@ -26,6 +26,10 @@ All keys can be changed in Options > Controls.
 - Each kind of gun has its own reload animation and sounds.
 - The bar under a gun shows the ammo left. Creative needs no ammo.
 
+## Robbing villagers
+Hold a gun and point it at a villager (within 10 blocks). They drop emeralds and diamonds, then turn into a broke villager
+for 5 minutes, after which they can be robbed again. Babies are left alone.
+
 ## Bullet Holder
 Holds up to 8 stacks of any mix of ammo. Right-click to open it. Guns reload straight from it.
 

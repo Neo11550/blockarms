@@ -27,5 +27,6 @@ public class BlockArms implements ModInitializer {
 		ModMobs.initialize();
 		GunControls.initialize();
 		Threats.initialize();
+		Robbery.initialize();
 	}
 }
