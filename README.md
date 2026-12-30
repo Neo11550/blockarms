@@ -1,4 +1,4 @@
-# Block Arms - Fabric mod for Minecraft 26.3
+# ArmedBlocks - Fabric mod for Minecraft 26.3
 
 29 blocky guns, a SCRAMBLE helmet, military gear, a deployable barrier, walkie-talkies and five armed mobs.
 
@@ -6,8 +6,8 @@ The jar is built and tested automatically by GitHub Actions. Download it from th
 
 ## Play
 1. Install Fabric Loader for 26.3 from https://fabricmc.net/use
-2. Put **Fabric API** (26.3 version) and `blockarms-1.0.0.jar` in your `mods` folder. Delete any older Block Arms jar.
-3. Everything is in the **Block Arms** tab in Creative.
+2. Put **Fabric API** (26.3 version) and `ArmedBlocks-1.0.0.jar` in your `mods` folder. Delete any older ArmedBlocks jar.
+3. Everything is in the **ArmedBlocks** tab in Creative.
 
 ## Controls
 | Key | What it does |

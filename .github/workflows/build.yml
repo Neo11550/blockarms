@@ -62,4 +62,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest build/libs/blockarms-1.0.0.jar --title "Block Arms (latest build)" --notes "Minecraft 26.3, needs Fabric API." --target "$GITHUB_SHA"
+          gh release create latest build/libs/ArmedBlocks-1.0.0.jar --title "ArmedBlocks (latest build)" --notes "Minecraft 26.3, needs Fabric API." --target "$GITHUB_SHA"

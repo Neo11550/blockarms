@@ -64,7 +64,7 @@ public final class GunShapes {
 				CYCLES.put(entry.getKey(), new int[] {c.get(0).getAsInt(), c.get(1).getAsInt()});
 			}
 		} catch (Exception e) {
-			throw new IllegalStateException("Block Arms could not read its gun shapes", e);
+			throw new IllegalStateException("ArmedBlocks could not read its gun shapes", e);
 		}
 	}
 
