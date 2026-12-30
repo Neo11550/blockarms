@@ -16,6 +16,7 @@ jobs:
       - name: List signatures
         shell: bash
         run: |
+          set +e +o pipefail
           chmod +x gradlew
           ./gradlew compileClientJava -q || true
           CP=$(find ~/.gradle .gradle -name '*.jar' 2>/dev/null | grep -i -E 'minecraft|fabric' | grep -v -i -E 'sources|natives' | tr '\n' ':')
