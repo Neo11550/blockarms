@@ -1,0 +1,411 @@
+package com.blockarms.test;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.blockarms.GunItem;
+import com.blockarms.ModEffects;
+import com.blockarms.ModItems;
+import com.blockarms.gear.Gear;
+import com.blockarms.mob.ModMobs;
+import com.blockarms.radio.Radio;
+import com.blockarms.wall.BarrierEntity;
+import com.mojang.blaze3d.platform.InputConstants;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+
+import net.minecraft.client.CameraType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.Item;
+
+/** Walks through the guns, gear, gadgets and mobs, taking pictures and checking each one works. */
+@SuppressWarnings("UnstableApiUsage")
+public class FeaturesClientTest implements FabricClientGameTest {
+	private final List<String> failures = new ArrayList<>();
+	private ClientGameTestContext context;
+	private TestServerContext server;
+
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		this.context = context;
+
+		try (TestSingleplayerContext game = context.worldBuilder().create()) {
+			game.getConnection().waitForChunksRender();
+			this.server = game.getServer();
+			run("difficulty normal");
+			run("time set noon");
+			run("gamerule doMobSpawning false");
+			run("gamemode survival @a");
+			run("effect give @a minecraft:resistance infinite 4 true");
+			face(0, 5);
+			context.waitTicks(20);
+
+			guns();
+			reloads();
+			holding();
+			gear();
+			gadgets();
+			mobs();
+		}
+
+		if (!this.failures.isEmpty()) {
+			throw new AssertionError("FEATURE checks failed: " + String.join(" | ", this.failures));
+		}
+	}
+
+	private void run(String command) {
+		this.server.runCommand(command);
+	}
+
+	private void face(float yaw, float pitch) {
+		run("execute as @a at @s run tp @s ~ ~ ~ " + yaw + " " + pitch);
+	}
+
+	private void shot(String name) {
+		this.context.takeScreenshot(name);
+	}
+
+	private void check(boolean ok, String what) {
+		if (!ok) {
+			this.failures.add(what);
+			System.out.println("FEATURE failed: " + what);
+		}
+	}
+
+	private void hold(String item) {
+		run("item replace entity @a weapon.mainhand with " + item);
+		this.context.waitTicks(14);
+	}
+
+	private void clear() {
+		run("kill @e[type=!minecraft:player]");
+		run("clear @a");
+		this.context.waitTicks(25);
+		run("kill @e[type=minecraft:item]");
+		run("kill @e[type=minecraft:experience_orb]");
+		this.context.waitTicks(2);
+	}
+
+	private static ServerPlayer player(MinecraftServer s) {
+		return s.getPlayerList().getPlayers().get(0);
+	}
+
+	private static List<Mob> near(MinecraftServer s) {
+		ServerPlayer player = player(s);
+		return ((ServerLevel) player.level()).getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(32.0), Mob::isAlive);
+	}
+
+	private static int walls(MinecraftServer s) {
+		ServerPlayer player = player(s);
+		return ((ServerLevel) player.level()).getEntitiesOfClass(BarrierEntity.class, player.getBoundingBox().inflate(16.0)).size();
+	}
+
+	private void use() {
+		this.context.getInput().holdKey(options -> options.keyUse);
+		this.context.waitTicks(2);
+		this.context.getInput().releaseKey(options -> options.keyUse);
+		this.context.waitTicks(10);
+	}
+
+	private void tap() {
+		this.context.getInput().holdKey(options -> options.keyAttack);
+		this.context.waitTicks(2);
+		this.context.getInput().releaseKey(options -> options.keyAttack);
+	}
+
+	/** A first-person picture of every gun, and a few through the sights. */
+	private void guns() {
+		List<String> names = new ArrayList<>();
+
+		for (Item item : BuiltInRegistries.ITEM) {
+			if (item instanceof GunItem gun) {
+				names.add(gun.gunName());
+			}
+		}
+
+		check(names.size() >= 29, "only " + names.size() + " guns registered");
+
+		for (String name : names) {
+			hold("blockarms:" + name + "[blockarms:loaded=5]");
+			shot("gun-" + name);
+		}
+
+		for (String name : new String[] {"glock17", "colt_python", "awm", "m16", "spas12"}) {
+			hold("blockarms:" + name + "[blockarms:loaded=5]");
+			this.context.getInput().holdKey(options -> options.keyUse);
+			this.context.waitTicks(12);
+			shot("aim-" + name);
+			this.context.getInput().releaseKey(options -> options.keyUse);
+			this.context.waitTicks(6);
+		}
+
+		// The instant of firing.
+		for (String name : new String[] {"desert_eagle", "remington_870"}) {
+			hold("blockarms:" + name + "[blockarms:loaded=5]");
+			this.context.getInput().holdKey(options -> options.keyAttack);
+			this.context.waitTicks(1);
+			shot("fire-" + name);
+			this.context.getInput().releaseKey(options -> options.keyAttack);
+			this.context.waitTicks(20);
+		}
+
+		face(0, 5);
+	}
+
+	/** Three moments from each kind of reload, loading out of a Bullet Holder. */
+	private void reloads() {
+		clear();
+		run("item replace entity @a weapon.offhand with blockarms:bullet_holder[minecraft:container=["
+				+ "{slot:0,item:{id:\"blockarms:rifle_rounds\",count:64}},{slot:1,item:{id:\"blockarms:small_rounds\",count:64}},"
+				+ "{slot:2,item:{id:\"blockarms:heavy_rounds\",count:64}},{slot:3,item:{id:\"blockarms:shotgun_shells\",count:64}}]]");
+
+		for (String name : new String[] {"ak47", "glock17", "p90", "m249_saw", "remington_870", "winchester1894", "mosin_nagant", "colt_python"}) {
+			Item item = BuiltInRegistries.ITEM.stream()
+					.filter(i -> i instanceof GunItem gun && gun.gunName().equals(name)).findFirst().orElse(null);
+
+			if (item == null) {
+				check(false, "no gun called " + name);
+				continue;
+			}
+
+			int ticks = ((GunItem) item).spec().reload();
+			hold("blockarms:" + name + "[blockarms:loaded=0]");
+			tap();
+			int done = 0;
+
+			for (float at : new float[] {0.3F, 0.55F, 0.83F}) {
+				int until = (int) (ticks * at);
+				this.context.waitTicks(Math.max(1, until - done));
+				done = Math.max(done + 1, until);
+				shot("reload-" + name + "-" + (int) (at * 100));
+			}
+
+			this.context.waitTicks(ticks - done + 10);
+			int loaded = this.server.computeOnServer(s -> GunItem.loaded(player(s).getMainHandItem()));
+			check(loaded == ((GunItem) item).spec().magazine(), name + " reloaded from holder to " + loaded);
+		}
+
+		// The holder's own screen.
+		run("item replace entity @a weapon.offhand with minecraft:air");
+		hold("blockarms:bullet_holder[minecraft:container=[{slot:0,item:{id:\"blockarms:rifle_rounds\",count:64}},"
+				+ "{slot:5,item:{id:\"blockarms:small_rounds\",count:30}}]]");
+		use();
+		shot("bullet-holder");
+		this.context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+		this.context.waitTicks(10);
+	}
+
+	/** How holding a gun looks to other people. */
+	private void holding() {
+		clear();
+		face(0, 5);
+		hold("blockarms:ak47[blockarms:loaded=30]");
+		this.context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+		this.context.waitTicks(20);
+		shot("third-person-front");
+		this.context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+		this.context.waitTicks(10);
+		shot("third-person-back");
+		this.context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+	}
+
+	private void gear() {
+		clear();
+		face(0, 0);
+		run("item replace entity @a armor.chest with minecraft:iron_chestplate");
+		run("item replace entity @a armor.head with blockarms:scramble_helmet");
+		this.context.waitTicks(10);
+		int before = this.server.computeOnServer(s -> player(s).getArmorValue());
+		hold("blockarms:plate_carrier");
+		use();
+		int after = this.server.computeOnServer(s -> player(s).getArmorValue());
+		check(after == before + 5, "vest on chestplate changed armour " + before + " to " + after);
+		hold("blockarms:night_vision_goggles");
+		use();
+		boolean attached = this.server.computeOnServer(s -> Gear.has(player(s).getItemBySlot(EquipmentSlot.HEAD), ModItems.NIGHT_VISION_GOGGLES));
+		check(attached, "goggles did not clip onto the helmet");
+		this.context.waitTicks(20);
+		check(this.server.computeOnServer(s -> player(s).hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION)), "no night vision");
+
+		run("item replace entity @a weapon.mainhand with minecraft:air");
+		run("item replace entity @a armor.legs with blockarms:combat_pants");
+		run("item replace entity @a armor.feet with blockarms:combat_boots");
+		this.context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+		this.context.waitTicks(20);
+		shot("gear-attached");
+
+		this.context.getInput().pressKey(InputConstants.KEY_H);
+		this.context.waitTicks(10);
+		check(this.server.computeOnServer(s -> player(s).getArmorValue()) < after, "H did not take the vest off");
+		check(this.server.computeOnServer(s -> player(s).getInventory().countItem(ModItems.PLATE_CARRIER)) == 1, "vest not returned");
+
+		run("item replace entity @a armor.head with blockarms:ballistic_helmet");
+		run("item replace entity @a armor.chest with blockarms:plate_carrier");
+		hold("blockarms:gas_mask");
+		use();
+		this.context.waitTicks(10);
+		shot("gear-standalone");
+		this.context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+		this.context.waitTicks(10);
+		shot("gear-back");
+		this.context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+
+		// A first aid kit stops the bleeding.
+		run("effect give @a blockarms:bleeding 60");
+		hold("blockarms:medkit 2");
+		this.context.getInput().holdKey(options -> options.keyUse);
+		this.context.waitTicks(60);
+		this.context.getInput().releaseKey(options -> options.keyUse);
+		this.context.waitTicks(5);
+		check(!this.server.computeOnServer(s -> player(s).hasEffect(ModEffects.BLEEDING)), "medkit left the player bleeding");
+	}
+
+	private void gadgets() {
+		clear();
+		face(0, 5);
+		hold("blockarms:wall_deployer");
+		use();
+		check(this.server.computeOnServer(FeaturesClientTest::walls) == 1, "wall was not placed");
+		check(this.server.computeOnServer(s -> player(s).getMainHandItem().isEmpty()), "wall item was not used up");
+		this.context.waitTicks(20);
+		shot("wall");
+		face(25, 5);
+		this.context.waitTicks(10);
+		shot("wall-side");
+		face(0, 5);
+		hold("blockarms:ak47[blockarms:loaded=30]");
+		this.context.getInput().holdKey(options -> options.keyAttack);
+		this.context.waitTicks(20);
+		this.context.getInput().releaseKey(options -> options.keyAttack);
+		this.context.waitTicks(10);
+		check(this.server.computeOnServer(FeaturesClientTest::walls) == 1, "bullets destroyed the wall");
+
+		clear();
+		hold("blockarms:walkie_talkie");
+		use();
+		this.context.getInput().typeChars("Alpha to base");
+		this.context.getInput().pressKey(InputConstants.KEY_RETURN);
+		this.context.waitTicks(15);
+		this.context.getInput().pressKey(InputConstants.KEY_TAB);
+		this.context.getInput().typeChars("fox7");
+		this.context.getInput().pressKey(InputConstants.KEY_RETURN);
+		this.context.waitTicks(15);
+		String channel = this.server.computeOnServer(s -> Radio.channel(player(s).getMainHandItem()));
+		check(channel.equals("FOX7"), "radio channel is " + channel);
+		this.context.getInput().typeChars("Anyone on this channel? Over.");
+		this.context.getInput().pressKey(InputConstants.KEY_RETURN);
+		this.context.waitTicks(15);
+		shot("radio-panel");
+		this.context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+		this.context.waitTicks(10);
+		shot("radio-hud");
+	}
+
+	private void mobs() {
+		clear();
+		face(0, 8);
+		run("item replace entity @a armor.head with blockarms:scramble_helmet");
+
+		// A line-up, one of each.
+		String[] kinds = {"thug", "raider", "mercenary", "juggernaut", "bodyguard"};
+
+		for (int i = 0; i < kinds.length; i++) {
+			run("execute at @p run summon blockarms:" + kinds[i] + " " + String.format("~%.1f ~ ~7", 4.0 - i * 2.0));
+		}
+
+		this.server.runOnServer(s -> near(s).forEach(mob -> {
+			mob.setNoAi(true);
+			mob.snapTo(mob.getX(), mob.getY(), mob.getZ(), 180.0F, 0.0F);
+			mob.yBodyRot = 180.0F;
+			mob.yHeadRot = 180.0F;
+		}));
+		this.context.waitTicks(30);
+		shot("mobs-lineup");
+		long armed = this.server.computeOnServer(s -> near(s).stream().filter(mob -> mob.getMainHandItem().getItem() instanceof GunItem).count());
+		check(armed == 5, "only " + armed + " of 5 mobs have guns");
+
+		// Helmet bar: some in view, some off to the sides.
+		run("kill @e[type=!minecraft:player]");
+		this.context.waitTicks(30);
+		run("execute at @p run summon blockarms:thug ~-3 ~ ~8");
+		run("execute at @p run summon blockarms:mercenary ~9 ~ ~1");
+		run("execute at @p run summon blockarms:raider ~-7 ~ ~-4");
+		this.server.runOnServer(s -> near(s).forEach(mob -> mob.setNoAi(true)));
+		this.context.waitTicks(10);
+		this.server.runOnServer(s -> near(s).forEach(mob -> mob.setTarget(player(s))));
+		this.context.waitTicks(20);
+		shot("helmet-bar");
+		clear();
+
+		// An enemy must actually open fire and hurt.
+		run("effect clear @a minecraft:resistance");
+		run("attribute @p minecraft:max_health base set 400");
+		run("effect give @a minecraft:instant_health 1 8");
+		face(0, 5);
+		this.context.waitTicks(20);
+		float full = this.server.computeOnServer(s -> player(s).getHealth());
+		run("execute at @p run summon blockarms:mercenary ~ ~ ~14");
+		this.context.waitTicks(30);
+		shot("mercenary-firing");
+		this.context.waitTicks(100);
+		float left = this.server.computeOnServer(s -> player(s).getHealth());
+		check(left < full, "mercenary never hit the player (" + full + " to " + left + ")");
+		run("kill @e[type=!minecraft:player]");
+		run("effect give @a minecraft:resistance infinite 4 true");
+		this.context.waitTicks(30);
+
+		// Juggernaut: boss bar.
+		run("execute at @p run summon blockarms:juggernaut ~ ~ ~9");
+		this.context.waitTicks(40);
+		shot("juggernaut");
+		run("kill @e[type=!minecraft:player]");
+		this.context.waitTicks(30);
+
+		// The bodyguard must fight for the player and never hurt them.
+		run("effect clear @a minecraft:resistance");
+		run("execute at @p run summon blockarms:bodyguard ~2 ~ ~1");
+		this.context.waitTicks(10);
+		run("execute at @p run summon blockarms:thug ~-2 ~ ~12");
+		this.context.waitTicks(200);
+		boolean thugDown = this.server.computeOnServer(s -> near(s).stream()
+				.noneMatch(mob -> mob.getType() == ModMobs.THUG && !mob.hasEffect(ModEffects.KNOCKED_OUT)));
+		check(thugDown, "bodyguard did not take down the thug");
+		boolean guardAlive = this.server.computeOnServer(s -> near(s).stream().anyMatch(mob -> mob.getType() == ModMobs.BODYGUARD));
+		check(guardAlive, "bodyguard died to a thug");
+		face(-60, 10);
+		this.context.waitTicks(10);
+		shot("bodyguard");
+		run("effect give @a minecraft:resistance infinite 4 true");
+		clear();
+
+		// A warden takes head shots like anything else.
+		face(0, 5);
+		run("execute at @p run summon minecraft:warden ~ ~ ~6 {NoAI:1b,Rotation:[180f,0f]}");
+		hold("blockarms:barrett_m82[blockarms:loaded=5]");
+		float[] health = {0};
+		this.server.runOnServer(s -> {
+			Mob warden = near(s).get(0);
+			warden.yBodyRot = 180.0F;
+			health[0] = warden.getHealth();
+			ServerPlayer player = player(s);
+			double up = warden.getY() + warden.getBbHeight() * 0.86 - player.getEyeY();
+			player.connection.teleport(player.getX(), player.getY(), player.getZ(), 0.0F,
+					(float) -Math.toDegrees(Math.atan2(up, warden.getZ() - player.getZ())));
+		});
+		this.context.waitTicks(20);
+		shot("warden");
+		tap();
+		this.context.waitTicks(10);
+		boolean felled = this.server.computeOnServer(s -> near(s).stream().allMatch(mob -> mob.hasEffect(ModEffects.KNOCKED_OUT)));
+		check(felled, "head shot did not fell the warden (health was " + health[0] + ")");
+		run("kill @e[type=!minecraft:player]");
+	}
+}
