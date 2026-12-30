@@ -99,8 +99,8 @@ public final class GunViewModel {
 		}
 
 		// Where the whole gun sits, in camera space.
-		float scale = shortGun ? 0.5F : 0.45F;
-		Vector3f hip = shortGun ? new Vector3f(0.13F * side, -0.232F, -0.66F) : new Vector3f(0.18F * side, -0.268F, -0.78F);
+		float scale = shortGun ? 0.6F : 0.63F;
+		Vector3f hip = shortGun ? new Vector3f(0.27F * side, -0.28F, -0.68F) : new Vector3f(0.41F * side, -0.31F, -0.74F);
 		Vector3f sights = new Vector3f(0, -(gun.sight() - gun.gripY()) * scale / 16, -(gun.eye() + 3) * scale / 16);
 		Vector3f place = hip.lerp(sights, aiming);
 
@@ -117,9 +117,10 @@ public final class GunViewModel {
 				.translate(place)
 				.translate(0, -equip * 0.7F, 0)
 				.translate(-0.07F * m.gunLift * side, m.gunLift * 0.14F, kick * push * 0.07F)
-				// At the hip the muzzle angles in towards the crosshair, showing more of the gun's side.
-				.rotateY((shortGun ? 4.0F : 7.0F) * (1 - aiming) * side * Mth.DEG_TO_RAD)
-				.rotateX(2.5F * (1 - aiming) * Mth.DEG_TO_RAD)
+				// At the hip the gun sits low on one side with the muzzle angled in to the crosshair, as in most shooters.
+				.rotateY((shortGun ? 14.0F : 22.0F) * (1 - aiming) * side * Mth.DEG_TO_RAD)
+				.rotateX((shortGun ? 5.0F : 7.0F) * (1 - aiming) * Mth.DEG_TO_RAD)
+				.rotateZ((shortGun ? -3.0F : -4.0F) * (1 - aiming) * side * Mth.DEG_TO_RAD)
 				.rotateX(kick * climb * Mth.DEG_TO_RAD)
 				.rotateZ(-m.gunRoll * side * Mth.DEG_TO_RAD)
 				.rotateX(m.gunPitch * Mth.DEG_TO_RAD);
@@ -178,8 +179,8 @@ public final class GunViewModel {
 		// Arms last, reaching for wherever the hands ended up.
 		Vector3f right = transform.transformPosition(new Vector3f(m.rightHand).div(16));
 		Vector3f left = transform.transformPosition(new Vector3f(m.leftHand).div(16));
-		Vector3f rightShoulder = new Vector3f(0.55F, -0.78F, 0.02F).lerp(new Vector3f(0.36F, -0.72F, 0.08F), aiming);
-		Vector3f leftShoulder = new Vector3f(shortGun ? -0.12F : -0.3F, -0.8F, -0.1F).lerp(new Vector3f(-0.4F, -0.68F, -0.12F), aiming);
+		Vector3f rightShoulder = new Vector3f(shortGun ? 0.6F : 0.58F, shortGun ? -0.78F : -0.8F, 0.02F).lerp(new Vector3f(0.36F, -0.72F, 0.08F), aiming);
+		Vector3f leftShoulder = new Vector3f(shortGun ? -0.08F : 0.14F, shortGun ? -0.8F : -0.85F, shortGun ? -0.15F : -0.45F).lerp(new Vector3f(-0.4F, -0.68F, -0.12F), aiming);
 		rightShoulder.x *= side;
 		leftShoulder.x *= side;
 		rightShoulder.y -= equip * 0.6F;
