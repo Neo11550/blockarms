@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "B": "minecraft:iron_block",
+  "I": "minecraft:iron_ingot",
+  "K": "minecraft:black_dye",
+  "P": "blockarms:gun_parts",
+  "X": "minecraft:sand"
+ },
+ "pattern": [
+  "IBP",
+  "XKX"
+ ],
+ "result": {
+  "id": "blockarms:scar_h"
+ }
+}

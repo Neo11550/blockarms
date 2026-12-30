@@ -2,6 +2,9 @@ package com.blockarms;
 
 import java.util.Set;
 
+import com.blockarms.mob.Gunner;
+import com.blockarms.mob.SoldierMob;
+
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.Holder;
@@ -139,7 +142,7 @@ public final class Combat {
 			case HEAD -> headShot(level, source, shooter, living, through, point, motion);
 			case BODY -> wound(level, source, living, through, point, motion, 14);
 			case ARM -> {
-				if (wound(level, source, living, through * 0.6F, point, motion, 10) && living.isAlive()) {
+				if (wound(level, source, living, through * 0.6F, point, motion, 10) && living.isAlive() && cripples(level, shooter)) {
 					living.addEffect(living instanceof Player
 							? hidden(ModEffects.ARM_WOUND, 300, 0)
 							: hidden(MobEffects.WEAKNESS, 300, 0));
@@ -147,7 +150,7 @@ public final class Combat {
 				}
 			}
 			case LEG -> {
-				if (wound(level, source, living, through * 0.7F, point, motion, 10) && living.isAlive()) {
+				if (wound(level, source, living, through * 0.7F, point, motion, 10) && living.isAlive() && cripples(level, shooter)) {
 					living.addEffect(hidden(MobEffects.SLOWNESS, 200, 2));
 					tell(shooter, "message.blockarms.leg");
 				}
@@ -157,6 +160,26 @@ public final class Combat {
 
 	private static void headShot(ServerLevel level, DamageSource source, @Nullable Entity shooter, LivingEntity living, float through,
 			Vec3 point, Vec3 motion) {
+		// Mobs hit harder to the head but never finish you outright.
+		if (shooter instanceof Gunner) {
+			wound(level, source, living, through * 1.5F, point, motion, 20);
+			return;
+		}
+
+		if (living instanceof SoldierMob soldier) {
+			if (soldier.helmetStops(level)) {
+				wound(level, source, living, through * 0.5F, point, motion, 4);
+				tell(shooter, "message.blockarms.helmet");
+				return;
+			}
+
+			if (soldier.isBoss()) {
+				wound(level, source, living, through * 3.0F, point, motion, 24);
+				tell(shooter, "message.blockarms.headshot");
+				return;
+			}
+		}
+
 		if (BOSSES.contains(BuiltInRegistries.ENTITY_TYPE.getKey(living.getType()).getPath())) {
 			wound(level, source, living, through * 2.0F, point, motion, 20);
 			return;
@@ -170,6 +193,11 @@ public final class Combat {
 			knockOut(living);
 			tell(shooter, "message.blockarms.knockout");
 		}
+	}
+
+	/** Players' shots always disable a limb they hit; mobs' shots only sometimes. */
+	private static boolean cripples(ServerLevel level, @Nullable Entity shooter) {
+		return !(shooter instanceof Gunner) || level.getRandom().nextFloat() < 0.3F;
 	}
 
 	/** Leaves the target alive on the floor: able to look around, unable to move or fight. */

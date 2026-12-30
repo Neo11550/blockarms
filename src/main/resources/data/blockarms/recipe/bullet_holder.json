@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "L": "minecraft:leather",
+  "S": "minecraft:string",
+  "P": "blockarms:gun_parts"
+ },
+ "pattern": [
+  "S S",
+  "LPL",
+  "LLL"
+ ],
+ "result": {
+  "id": "blockarms:bullet_holder"
+ }
+}

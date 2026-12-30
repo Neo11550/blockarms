@@ -6,7 +6,8 @@
  "environment": "*",
  "entrypoints": {
   "fabric-client-gametest": [
-   "com.blockarms.test.BlockArmsClientTest"
+   "com.blockarms.test.BlockArmsClientTest",
+   "com.blockarms.test.FeaturesClientTest"
   ]
  }
 }

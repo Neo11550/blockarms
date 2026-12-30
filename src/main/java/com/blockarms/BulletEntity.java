@@ -1,8 +1,11 @@
 package com.blockarms;
 
+import com.blockarms.mob.BodyguardMob;
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
@@ -62,6 +65,12 @@ public class BulletEntity extends ThrowableItemProjectile {
 		} else if (this.tickCount >= this.lifetime) {
 			discard();
 		}
+	}
+
+	/** Bullets pass by the shooter's own side. */
+	@Override
+	protected boolean canHitEntity(Entity target) {
+		return super.canHitEntity(target) && !BodyguardMob.friendly(getOwner(), target);
 	}
 
 	@Override

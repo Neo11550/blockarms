@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "B": "blockarms:bandage",
+  "A": "minecraft:golden_apple",
+  "L": "minecraft:leather"
+ },
+ "pattern": [
+  "LBL",
+  "BAB",
+  "LBL"
+ ],
+ "result": {
+  "id": "blockarms:medkit",
+  "count": 1
+ }
+}

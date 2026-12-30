@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "B": "minecraft:iron_block",
+  "P": "blockarms:gun_parts"
+ },
+ "pattern": [
+  "III",
+  "IBI",
+  "P P"
+ ],
+ "result": {
+  "id": "blockarms:wall_deployer",
+  "count": 2
+ }
+}

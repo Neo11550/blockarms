@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "B": "minecraft:iron_block",
+  "D": "minecraft:diamond",
+  "I": "minecraft:iron_ingot",
+  "K": "minecraft:black_dye",
+  "P": "blockarms:gun_parts"
+ },
+ "pattern": [
+  "DDI",
+  "PBK"
+ ],
+ "result": {
+  "id": "blockarms:awm"
+ }
+}
