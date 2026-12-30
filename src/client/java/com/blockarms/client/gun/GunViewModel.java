@@ -124,12 +124,12 @@ public final class GunViewModel {
 				.translate(-0.06F * running * side, -0.05F * running, 0)
 				.rotateY(0.75F * running * side)
 				.rotateX(-0.35F * running)
-				.translate(-0.07F * m.gunLift * side, m.gunLift * 0.1F, kick * push * 0.07F)
+				.translate(-0.07F * m.gunLift * side, m.gunLift * 0.14F, kick * push * 0.07F)
 				// At the hip the muzzle angles in towards the crosshair, showing more of the gun's side.
 				.rotateY((shortGun ? 4.0F : 7.0F) * (1 - aiming) * side * Mth.DEG_TO_RAD)
 				.rotateX(2.5F * (1 - aiming) * Mth.DEG_TO_RAD)
 				.rotateX(kick * climb * Mth.DEG_TO_RAD)
-				.rotateZ(m.gunRoll * side * Mth.DEG_TO_RAD)
+				.rotateZ(-m.gunRoll * side * Mth.DEG_TO_RAD)
 				.rotateX(m.gunPitch * Mth.DEG_TO_RAD);
 
 		if (player.hasEffect(ModEffects.ARM_WOUND)) {
@@ -233,7 +233,7 @@ public final class GunViewModel {
 				m.act.x = -3.4F * back;
 				Vector3f knob = new Vector3f(gun.act().minX() + 1.0F + m.act.x, 8.8F + 2.0F * up, 11.6F);
 				towards(m.rightHand, knob, pulse(k, 0, 0.12F, 0.86F, 1));
-				m.gunRoll += 9 * pulse(k, 0, 0.2F, 0.8F, 1);
+				m.gunRoll -= 9 * pulse(k, 0, 0.2F, 0.8F, 1);
 			}
 			default -> {
 			}
@@ -303,7 +303,7 @@ public final class GunViewModel {
 				}
 			}
 			case "shell" -> {
-				m.gunRoll -= 24 * held;
+				m.gunRoll += 24 * held;
 				m.gunPitch += 6 * held;
 				Vector3f port = new Vector3f(gun.gripX() + 5, 7.0F, 7);
 
@@ -337,7 +337,7 @@ public final class GunViewModel {
 				}
 			}
 			case "clip" -> {
-				m.gunRoll += 18 * held;
+				m.gunRoll -= 12 * held;
 				float up = pulse(p, 0.05F, 0.1F, 0.84F, 0.9F);
 				float back = pulse(p, 0.12F, 0.2F, 0.74F, 0.82F);
 				m.actRoll = 55 * up;
@@ -356,7 +356,7 @@ public final class GunViewModel {
 			}
 			case "revolver" -> {
 				float open = pulse(p, 0.1F, 0.18F, 0.82F, 0.86F);
-				m.gunRoll += 26 * held;
+				m.gunRoll -= 26 * held;
 				m.gunPitch += 28 * pulse(p, 0.24F, 0.3F, 0.36F, 0.44F);
 				m.mag.set(0, -1.0F * open, -3.2F * open);
 				Vector3f cylinder = new Vector3f(gun.gripX() + 4, 9, 3.5F);
