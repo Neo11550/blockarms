@@ -105,7 +105,7 @@ public final class GunViewModel {
 
 		// Where the whole gun sits, in camera space.
 		float scale = shortGun ? 0.55F : 0.5F;
-		Vector3f hip = shortGun ? new Vector3f(0.17F * side, -0.2F, -0.62F) : new Vector3f(0.21F * side, -0.215F, -0.64F);
+		Vector3f hip = shortGun ? new Vector3f(0.16F * side, -0.2F, -0.64F) : new Vector3f(0.22F * side, -0.232F, -0.76F);
 		Vector3f sights = new Vector3f(0, -(gun.sight() - gun.gripY()) * scale / 16, -(gun.eye() + 3) * scale / 16);
 		Vector3f place = hip.lerp(sights, aiming);
 
@@ -124,7 +124,10 @@ public final class GunViewModel {
 				.translate(-0.06F * running * side, -0.05F * running, 0)
 				.rotateY(0.75F * running * side)
 				.rotateX(-0.35F * running)
-				.translate(0, m.gunLift * 0.05F, kick * push * 0.07F)
+				.translate(-0.07F * m.gunLift * side, m.gunLift * 0.1F, kick * push * 0.07F)
+				// At the hip the muzzle angles in towards the crosshair, showing more of the gun's side.
+				.rotateY((shortGun ? 4.0F : 7.0F) * (1 - aiming) * side * Mth.DEG_TO_RAD)
+				.rotateX(2.5F * (1 - aiming) * Mth.DEG_TO_RAD)
 				.rotateX(kick * climb * Mth.DEG_TO_RAD)
 				.rotateZ(m.gunRoll * side * Mth.DEG_TO_RAD)
 				.rotateX(m.gunPitch * Mth.DEG_TO_RAD);

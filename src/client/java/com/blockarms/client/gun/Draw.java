@@ -57,6 +57,17 @@ public final class Draw {
 		}
 	}
 
+	/**
+	 * One quad, wound to face outwards. Needed where nothing is culled: the game lights the
+	 * back of a face differently, so a second copy would flicker against the first.
+	 */
+	static void face(PoseStack.Pose pose, VertexConsumer buffer, int light, float nx, float ny, float nz,
+			float u1, float v1, float u2, float v2, float... p) {
+		for (int i = 3; i >= 0; i--) {
+			vertex(pose, buffer, light, nx, ny, nz, p, i, i < 2 ? u1 : u2, i == 1 || i == 2 ? v1 : v2);
+		}
+	}
+
 	private static void vertex(PoseStack.Pose pose, VertexConsumer buffer, int light, float nx, float ny, float nz,
 			float[] p, int i, float u, float v) {
 		buffer.addVertex(pose, p[i * 3], p[i * 3 + 1], p[i * 3 + 2])

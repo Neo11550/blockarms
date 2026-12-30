@@ -165,9 +165,11 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		clear();
 		run("item replace entity @a weapon.offhand with blockarms:bullet_holder[minecraft:container=["
 				+ "{slot:0,item:{id:\"blockarms:rifle_rounds\",count:64}},{slot:1,item:{id:\"blockarms:small_rounds\",count:64}},"
-				+ "{slot:2,item:{id:\"blockarms:heavy_rounds\",count:64}},{slot:3,item:{id:\"blockarms:shotgun_shells\",count:64}}]]");
+				+ "{slot:2,item:{id:\"blockarms:heavy_rounds\",count:64}},{slot:3,item:{id:\"blockarms:shotgun_shells\",count:64}},"
+				+ "{slot:4,item:{id:\"blockarms:rifle_rounds\",count:64}},{slot:5,item:{id:\"blockarms:rifle_rounds\",count:64}},"
+				+ "{slot:6,item:{id:\"blockarms:small_rounds\",count:64}},{slot:7,item:{id:\"blockarms:small_rounds\",count:64}}]]");
 
-		for (String name : new String[] {"ak47", "glock17", "p90", "m249_saw", "remington_870", "winchester1894", "mosin_nagant", "colt_python"}) {
+		for (String name : new String[] {"ak47", "glock17", "p90", "m249_saw", "remington_870", "winchester_1894", "mosin_nagant", "colt_python"}) {
 			Item item = BuiltInRegistries.ITEM.stream()
 					.filter(i -> i instanceof GunItem gun && gun.gunName().equals(name)).findFirst().orElse(null);
 
@@ -242,9 +244,11 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		this.context.waitTicks(20);
 		shot("gear-attached");
 
+		int dressed = this.server.computeOnServer(s -> player(s).getArmorValue());
 		this.context.getInput().pressKey(InputConstants.KEY_H);
 		this.context.waitTicks(10);
-		check(this.server.computeOnServer(s -> player(s).getArmorValue()) < after, "H did not take the vest off");
+		int stripped = this.server.computeOnServer(s -> player(s).getArmorValue());
+		check(stripped == dressed - 5, "taking the vest off changed armour " + dressed + " to " + stripped);
 		check(this.server.computeOnServer(s -> player(s).getInventory().countItem(ModItems.PLATE_CARRIER)) == 1, "vest not returned");
 
 		run("item replace entity @a armor.head with blockarms:ballistic_helmet");

@@ -33,11 +33,11 @@ public final class ThirdPersonPose {
 		ModelPart support = rightHanded ? leftArm : rightArm;
 		boolean shortGun = gun.isShort();
 
-		trigger.xRot = -Mth.HALF_PI + head.xRot;
-		trigger.yRot = head.yRot - (shortGun ? 0.12F : 0.05F) * side;
+		trigger.xRot = -Mth.HALF_PI + head.xRot + 0.14F;
+		trigger.yRot = head.yRot - (shortGun ? 0.22F : 0.33F) * side;
 		trigger.zRot = 0;
-		support.xRot = -Mth.HALF_PI + head.xRot + (shortGun ? 0 : 0.08F);
-		support.yRot = head.yRot + (shortGun ? 0.55F : 0.75F) * side;
+		support.xRot = -Mth.HALF_PI + head.xRot + (shortGun ? 0.14F : 0.2F);
+		support.yRot = head.yRot + (shortGun ? 0.45F : 0.6F) * side;
 		support.zRot = 0;
 
 		Float reload = state.getData(RELOAD);

@@ -63,13 +63,13 @@ final class Arms {
 			float u3 = (u + 8 + width) / 64.0F;
 			float u4 = (u + 8 + 2 * width) / 64.0F;
 			// v runs from shoulder (top of the texture) to hand (bottom).
-			Draw.quad(pose, buffer, light, -1, 0, 0, u0, bottom, u1, top, -x, 0, -z, -x, y, -z, -x, y, z, -x, 0, z);
-			Draw.quad(pose, buffer, light, 0, 0, 1, u1, bottom, u2, top, -x, 0, z, -x, y, z, x, y, z, x, 0, z);
-			Draw.quad(pose, buffer, light, 1, 0, 0, u2, bottom, (u + 8 + width) / 64.0F, top, x, 0, z, x, y, z, x, y, -z, x, 0, -z);
-			Draw.quad(pose, buffer, light, 0, 0, -1, u3, bottom, u4, top, x, 0, -z, x, y, -z, -x, y, -z, -x, 0, -z);
+			Draw.face(pose, buffer, light, -1, 0, 0, u0, bottom, u1, top, -x, 0, -z, -x, y, -z, -x, y, z, -x, 0, z);
+			Draw.face(pose, buffer, light, 0, 0, 1, u1, bottom, u2, top, -x, 0, z, -x, y, z, x, y, z, x, 0, z);
+			Draw.face(pose, buffer, light, 1, 0, 0, u2, bottom, (u + 8 + width) / 64.0F, top, x, 0, z, x, y, z, x, y, -z, x, 0, -z);
+			Draw.face(pose, buffer, light, 0, 0, -1, u3, bottom, u4, top, x, 0, -z, x, y, -z, -x, y, -z, -x, 0, -z);
 			float capTop = v / 64.0F;
-			Draw.quad(pose, buffer, light, 0, -1, 0, u1, top, u2, capTop, -x, 0, -z, -x, 0, z, x, 0, z, x, 0, -z);
-			Draw.quad(pose, buffer, light, 0, 1, 0, u2, top, (u + 4 + 2 * width) / 64.0F, capTop, -x, y, z, -x, y, -z, x, y, -z, x, y, z);
+			Draw.face(pose, buffer, light, 0, -1, 0, u1, top, u2, capTop, -x, 0, -z, -x, 0, z, x, 0, z, x, 0, -z);
+			Draw.face(pose, buffer, light, 0, 1, 0, u2, top, (u + 4 + 2 * width) / 64.0F, capTop, -x, y, z, -x, y, -z, x, y, -z, x, y, z);
 		});
 	}
 
