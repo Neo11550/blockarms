@@ -161,7 +161,7 @@ public final class Combat {
 	private static void headShot(ServerLevel level, DamageSource source, @Nullable Entity shooter, LivingEntity living, float through,
 			Vec3 point, Vec3 motion) {
 		// Mobs hit harder to the head but never finish you outright.
-		if (shooter instanceof Gunner) {
+		if (shooter instanceof Gunner || shooter instanceof com.blockarms.defense.TurretEntity) {
 			wound(level, source, living, through * 1.5F, point, motion, 20);
 			return;
 		}
@@ -197,7 +197,7 @@ public final class Combat {
 
 	/** Players' shots always disable a limb they hit; mobs' shots only sometimes. */
 	private static boolean cripples(ServerLevel level, @Nullable Entity shooter) {
-		return !(shooter instanceof Gunner) || level.getRandom().nextFloat() < 0.3F;
+		return !(shooter instanceof Gunner || shooter instanceof com.blockarms.defense.TurretEntity) || level.getRandom().nextFloat() < 0.3F;
 	}
 
 	/** Leaves the target alive on the floor: able to look around, unable to move or fight. */

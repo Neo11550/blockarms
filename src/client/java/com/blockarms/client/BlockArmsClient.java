@@ -42,6 +42,13 @@ public class BlockArmsClient implements ClientModInitializer {
 		MenuScreens.register(ModMenus.BULLET_HOLDER, BulletHolderScreen::new);
 		EntityRendererRegistry.register(ModEntities.BULLET, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(ModEntities.BARRIER, BarrierRenderer::new);
+
+		for (com.blockarms.defense.TurretType kind : com.blockarms.defense.TurretType.values()) {
+			EntityRendererRegistry.register(com.blockarms.defense.Defenses.entity(kind), com.blockarms.client.defense.DefenseRenderer::new);
+		}
+
+		EntityRendererRegistry.register(com.blockarms.defense.Defenses.CANNON_ENTITY, com.blockarms.client.defense.DefenseRenderer::new);
+		EntityRendererRegistry.register(com.blockarms.defense.Defenses.CANNONBALL_ENTITY, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
 		EntityRendererRegistry.register(com.blockarms.play.PlayItems.TARGET_ENTITY, com.blockarms.client.play.TargetRenderer::new);
 		EntityRendererRegistry.register(ModMobs.THUG, context -> new GunnerRenderer<>(context, "thug"));
 		EntityRendererRegistry.register(ModMobs.RAIDER, context -> new GunnerRenderer<>(context, "raider"));

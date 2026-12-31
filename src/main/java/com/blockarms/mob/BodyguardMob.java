@@ -298,6 +298,10 @@ public class BodyguardMob extends PathfinderMob implements Gunner {
 
 	/** True if a bullet fired by {@code shooter} should pass harmlessly by {@code target}. */
 	public static boolean friendly(@Nullable Entity shooter, Entity target) {
+		if (shooter instanceof com.blockarms.defense.TurretEntity turret) {
+			return turret.spares(target);
+		}
+
 		if (shooter instanceof SoldierMob) {
 			return target instanceof SoldierMob;
 		}

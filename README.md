@@ -39,6 +39,20 @@ for 5 minutes, after which they can be robbed again. Babies are left alone.
 A black and white rifle: fires as fast as the M249, hits like the Barrett M82 (damage 60, 95% armour piercing) and never needs ammo or reloading.
 Recipe: netherite ingot, nether star, netherite ingot on top of iron block, gun parts, iron block.
 
+## Turrets and cannon
+Right-click to set one up. Normally a turret is yours: it guards you and shoots monsters. **Sneak while placing it** to make an
+enemy turret that shoots players, to fight as a challenge. Sneak + right-click with an empty hand to pick yours up
+(enemy turrets can only be picked up in Creative).
+
+| Turret | Difficulty | Health | Damage | Fire | Range |
+|---|---|---|---|---|---|
+| Sentry | Easy | 40 | 3 | slow | 16 |
+| Gatling | Medium | 90 | 3 | very fast | 24 |
+| Siege | Hard | 200 | 16 | every 1.5 s | 48 |
+
+**Cannon**: right-click it to fire where you look (uses a cannonball in Survival). 40 damage to what it hits, no splash,
+and it breaks at most 5 blocks. Obsidian and bedrock survive.
+
 ## Bullet Holder
 Holds up to 8 stacks of any mix of ammo. Right-click to open it. Guns reload straight from it.
 

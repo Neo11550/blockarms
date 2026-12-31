@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "R": "minecraft:redstone",
+  "P": "blockarms:gun_parts",
+  "B": "minecraft:iron_block",
+  "I": "minecraft:iron_ingot",
+  "D": "minecraft:diamond"
+ },
+ "pattern": [
+  "DPD",
+  "BRB",
+  "I I"
+ ],
+ "result": {
+  "id": "blockarms:siege_turret",
+  "count": 1
+ }
+}

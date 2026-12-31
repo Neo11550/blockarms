@@ -38,6 +38,15 @@ public class BulletEntity extends ThrowableItemProjectile {
 		this.lifetime = (int) Math.ceil(range / SPEED);
 	}
 
+	/** A shot from something that is not alive, such as a turret. */
+	public BulletEntity(Level level, Entity owner, Vec3 at, float damage, float penetration, double range) {
+		super(ModEntities.BULLET, at.x, at.y, at.z, level, new ItemStack(ModItems.BULLET));
+		setOwner(owner);
+		this.damage = damage;
+		this.penetration = penetration;
+		this.lifetime = (int) Math.ceil(range / SPEED);
+	}
+
 	@Override
 	protected Item getDefaultItem() {
 		return ModItems.BULLET;

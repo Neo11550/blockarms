@@ -414,6 +414,7 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		robbery();
 		play();
 		endless();
+		defenses();
 	}
 
 	/** Pointing a gun at a villager empties their pockets, once, and changes their look. */
@@ -521,6 +522,80 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		check(flying >= 5, "eclipse only had " + flying + " bullets in the air");
 		int loaded = this.server.computeOnServer(s -> GunItem.loaded(player(s).getMainHandItem()));
 		check(loaded == 100, "eclipse used up rounds: " + loaded);
+	}
+
+	/** Each turret shoots, an enemy turret hunts the player, and the cannon only breaks a few blocks. */
+	private void defenses() {
+		for (String name : new String[] {"sentry", "gatling", "siege"}) {
+			clear();
+			face(0, 10);
+			run("gamemode creative @a");
+			hold("blockarms:" + name + "_turret");
+			use();
+			run("execute at @p run summon minecraft:husk ~2 ~ ~8 {NoAI:1b,Tags:[\"mark\"],Health:20f,PersistenceRequired:1b}");
+			this.context.waitTicks(100);
+			shot("turret-" + name);
+			float left = this.server.computeOnServer(s -> {
+				ServerPlayer player = player(s);
+				return ((ServerLevel) player.level()).getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+						player.getBoundingBox().inflate(20.0), e -> e.entityTags().contains("mark")).stream()
+						.map(net.minecraft.world.entity.LivingEntity::getHealth).findFirst().orElse(0F);
+			});
+			check(left < 20, name + " turret did not hurt the husk");
+			run("kill @e[type=!minecraft:player]");
+		}
+
+		clear();
+		face(0, 5);
+		run("gamemode creative @a");
+		this.context.getInput().holdKey(options -> options.keyShift);
+		this.context.waitTicks(5);
+		hold("blockarms:sentry_turret");
+		use();
+		this.context.getInput().releaseKey(options -> options.keyShift);
+		run("gamemode survival @a");
+		this.context.waitTicks(80);
+		shot("turret-enemy");
+		float health = this.server.computeOnServer(s -> player(s).getHealth());
+		float full = this.server.computeOnServer(s -> player(s).getMaxHealth());
+		check(health < full, "enemy turret did not shoot the player");
+		run("gamemode creative @a");
+		run("kill @e[type=!minecraft:player]");
+
+		clear();
+		face(0, 0);
+		hold("blockarms:cannon");
+		use();
+		run("execute at @p run fill ~-3 ~ ~10 ~3 ~4 ~10 minecraft:stone");
+		run("execute at @p run summon minecraft:husk ~2.5 ~ ~9 {NoAI:1b,Tags:[\"beside\"],PersistenceRequired:1b}");
+		this.context.waitTicks(10);
+		shot("cannon");
+		this.server.runOnServer(s -> {
+			ServerPlayer player = player(s);
+			var cannon = ((ServerLevel) player.level()).getEntitiesOfClass(com.blockarms.defense.CannonEntity.class,
+					player.getBoundingBox().inflate(8.0)).get(0);
+			cannon.interact(player, net.minecraft.world.InteractionHand.MAIN_HAND, cannon.position());
+		});
+		this.context.waitTicks(30);
+		shot("cannon-fired");
+		int broken = this.server.computeOnServer(s -> {
+			ServerPlayer player = player(s);
+			var base = player.blockPosition();
+			int holes = 0;
+
+			for (int x = -3; x <= 3; x++) {
+				for (int y = 0; y <= 4; y++) {
+					if (player.level().getBlockState(base.offset(x, y, 10)).isAir()) {
+						holes++;
+					}
+				}
+			}
+
+			return holes;
+		});
+		check(broken >= 1 && broken <= 5, "cannonball broke " + broken + " blocks");
+		run("execute at @p run fill ~-3 ~ ~10 ~3 ~4 ~10 minecraft:air");
+		run("kill @e[type=!minecraft:player]");
 	}
 
 	private static int loose(MinecraftServer s, Item item) {

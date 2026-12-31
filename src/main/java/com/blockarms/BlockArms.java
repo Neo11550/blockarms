@@ -28,6 +28,7 @@ public class BlockArms implements ModInitializer {
 		GunControls.initialize();
 		Threats.initialize();
 		Robbery.initialize();
+		com.blockarms.defense.Defenses.initialize();
 		com.blockarms.play.PlayItems.initialize();
 	}
 }

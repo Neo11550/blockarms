@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "R": "minecraft:redstone",
+  "P": "blockarms:gun_parts",
+  "I": "minecraft:iron_ingot"
+ },
+ "pattern": [
+  "PPP",
+  "IRI",
+  "I I"
+ ],
+ "result": {
+  "id": "blockarms:gatling_turret",
+  "count": 1
+ }
+}
