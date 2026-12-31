@@ -84,7 +84,8 @@ public class WarlordMob extends SoldierMob {
 	private int attackIn = 120;
 	private int slam;
 	private int unseen;
-	private int forgotten;
+	/** World time of the last moment he was fighting. Kept in the save, so leaving the area counts too. */
+	private long lastFought;
 	private int loading;
 	/** Damage he can still take; refills over a second. */
 	private float allowance = MOST_PER_SECOND;
@@ -170,6 +171,8 @@ public class WarlordMob extends SoldierMob {
 		if (taken <= 0 || !super.hurtServer(level, source, taken)) {
 			return false;
 		}
+
+		this.lastFought = level.getGameTime();
 
 		this.allowance -= taken;
 
@@ -477,7 +480,13 @@ public class WarlordMob extends SoldierMob {
 
 		if (this.arrival > 0) {
 			arrive(level);
+			this.lastFought = level.getGameTime();
 			return;
+		}
+
+		// Left alone too long - you died or ran - and he is whole again. Checked before he looks for anyone.
+		if (level.getGameTime() - this.lastFought > FORGET_TICKS && (getHealth() < getMaxHealth() || this.phase > 1)) {
+			recover(level);
 		}
 
 		if (this.tickCount % 10 == 0 && (getTarget() == null || !getTarget().isAlive())) {
@@ -487,7 +496,8 @@ public class WarlordMob extends SoldierMob {
 
 		LivingEntity target = getTarget();
 
-		if (target instanceof Player player && (player.hasInfiniteMaterials() || player.isSpectator())) {
+		if (target != null && (target.level() != level || distanceToSqr(target) > 64 * 64
+				|| target instanceof Player player && (player.hasInfiniteMaterials() || player.isSpectator()))) {
 			setTarget(null);
 			target = null;
 		}
@@ -522,19 +532,10 @@ public class WarlordMob extends SoldierMob {
 
 		if (target == null || !target.isAlive()) {
 			this.slam = 0;
-
-			if (++this.forgotten >= FORGET_TICKS) {
-				this.forgotten = 0;
-
-				if (getHealth() < getMaxHealth() || this.phase > 1) {
-					recover(level);
-				}
-			}
-
 			return;
 		}
 
-		this.forgotten = 0;
+		this.lastFought = level.getGameTime();
 
 		if (this.phase == 3 && this.tickCount % 20 == 0) {
 			addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 1, false, false));
@@ -630,6 +631,7 @@ public class WarlordMob extends SoldierMob {
 		output.putInt("Shielded", this.shielded ? 1 : 0);
 		output.putString("Guards", join(this.guards));
 		output.putString("Minions", join(this.minions));
+		output.putLong("LastFought", this.lastFought);
 	}
 
 	@Override
@@ -639,6 +641,7 @@ public class WarlordMob extends SoldierMob {
 		this.shielded = input.getIntOr("Shielded", 0) == 1;
 		split(input.getStringOr("Guards", ""), this.guards);
 		split(input.getStringOr("Minions", ""), this.minions);
+		this.lastFought = input.getLongOr("LastFought", 0);
 		// Give his guards time to load before counting them.
 		this.loading = 100;
 		updateBar(this.guards.size());

@@ -100,7 +100,7 @@ Tips:
 - A ring of fire on the ground is a mortar strike. Run out of it.
 - When he roars up close, **jump** to clear the ground slam.
 - Hiding does not work for long: he comes to find you.
-- Die or run off and he heals back to full.
+- If you die or run away, and nobody keeps fighting him for 15 seconds, he heals back to full.
 - Turrets and bodyguards only do half damage to him.
 
 He drops **the Eclipse**, 16 diamonds, 2 netherite ingots, 32 emeralds and 3 medkits.
