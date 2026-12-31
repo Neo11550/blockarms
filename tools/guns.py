@@ -184,16 +184,20 @@ def stripes(m, x1, x2, y1, y2, w, step, width):
         out += [B(m, x, x + width, y1, y2, .05, 8 + s * (w + .03)) for s in (-1, 1)]; x += step
     return out
 
+def plates(m, x1, x2, y1, y2, z):
+    """thin panels on both sides, so the colour shows from the side but not down the sights"""
+    return [B(m, x1, x2, y1, y2, .07, 8 + s * z) for s in (-1, 1)]
+
 G["eclipse"] = G_("rifle", "mag", "bolt", (5.6, 5.8), (18.0, 8.0), (31.6, 9.9), (9, 10.4), 13.8, 0.9,
     [# skeleton stock: white cheek rest over a black frame
-     B("black", -8, -6.6, 5.2, 11.2, 1.05), *pad(-8, 5.4, 11.0, 1.0), B("white", -6.6, 0, 9.8, 11.2, .8), B("black", -6.6, 0, 6.6, 7.6, .7),
+     B("black", -8, -6.6, 5.2, 11.2, 1.05), *pad(-8, 5.4, 11.0, 1.0), B("black", -6.6, 0, 9.8, 11.2, .8), *plates("white", -6.4, 0, 10.0, 11.0, .84), B("black", -6.6, 0, 6.6, 7.6, .7),
      B("black", -3.6, -2.4, 7.6, 9.8, .6), B("black", -1.4, 0, 7.6, 9.8, .75),
      # receiver: white upper, black lower
-     B("black", 0, 14, 8, 9.6, 1.15), B("white", 0, 14, 9.6, 11.6, 1.25), *stripes("black", 1.2, 6, 10.2, 11.0, 1.25, 1.2, .5),
+     B("black", 0, 14, 8, 9.6, 1.15), B("black", 0, 14, 9.6, 11.6, 1.15), *plates("white", 0, 14, 9.6, 11.4, 1.2), *stripes("black", 1.2, 6, 10.2, 11.0, 1.25, 1.2, .5),
      B("black", 3, 13, 11.6, 12.0, 1.0), *rail(1, 13, 12.0),
      # handguard: angled white panels with black slots, black spine
-     B("black", 14, 25, 8.4, 11.2, 1.05), B("white", 14.4, 23, 8.9, 10.7, 1.22), *vents(15, 22.6, 9.3, 10.3, 1.22, 1.5),
-     B("white", 23, 24.2, 9.3, 10.7, 1.18), B("black", 14, 25, 11.2, 11.7, .8), *rail(14.4, 22, 11.7),
+     B("black", 14, 25, 8.4, 11.2, 1.05), *plates("white", 14.4, 23, 8.9, 10.7, 1.13), *vents(15, 22.6, 9.3, 10.3, 1.22, 1.5),
+     *plates("white", 23, 24.2, 9.3, 10.7, 1.12), B("black", 14, 25, 11.2, 11.7, .8), *rail(14.4, 22, 11.7),
      B("black", 15, 22, 8.0, 8.4, .85), B("white", 19.5, 21.5, 3.8, 8.0, .55), B("black", 19.3, 21.7, 3.2, 3.8, .65), *stripes("black", 19.8, 21.4, 4.4, 7.4, .55, .7, .3),
      # heavy barrel and white-banded muzzle brake
      B("black", 25, 28.4, 9.3, 10.5, .5), B("white", 26, 26.8, 9.15, 10.65, .65), B("black", 28.4, 31.6, 8.8, 11.0, .85),
