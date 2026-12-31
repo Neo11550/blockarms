@@ -123,10 +123,53 @@ for a in ARMS:
         s.rect(a[n], 0, 2, 4, 2, (70, 170, 80))
 s.save("bodyguard")
 
+# Warlord: black greatcoat with red lining and gold braid, red beret, eyepatch and scar.
+s = person(6, (26, 26, 30), (34, 30, 30), (12, 12, 14), hands=(20, 20, 22))
+face(s, eyes=(210, 30, 30), brow=(20, 14, 12))
+gold, red, grey = (222, 176, 56), (156, 18, 26), (96, 92, 90)
+s.rect(HEAD["front"], 4, 3, 4, 1, (14, 14, 16)); s.rect(HEAD["front"], 5, 4, 2, 1, (14, 14, 16))  # eyepatch
+s.rect(HEAD["front"], 1, 2, 1, 4, (150, 80, 70))  # scar
+s.rect(HEAD["front"], 1, 6, 6, 2, grey); s.rect(HEAD["front"], 3, 6, 2, 1, (60, 30, 28))  # beard
+for n in ("left", "right", "back"):
+    s.rect(HEAD[n], 0, 0, 8, 4, grey)
+# The beret sits on the outer head layer so it stands proud of the skull.
+HAT = box_faces(32, 0, 8, 8, 8)
+s.rect(HAT["top"], 0, 0, 8, 8, red)
+for n in ("front", "back", "left", "right"):
+    s.rect(HAT[n], 0, 0, 8, 2, red)
+s.rect(HAT["right"], 0, 2, 8, 1, red); s.rect(HAT["front"], 1, 0, 2, 2, gold)
+f = BODY["front"]
+s.rect(f, 2, 0, 1, 12, red); s.rect(f, 5, 0, 1, 12, red); s.rect(f, 3, 0, 2, 12, (44, 42, 46))
+for y in (2, 4, 6):
+    s.rect(f, 2, y, 1, 1, gold); s.rect(f, 5, y, 1, 1, gold)
+for n in ("front", "back"):
+    s.rect(BODY[n], 0, 9, 8, 1, (60, 40, 20))
+s.rect(f, 3, 9, 2, 1, gold); s.rect(f, 6, 2, 2, 1, gold); s.rect(f, 6, 3, 1, 1, (60, 120, 200)); s.rect(f, 7, 3, 1, 1, (60, 170, 80))
+s.rect(BODY["back"], 2, 2, 4, 5, red); s.rect(BODY["back"], 3, 3, 2, 1, (235, 232, 220)); s.rect(BODY["back"], 3, 5, 2, 1, (235, 232, 220))
+for a in ARMS:
+    s.rect(a["top"], 0, 0, 4, 4, gold)
+    for n in ("front", "back", "left", "right"):
+        s.rect(a[n], 0, 0, 4, 1, gold); s.rect(a[n], 0, 1, 1, 1, gold); s.rect(a[n], 2, 1, 1, 1, gold)
+        s.rect(a[n], 0, 8, 4, 1, red)
+for leg in LEGS:
+    for n in ("front", "back", "left", "right"):
+        s.rect(leg[n], 0, 0, 4, 4, (26, 26, 30)); s.rect(leg[n], 0, 8, 4, 1, gold)
+s.save("warlord")
+
+# The Black Flare that calls him.
+im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+d.line([4, 13, 10, 7], fill=(14, 14, 16, 255), width=4); d.line([4, 13, 10, 7], fill=(44, 40, 46, 255), width=2)
+d.line([6, 11, 7, 10], fill=(222, 176, 56, 255), width=2)
+d.polygon([(9, 6), (10, 2), (12, 4), (14, 1), (14, 6), (11, 8)], fill=(176, 16, 30, 255))
+d.point([(11, 5), (12, 5), (11, 6)], fill=(255, 180, 60, 255))
+im.save(f"{A}/textures/item/warlord_flare.png")
+json.dump({"parent": "minecraft:item/generated", "textures": {"layer0": "blockarms:item/warlord_flare"}}, open(f"{A}/models/item/warlord_flare.json", "w"), indent=1)
+json.dump({"model": {"type": "minecraft:model", "model": "blockarms:item/warlord_flare"}}, open(f"{A}/items/warlord_flare.json", "w"), indent=1)
+
 # Spawn eggs: an egg shell in the mob's colour with its face on it.
 for name, shell, band in [("thug", (92, 94, 104), (170, 40, 36)), ("raider", (112, 62, 36), (190, 40, 30)),
                           ("mercenary", (104, 108, 74), (30, 31, 34)), ("juggernaut", (52, 58, 44), (214, 170, 40)),
-                          ("bodyguard", (34, 44, 66), (70, 170, 80))]:
+                          ("bodyguard", (34, 44, 66), (70, 170, 80)), ("warlord", (26, 26, 30), (176, 16, 30))]:
     im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.ellipse([2, 1, 13, 15], fill=shell + (255,), outline=(14, 14, 16, 255))
     d.ellipse([4, 3, 7, 6], fill=tuple(min(255, c + 45) for c in shell) + (255,))

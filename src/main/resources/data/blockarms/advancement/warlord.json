@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "blockarms:warlord_flare"
+  },
+  "title": {
+   "translate": "advancements.blockarms.warlord.title"
+  },
+  "description": {
+   "translate": "advancements.blockarms.warlord.description"
+  },
+  "frame": "challenge",
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "blockarms:juggernaut"
+}

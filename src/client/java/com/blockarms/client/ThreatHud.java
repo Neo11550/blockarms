@@ -40,7 +40,7 @@ final class ThreatHud {
 			Map.entry("wolf", 0xD7D3D3), Map.entry("bee", 0xEDC343), Map.entry("iron_golem", 0xDBCFC2),
 			Map.entry("polar_bear", 0xF2F2F2), Map.entry("llama", 0xC09E7D), Map.entry("goat", 0xD5CDB8),
 			Map.entry("panda", 0xE7E7E7), Map.entry("dolphin", 0x8AA3B5), Map.entry("thug", 0x5C5F6E), Map.entry("raider", 0x8E3B28),
-			Map.entry("mercenary", 0x74713F), Map.entry("juggernaut", 0x2F332B), Map.entry("bodyguard", 0x3F6B3A));
+			Map.entry("mercenary", 0x74713F), Map.entry("juggernaut", 0x2F332B), Map.entry("bodyguard", 0x3F6B3A), Map.entry("warlord", 0x8A1016));
 
 	private static List<Integer> threats = List.of();
 

@@ -29,19 +29,21 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.server.level.ServerBossEvent;
 
-/** The four enemies, from the easy Thug up to the Juggernaut boss. */
+/** The enemies, from the easy Thug up to the Juggernaut and {@link WarlordMob the Warlord}. */
 public class SoldierMob extends Monster implements Gunner {
 	public enum Rank {
 		THUG(20, 0.27, new Skill(0.45F, 4.0F, 22, 1, 16, 10.0F, 0.0F), 0),
 		RAIDER(28, 0.33, new Skill(0.35F, 2.0F, 14, 1, 26, 6.0F, 0.3F), 0),
 		MERCENARY(36, 0.29, new Skill(0.3F, 2.5F, 12, 3, 20, 16.0F, 0.7F), 1),
-		JUGGERNAUT(200, 0.2, new Skill(0.3F, 3.5F, 24, 14, 40, 14.0F, 0.5F), 2);
+		JUGGERNAUT(200, 0.2, new Skill(0.3F, 3.5F, 24, 14, 40, 14.0F, 0.5F), 2),
+		WARLORD(1000, 0.3, new Skill(0.32F, 2.0F, 14, 10, 30, 14.0F, 0.6F), 0);
 
 		final int health;
 		final double speed;
@@ -61,21 +63,28 @@ public class SoldierMob extends Monster implements Gunner {
 					.add(Attributes.MAX_HEALTH, this.health)
 					.add(Attributes.MOVEMENT_SPEED, this.speed)
 					.add(Attributes.FOLLOW_RANGE, 48.0);
+			if (this == WARLORD) {
+				// Half as big again as a person, and able to step straight over a block.
+				return builder.add(Attributes.FOLLOW_RANGE, 64.0).add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.ARMOR, 16.0)
+						.add(Attributes.SCALE, 1.5).add(Attributes.STEP_HEIGHT, 1.2);
+			}
+
 			return this == JUGGERNAUT ? builder.add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.ARMOR, 4.0) : builder;
 		}
 	}
 
 	private final Rank rank;
 	private int helmetLeft;
-	private final @Nullable ServerBossEvent bar;
+	protected final @Nullable ServerBossEvent bar;
 
 	public SoldierMob(EntityType<? extends SoldierMob> type, Level level, Rank rank) {
 		super(type, level);
 		this.rank = rank;
 		this.helmetLeft = rank.helmet;
 		this.xpReward = rank == Rank.JUGGERNAUT ? 80 : 5 + rank.ordinal() * 4;
-		this.bar = rank == Rank.JUGGERNAUT
-				? new ServerBossEvent(getUUID(), Component.translatable("entity.blockarms.juggernaut"),
+		this.bar = isBoss()
+				? new ServerBossEvent(getUUID(),
+						Component.translatable("entity.blockarms." + (rank == Rank.WARLORD ? "warlord" : "juggernaut")),
 						BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10)
 				: null;
 		// Goals were registered by the parent before the rank was known.
@@ -114,9 +123,14 @@ public class SoldierMob extends Monster implements Gunner {
 		return true;
 	}
 
+	/** A called-in helper is not worth farming. */
+	void worthLittle() {
+		this.xpReward = 3;
+	}
+
 	/** A boss is never finished by one head shot. */
 	public boolean isBoss() {
-		return this.rank == Rank.JUGGERNAUT;
+		return this.rank == Rank.JUGGERNAUT || this.rank == Rank.WARLORD;
 	}
 
 	private void wear(EquipmentSlot slot, Item item) {
@@ -139,6 +153,8 @@ public class SoldierMob extends Monster implements Gunner {
 				wear(EquipmentSlot.LEGS, ModItems.COMBAT_PANTS);
 				wear(EquipmentSlot.FEET, ModItems.COMBAT_BOOTS);
 			}
+			// No armour pieces, so his own coat and beret show; his toughness is built in.
+			case WARLORD -> wear(EquipmentSlot.MAINHAND, ModItems.M249_SAW);
 		}
 	}
 
@@ -164,6 +180,12 @@ public class SoldierMob extends Monster implements Gunner {
 	@Override
 	protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
 		super.dropCustomDeathLoot(level, source, recentlyHit);
+
+		// The Warlord's helpers drop nothing, or he would be a loot farm.
+		if (entityTags().contains(WarlordMob.MINION_TAG)) {
+			return;
+		}
+
 		float luck = getRandom().nextFloat();
 
 		switch (this.rank) {
@@ -187,6 +209,13 @@ public class SoldierMob extends Monster implements Gunner {
 				spawnAtLocation(level, new ItemStack(ModItems.RIFLE_ROUNDS, 64));
 				spawnAtLocation(level, new ItemStack(ModItems.MEDKIT, 2));
 				spawnAtLocation(level, new ItemStack(luck < 0.5F ? ModItems.NIGHT_VISION_GOGGLES : ModItems.PLATE_CARRIER));
+			}
+			case WARLORD -> {
+				spawnAtLocation(level, new ItemStack(ModItems.ECLIPSE));
+				spawnAtLocation(level, new ItemStack(Items.DIAMOND, 16));
+				spawnAtLocation(level, new ItemStack(Items.NETHERITE_INGOT, 2));
+				spawnAtLocation(level, new ItemStack(Items.EMERALD, 32));
+				spawnAtLocation(level, new ItemStack(ModItems.MEDKIT, 3));
 			}
 		}
 	}

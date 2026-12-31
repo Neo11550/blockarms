@@ -96,6 +96,10 @@ public final class ModItems {
 	public static final Item RAIDER_SPAWN_EGG = egg("raider", ModMobs.RAIDER);
 	public static final Item MERCENARY_SPAWN_EGG = egg("mercenary", ModMobs.MERCENARY);
 	public static final Item JUGGERNAUT_SPAWN_EGG = egg("juggernaut", ModMobs.JUGGERNAUT);
+	public static final Item WARLORD_SPAWN_EGG = egg("warlord", ModMobs.WARLORD);
+	/** Calls the Warlord out. */
+	public static final Item WARLORD_FLARE = register("warlord_flare", com.blockarms.mob.WarlordFlareItem::new,
+			new Item.Properties().stacksTo(16).fireResistant());
 
 	/** Only used to draw the flying bullet. */
 	public static final Item BULLET = register("bullet", Item::new, new Item.Properties());

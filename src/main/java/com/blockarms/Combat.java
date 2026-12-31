@@ -39,7 +39,7 @@ public final class Combat {
 			"skeleton", "stray", "wither_skeleton", "bogged", "parched", "piglin", "piglin_brute", "zombified_piglin",
 			"villager", "wandering_trader", "pillager", "vindicator", "evoker", "illusioner", "witch", "enderman",
 			"iron_golem", "mannequin", "warden", "giant", "copper_golem",
-			"thug", "bandit", "raider", "mercenary", "marksman", "breacher", "heavy_gunner", "juggernaut", "bodyguard", "field_medic");
+			"thug", "bandit", "raider", "mercenary", "marksman", "breacher", "heavy_gunner", "juggernaut", "warlord", "bodyguard", "field_medic");
 	/** Too big to kill or knock out with one head shot. */
 	private static final Set<String> BOSSES = Set.of("wither", "ender_dragon", "elder_guardian");
 

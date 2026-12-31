@@ -26,6 +26,7 @@ class GunAttackGoal extends Goal {
 	private int rounds = -1;
 	private int reloading;
 	private int strafe = 1;
+	private GunItem loadedGun;
 
 	GunAttackGoal(Gunner gunner) {
 		this.gunner = gunner;
@@ -37,7 +38,7 @@ class GunAttackGoal extends Goal {
 	public boolean canUse() {
 		LivingEntity target = this.mob.getTarget();
 		return target != null && target.isAlive() && this.mob.getMainHandItem().getItem() instanceof GunItem
-				&& !this.mob.hasEffect(ModEffects.KNOCKED_OUT);
+				&& !this.mob.hasEffect(ModEffects.KNOCKED_OUT) && !this.gunner.holdFire();
 	}
 
 	@Override
@@ -86,6 +87,13 @@ class GunAttackGoal extends Goal {
 			// Side-step, backing off if the target gets too close.
 			this.mob.getMoveControl().strafe(distance < skill.distance() * 0.5 ? -0.7F : 0.0F, 0.35F * this.strafe);
 			this.mob.lookAt(target, 30.0F, 30.0F);
+		}
+
+		// A different gun starts full.
+		if (gun != this.loadedGun) {
+			this.loadedGun = gun;
+			this.rounds = -1;
+			this.reloading = 0;
 		}
 
 		if (this.rounds < 0) {

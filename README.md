@@ -84,6 +84,27 @@ The small box under the message box is the channel code: type one, press Enter, 
 They only appear from their spawn eggs (they do not spawn naturally). Attacker eggs are in Creative only; the Bodyguard can be crafted.
 Right-click your bodyguard to switch between follow and stay. Use a bandage or first aid kit on it to heal it.
 
+## Boss: the Warlord
+
+The hardest fight in the mod. Call him with the **Warlord's Black Flare** (craft it: a Mission Flare in the middle, a block of gold left and right, a diamond above and below), or use his spawn egg in Creative.
+
+He has **1000 health**, and can lose at most 25 a second, so no gun ends the fight early.
+
+| Phase | What he does |
+| --- | --- |
+| 1 (full health) | Machine gun, mortar strikes, ground slam, calls in Thugs and Raiders |
+| 2 (two thirds) | Shields himself until his guards are dead, then uses a battle rifle and calls in Mercenaries |
+| 3 (one third) | Another shield with a Juggernaut guard, then he is **enraged**: faster, more bullets, six mortars at a time |
+
+Tips:
+- A ring of fire on the ground is a mortar strike. Run out of it.
+- When he roars up close, **jump** to clear the ground slam.
+- Hiding does not work for long: he comes to find you.
+- Die or run off and he heals back to full.
+- Turrets and bodyguards only do half damage to him.
+
+He drops **the Eclipse**, 16 diamonds, 2 netherite ingots, 32 emeralds and 3 medkits.
+
 ## SCRAMBLE helmet
 - All-black design. Nothing is drawn over your view unless it is needed.
 - Endermen do not get angry when you look at them. A solid black, constantly shifting computer screen floats over each face.

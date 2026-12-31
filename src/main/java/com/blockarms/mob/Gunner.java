@@ -20,6 +20,11 @@ public interface Gunner {
 
 	Skill skill();
 
+	/** True while it is busy with something else and must not shoot. */
+	default boolean holdFire() {
+		return false;
+	}
+
 	default Mob self() {
 		return (Mob) this;
 	}

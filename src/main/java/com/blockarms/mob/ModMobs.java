@@ -17,6 +17,8 @@ public final class ModMobs {
 	public static final EntityType<SoldierMob> RAIDER = soldier("raider", SoldierMob.Rank.RAIDER);
 	public static final EntityType<SoldierMob> MERCENARY = soldier("mercenary", SoldierMob.Rank.MERCENARY);
 	public static final EntityType<SoldierMob> JUGGERNAUT = soldier("juggernaut", SoldierMob.Rank.JUGGERNAUT);
+	public static final EntityType<WarlordMob> WARLORD = register("warlord",
+			EntityType.Builder.<WarlordMob>of(WarlordMob::new, MobCategory.MONSTER).fireImmune());
 	public static final EntityType<BodyguardMob> BODYGUARD = register("bodyguard",
 			EntityType.Builder.<BodyguardMob>of(BodyguardMob::new, MobCategory.CREATURE));
 
@@ -35,6 +37,7 @@ public final class ModMobs {
 		FabricDefaultAttributeRegistry.register(RAIDER, SoldierMob.Rank.RAIDER.attributes());
 		FabricDefaultAttributeRegistry.register(MERCENARY, SoldierMob.Rank.MERCENARY.attributes());
 		FabricDefaultAttributeRegistry.register(JUGGERNAUT, SoldierMob.Rank.JUGGERNAUT.attributes());
+		FabricDefaultAttributeRegistry.register(WARLORD, SoldierMob.Rank.WARLORD.attributes());
 		FabricDefaultAttributeRegistry.register(BODYGUARD, BodyguardMob.attributes());
 	}
 

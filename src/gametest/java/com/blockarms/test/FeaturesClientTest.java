@@ -596,6 +596,124 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		check(broken >= 1 && broken <= 5, "cannonball broke " + broken + " blocks");
 		run("execute at @p run fill ~-3 ~ ~10 ~3 ~4 ~10 minecraft:air");
 		run("kill @e[type=!minecraft:player]");
+		warlord();
+	}
+
+	private <T> T boss(java.util.function.Function<com.blockarms.mob.WarlordMob, T> ask, T none) {
+		return this.server.computeOnServer(s -> {
+			var found = ((ServerLevel) player(s).level()).getEntities(ModMobs.WARLORD, net.minecraft.world.entity.LivingEntity::isAlive);
+			return found.isEmpty() ? none : ask.apply(found.get(0));
+		});
+	}
+
+	private float bossHealth() {
+		return boss(net.minecraft.world.entity.LivingEntity::getHealth, -1.0F);
+	}
+
+	/** A hit from the player far bigger than any gun. */
+	private void smite() {
+		boss(b -> {
+			ServerLevel level = (ServerLevel) b.level();
+			var bullet = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+					.get(com.blockarms.BlockArms.id("bullet")).orElseThrow();
+			ServerPlayer player = player(level.getServer());
+			b.hurtServer(level, new net.minecraft.world.damagesource.DamageSource(bullet, player, player), 10000.0F);
+			return true;
+		}, false);
+	}
+
+	private int helpers() {
+		return this.server.computeOnServer(s -> ((ServerLevel) player(s).level())
+				.getEntitiesOfClass(com.blockarms.mob.SoldierMob.class, player(s).getBoundingBox().inflate(64.0),
+						mob -> mob.isAlive() && mob.entityTags().contains(com.blockarms.mob.WarlordMob.MINION_TAG)).size());
+	}
+
+	/** Wears the boss down to the end of the phase, then checks the shield and clears his guards. */
+	private void breakPhase(int next) {
+		float floor = next == 2 ? 2000.0F / 3 : 1000.0F / 3;
+		boss(b -> {
+			b.setHealth(floor + 8);
+			return true;
+		}, false);
+		smite();
+		this.context.waitTicks(40);
+		check(boss(b -> b.phase() == next && b.shielded(), false), "no shield at the start of phase " + next);
+		check(Math.abs(bossHealth() - floor) < 1.0F, "health went past the phase " + next + " line: " + bossHealth());
+		check(helpers() >= 3, "no guards in phase " + next + ": " + helpers());
+		smite();
+		check(Math.abs(bossHealth() - floor) < 1.0F, "shielded warlord was hurt");
+		shot("warlord-shield-" + next);
+		run("kill @e[tag=blockarms_minion]");
+		this.context.waitTicks(30);
+		check(boss(b -> !b.shielded(), false), "shield stayed up after the guards died, phase " + next);
+		smite();
+		check(bossHealth() < floor - 1, "warlord could not be hurt after the shield, phase " + next);
+	}
+
+	private void warlord() {
+		clear();
+		run("gamemode creative @a");
+		face(0, -8);
+		hold("blockarms:warlord_flare");
+		use();
+		this.context.waitTicks(20);
+		shot("warlord-arrives");
+		check(bossHealth() == 1000.0F, "warlord health on arrival: " + bossHealth());
+		smite();
+		check(bossHealth() == 1000.0F, "warlord was hurt while arriving");
+		use();
+		int bosses = this.server.computeOnServer(s -> ((ServerLevel) player(s).level())
+				.getEntities(ModMobs.WARLORD, net.minecraft.world.entity.LivingEntity::isAlive).size());
+		check(bosses == 1, "a second warlord could be called: " + bosses);
+		this.context.waitTicks(60);
+		shot("warlord");
+
+		// One enormous hit only takes a little.
+		smite();
+		check(bossHealth() >= 1000.0F - com.blockarms.mob.WarlordMob.MOST_PER_HIT - 0.5F && bossHealth() < 1000.0F,
+				"one hit left the warlord on " + bossHealth());
+
+		// Left alone, he recovers.
+		boss(b -> {
+			b.setHealth(700);
+			return true;
+		}, false);
+		this.context.waitTicks(330);
+		check(bossHealth() == 1000.0F, "warlord did not recover when left alone: " + bossHealth());
+
+		// The fight itself. The player cannot die here, so it can be watched.
+		run("gamemode survival @a");
+		run("effect give @a minecraft:resistance infinite 4 true");
+		face(0, -8);
+		this.context.waitTicks(150);
+		shot("warlord-fight");
+		check(helpers() >= 1, "warlord summoned nobody");
+		face(0, -8);
+		this.context.waitTicks(60);
+		shot("warlord-fight-2");
+
+		breakPhase(2);
+		face(0, -8);
+		this.context.waitTicks(80);
+		shot("warlord-phase-2");
+		breakPhase(3);
+		face(0, -8);
+		this.context.waitTicks(90);
+		shot("warlord-rage");
+
+		run("gamemode creative @a");
+		run("kill @e[type=blockarms:warlord]");
+		this.context.waitTicks(30);
+		shot("warlord-dead");
+		check(bossHealth() < 0, "warlord survived /kill");
+		check(helpers() == 0, "helpers outlived the warlord: " + helpers());
+		int prize = this.server.computeOnServer(s -> ((ServerLevel) player(s).level())
+				.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, player(s).getBoundingBox().inflate(64.0))
+				.stream().filter(drop -> drop.getItem().getItem() == ModItems.ECLIPSE).mapToInt(drop -> 1).sum());
+		int held = this.server.computeOnServer(s -> player(s).getInventory().countItem(ModItems.ECLIPSE));
+		check(prize + held >= 1, "warlord did not drop the Eclipse");
+		run("kill @e[type=!minecraft:player]");
+		run("effect clear @a");
 	}
 
 	private static int loose(MinecraftServer s, Item item) {

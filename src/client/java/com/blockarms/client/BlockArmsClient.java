@@ -54,6 +54,7 @@ public class BlockArmsClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModMobs.RAIDER, context -> new GunnerRenderer<>(context, "raider"));
 		EntityRendererRegistry.register(ModMobs.MERCENARY, context -> new GunnerRenderer<>(context, "mercenary"));
 		EntityRendererRegistry.register(ModMobs.JUGGERNAUT, context -> new GunnerRenderer<>(context, "juggernaut"));
+		EntityRendererRegistry.register(ModMobs.WARLORD, context -> new GunnerRenderer<>(context, "warlord"));
 		EntityRendererRegistry.register(ModMobs.BODYGUARD, context -> new GunnerRenderer<>(context, "bodyguard"));
 		ArmorRenderer.register(new ScrambleHelmetRenderer(), ModItems.SCRAMBLE_HELMET);
 

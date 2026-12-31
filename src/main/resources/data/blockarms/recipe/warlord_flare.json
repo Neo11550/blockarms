@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "D": "minecraft:diamond",
+  "G": "minecraft:gold_block",
+  "F": "blockarms:mission_flare"
+ },
+ "pattern": [
+  " D ",
+  "GFG",
+  " D "
+ ],
+ "result": {
+  "id": "blockarms:warlord_flare",
+  "count": 1
+ }
+}

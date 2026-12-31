@@ -9,9 +9,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Finds somewhere solid to stand something. */
-final class Spots {
+public final class Spots {
 	/** The first free place with ground under it, looking from a little above the given height downwards. */
-	static @Nullable Vec3 standing(ServerLevel level, double x, double y, double z, Function<Vec3, AABB> box) {
+	public static @Nullable Vec3 standing(ServerLevel level, double x, double y, double z, Function<Vec3, AABB> box) {
 		for (int lift = 3; lift >= -5; lift--) {
 			Vec3 at = new Vec3(x, Math.floor(y + 0.01) + lift, z);
 			AABB space = box.apply(at);
