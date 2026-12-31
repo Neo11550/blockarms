@@ -413,6 +413,7 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		run("kill @e[type=!minecraft:player]");
 		robbery();
 		play();
+		endless();
 	}
 
 	/** Pointing a gun at a villager empties their pockets, once, and changes their look. */
@@ -498,6 +499,28 @@ public class FeaturesClientTest implements FabricClientGameTest {
 	private static List<com.blockarms.play.TargetEntity> targets(MinecraftServer s) {
 		ServerPlayer player = player(s);
 		return ((ServerLevel) player.level()).getEntitiesOfClass(com.blockarms.play.TargetEntity.class, player.getBoundingBox().inflate(16.0));
+	}
+
+	/** The Eclipse keeps firing without ever running out. */
+	private void endless() {
+		clear();
+		face(0, 5);
+		hold("blockarms:eclipse");
+		shot("eclipse");
+		this.context.getInput().holdKey(options -> options.keyUse);
+		this.context.waitTicks(15);
+		shot("eclipse-aim");
+		this.context.getInput().releaseKey(options -> options.keyUse);
+		this.context.waitTicks(10);
+		this.context.getInput().holdKey(options -> options.keyAttack);
+		this.context.waitTicks(30);
+		shot("eclipse-firing");
+		int flying = this.server.computeOnServer(s -> ((ServerLevel) player(s).level())
+				.getEntitiesOfClass(com.blockarms.BulletEntity.class, player(s).getBoundingBox().inflate(128.0)).size());
+		this.context.getInput().releaseKey(options -> options.keyAttack);
+		check(flying >= 5, "eclipse only had " + flying + " bullets in the air");
+		int loaded = this.server.computeOnServer(s -> GunItem.loaded(player(s).getMainHandItem()));
+		check(loaded == 100, "eclipse used up rounds: " + loaded);
 	}
 
 	private static int loose(MinecraftServer s, Item item) {

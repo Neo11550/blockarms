@@ -135,6 +135,7 @@ public final class ModItems {
 	public static final Item SCAR_H = gun("scar_h", new GunSpec(18.0F, 0.75F, 3, true, 20, 48, 96.0, 1.5F, 1, AmmoType.RIFLE));
 	public static final Item AWM = gun("awm", new GunSpec(45.0F, 0.9F, 30, false, 5, 56, 160.0, 0.1F, 1, AmmoType.HEAVY));
 	public static final Item M249_SAW = gun("m249_saw", new GunSpec(13.0F, 0.65F, 1, true, 100, 110, 96.0, 2.4F, 1, AmmoType.RIFLE));
+	public static final Item ECLIPSE = gun("eclipse", new GunSpec(60.0F, 0.95F, 1, true, 100, 40, 96.0, 1.2F, 1, AmmoType.HEAVY));
 	public static final Item COLT_PYTHON = gun("colt_python", new GunSpec(16.0F, 0.45F, 8, false, 6, 44, 64.0, 1.5F, 1, AmmoType.SMALL));
 	public static final Item SPAS12 = gun("spas12", new GunSpec(4.0F, 0.15F, 10, false, 8, 70, 32.0, 6.5F, 9, AmmoType.SHELL));
 	public static final Item KRISS_VECTOR = gun("kriss_vector", new GunSpec(9.0F, 0.2F, 1, true, 25, 34, 48.0, 2.2F, 1, AmmoType.SMALL));

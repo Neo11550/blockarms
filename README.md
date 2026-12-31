@@ -1,6 +1,6 @@
 # ArmedBlocks - Fabric mod for Minecraft 26.3
 
-29 blocky guns, a SCRAMBLE helmet, military gear, a deployable barrier, walkie-talkies and five armed mobs.
+30 blocky guns, a SCRAMBLE helmet, military gear, a deployable barrier, walkie-talkies and five armed mobs.
 
 The jar is built and tested automatically by GitHub Actions. Download it from this repository's Releases page.
 
@@ -34,6 +34,10 @@ for 5 minutes, after which they can be robbed again. Babies are left alone.
 - **Practice Target**: right-click to set it up, then shoot it. The middle scores 10. Sneak + right-click with an empty hand to pick it up. Recipe: plank, redstone, plank on top, then two sticks down the middle.
 - **Mission Flare**: right-click to fight 5 waves of enemies for emeralds, diamonds, ammo and first aid kits. Recipe: redstone, gunpowder, paper in a column.
 - **Goals**: press L to see the ArmedBlocks advancement tab.
+
+## The Eclipse
+A black and white rifle: fires as fast as the M249, hits like the Barrett M82 (damage 60, 95% armour piercing) and never needs ammo or reloading.
+Recipe: netherite ingot, nether star, netherite ingot on top of iron block, gun parts, iron block.
 
 ## Bullet Holder
 Holds up to 8 stacks of any mix of ammo. Right-click to open it. Guns reload straight from it.

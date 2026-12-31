@@ -177,6 +177,36 @@ G["m249_saw"] = G_("lmg", "belt", "bolt", (5.6, 5.8), (18.5, 7.6), (30, 9.6), (9
      *[B("brass", 9.0 + .0 * i, 12.2, 7.6 + .34 * i, 7.9 + .34 * i, .22, 6.3 - .16 * i) for i in range(5)]],
     [*port(7, 10.6, 8.8, 10.0, 1.35), B("steel", 9, 10.6, 9.4, 10.0, .5, 9.75), B("metal", 9.5, 10.1, 9.4, 10.0, .35, 10.6)])
 
+# ---------------- the Eclipse: black and white, and it never runs dry ----------------
+def stripes(m, x1, x2, y1, y2, w, step, width):
+    out, x = [], x1
+    while x + width <= x2:
+        out += [B(m, x, x + width, y1, y2, .05, 8 + s * (w + .03)) for s in (-1, 1)]; x += step
+    return out
+
+G["eclipse"] = G_("rifle", "mag", "bolt", (5.6, 5.8), (18.0, 8.0), (31.6, 9.9), (9, 10.4), 13.8, 0.9,
+    [# skeleton stock: white cheek rest over a black frame
+     B("black", -8, -6.6, 5.2, 11.2, 1.05), *pad(-8, 5.4, 11.0, 1.0), B("white", -6.6, 0, 9.8, 11.2, .8), B("black", -6.6, 0, 6.6, 7.6, .7),
+     B("black", -3.6, -2.4, 7.6, 9.8, .6), B("black", -1.4, 0, 7.6, 9.8, .75),
+     # receiver: white upper, black lower
+     B("black", 0, 14, 8, 9.6, 1.15), B("white", 0, 14, 9.6, 11.6, 1.25), *stripes("black", 1.2, 6, 10.2, 11.0, 1.25, 1.2, .5),
+     B("black", 3, 13, 11.6, 12.0, 1.0), *rail(1, 13, 12.0),
+     # handguard: angled white panels with black slots, black spine
+     B("black", 14, 25, 8.4, 11.2, 1.05), B("white", 14.4, 23, 8.9, 10.7, 1.22), *vents(15, 22.6, 9.3, 10.3, 1.22, 1.5),
+     B("white", 23, 24.2, 9.3, 10.7, 1.18), B("black", 14, 25, 11.2, 11.7, .8), *rail(14.4, 22, 11.7),
+     B("black", 15, 22, 8.0, 8.4, .85), B("white", 19.5, 21.5, 3.8, 8.0, .55), B("black", 19.3, 21.7, 3.2, 3.8, .65), *stripes("black", 19.8, 21.4, 4.4, 7.4, .55, .7, .3),
+     # heavy barrel and white-banded muzzle brake
+     B("black", 25, 28.4, 9.3, 10.5, .5), B("white", 26, 26.8, 9.15, 10.65, .65), B("black", 28.4, 31.6, 8.8, 11.0, .85),
+     B("white", 29.2, 29.8, 8.75, 11.05, .9), B("white", 30.4, 31.0, 8.75, 11.05, .9), *bore(31.6, 9.9, .28),
+     *[box for box in reddot(8, 12.4, 13.8) if box[0] != "red"], B("white", 8.3, 8.4, 13.71, 13.89, .09),
+     *front(21, 12.1, 13.8, "black"),
+     *pin(2, 8.8, 1.15, "white"), *pin(12, 8.8, 1.15, "white"), *grip("black"), *guard(8.2, 10.8)],
+    # a fat drum with a white ring on each face
+    [B("black", 9.2, 13.6, 5.6, 8, .9), B("black", 8.4, 14.4, 2.0, 6.0, 1.5), B("black", 9.4, 13.4, 1.2, 2.0, 1.45), B("black", 9.4, 13.4, 6.0, 6.6, 1.45),
+     *[B("white", x1, x2, y1, y2, .06, 8 + s * 1.53) for s in (-1, 1) for x1, x2, y1, y2 in
+       ((9.4, 13.4, 5.0, 5.5), (9.4, 13.4, 2.5, 3.0), (9.4, 9.9, 3.0, 5.0), (12.9, 13.4, 3.0, 5.0), (10.9, 11.9, 3.5, 4.5))]],
+    [*port(6.4, 10.4, 10.0, 11.0, 1.25), B("black", 12.4, 13.6, 10.4, 11.0, .5, 6.3)])
+
 # ---------------- sniper and marksman rifles ----------------
 G["barrett_m82"] = G_("sniper", "mag", "bolt", (5.6, 5.8), (15.5, 7.2), (31.6, 10.2), (8, 10.6), 15.4, 7.5,
     [B("black", -9, -7.6, 5.4, 11, 1.1), *pad(-9, 5.6, 10.8, 1.05), B("metal", -7.6, 0, 7, 11, .95), *vents(-6.6, -1, 8.4, 9.6, .95), B("metal", 0, 14, 8, 12, 1.2), B("steel", 4, 12, 9.2, 10, 1.24),

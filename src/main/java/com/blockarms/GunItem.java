@@ -46,6 +46,11 @@ public class GunItem extends Item {
 		this.reloadSound = ModSounds.register("reload_" + name);
 	}
 
+	/** The Eclipse never uses up a round, so there is nothing to reload. */
+	public boolean endless() {
+		return this.name.equals("eclipse");
+	}
+
 	public String gunName() {
 		return this.name;
 	}
@@ -106,7 +111,10 @@ public class GunItem extends Item {
 	}
 
 	private void shoot(ServerLevel level, Player player, ItemStack stack) {
-		stack.set(ModItems.LOADED, loaded(stack) - 1);
+		if (!endless()) {
+			stack.set(ModItems.LOADED, loaded(stack) - 1);
+		}
+
 		float volume = this.spec.range() >= 128 ? 3.0F : 2.0F;
 		play(level, player, this.shotSound, volume, 0.96F + level.getRandom().nextFloat() * 0.08F);
 		GunEvents.broadcast(player, GunEventPayload.FIRE, 0);
@@ -165,7 +173,7 @@ public class GunItem extends Item {
 
 	/** Begins a reload. The ammo goes in when the animation is over, see {@link GunControls}. */
 	void startReload(ServerPlayer player, ItemStack stack) {
-		if (loaded(stack) >= this.spec.magazine() || player.hasEffect(ModEffects.KNOCKED_OUT)
+		if (endless() || loaded(stack) >= this.spec.magazine() || player.hasEffect(ModEffects.KNOCKED_OUT)
 				|| GunControls.isReloading(player) || player.getCooldowns().isOnCooldown(stack)) {
 			return;
 		}
@@ -197,6 +205,10 @@ public class GunItem extends Item {
 	}
 
 	public static int loaded(ItemStack stack) {
+		if (stack.getItem() instanceof GunItem gun && gun.endless()) {
+			return gun.spec.magazine();
+		}
+
 		return stack.getOrDefault(ModItems.LOADED, 0);
 	}
 
@@ -209,7 +221,7 @@ public class GunItem extends Item {
 	// The bar under the icon shows the rounds left.
 	@Override
 	public boolean isBarVisible(ItemStack stack) {
-		return true;
+		return !endless();
 	}
 
 	@Override
@@ -224,12 +236,17 @@ public class GunItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
-		lines.accept(Component.translatable("tooltip.blockarms.ammo", loaded(stack), this.spec.magazine(),
-				Component.translatable(this.spec.ammo().item().getDescriptionId())).withStyle(ChatFormatting.GOLD));
+		if (endless()) {
+			lines.accept(Component.translatable("tooltip.blockarms.endless").withStyle(ChatFormatting.WHITE));
+		} else {
+			lines.accept(Component.translatable("tooltip.blockarms.ammo", loaded(stack), this.spec.magazine(),
+					Component.translatable(this.spec.ammo().item().getDescriptionId())).withStyle(ChatFormatting.GOLD));
+		}
+
 		lines.accept(Component.translatable("tooltip.blockarms.damage",
 				this.spec.pellets() > 1 ? (int) this.spec.damage() + " x " + this.spec.pellets() : String.valueOf((int) this.spec.damage()),
 				Math.round(this.spec.penetration() * 100)).withStyle(ChatFormatting.RED));
 		lines.accept(Component.translatable(this.spec.auto() ? "tooltip.blockarms.auto" : "tooltip.blockarms.semi").withStyle(ChatFormatting.GRAY));
-		lines.accept(Component.translatable("tooltip.blockarms.reload").withStyle(ChatFormatting.DARK_GRAY));
+		lines.accept(Component.translatable(endless() ? "tooltip.blockarms.aim_only" : "tooltip.blockarms.reload").withStyle(ChatFormatting.DARK_GRAY));
 	}
 }

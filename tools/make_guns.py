@@ -21,7 +21,7 @@ def save(img, p):
 # ---------- material textures ----------
 MATS = {"metal": (62, 66, 73), "black": (32, 34, 38), "steel": (108, 114, 122), "silver": (182, 188, 196),
         "wood": (150, 92, 45), "darkwood": (100, 60, 32), "tan": (176, 148, 100), "olive": (92, 104, 62),
-        "bakelite": (140, 58, 30), "brass": (204, 160, 60), "glass": (70, 170, 200), "void": (5, 6, 7), "red": (235, 40, 30)}
+        "bakelite": (140, 58, 30), "white": (232, 234, 238), "brass": (204, 160, 60), "glass": (70, 170, 200), "void": (5, 6, 7), "red": (235, 40, 30)}
 random.seed(7)
 for name, c in MATS.items():
     img = Image.new("RGBA", (16, 16))
@@ -181,7 +181,8 @@ SHOT = {
     "steyr_aug": (.52, .043, 132, .056, 4, .14, .89), "hk_g36": (.54, .046, 114, .064, 4, .15, .90), "scar_h": (.70, .064, 86, .090, 6, .22, .95), "fn_fal": (.75, .072, 80, .100, 6, .24, .96),
     "m249_saw": (.42, .045, 106, .060, 5, .11, .92), "winchester_1894": (.85, .066, 100, .088, 5, .30, .92), "lee_enfield": (1.15, .080, 82, .110, 5, .36, .96),
     "mosin_nagant": (1.20, .088, 72, .120, 6, .40, .97), "awm": (1.35, .100, 64, .145, 6, .50, .99), "barrett_m82": (1.50, .130, 48, .190, 9, .62, 1.0),
-    "remington_870": (.95, .078, 84, .105, 11, .24, .97), "mossberg_500": (.90, .072, 94, .096, 10, .22, .96), "spas12": (.95, .085, 76, .115, 12, .26, .98)}
+    "remington_870": (.95, .078, 84, .105, 11, .24, .97), "mossberg_500": (.90, .072, 94, .096, 10, .22, .96), "spas12": (.95, .085, 76, .115, 12, .26, .98),
+    "eclipse": (.45, .050, 72, .085, 5, .14, .96)}
 assert set(SHOT) == set(G)
 ACTION_NOISE = {"pump": [(.28, "pump_back"), (.45, "pump_fwd")], "boltaction": [(.36, "bolt_up"), (.50, "rack_back"), (.72, "rack_fwd"), (.90, "bolt_down")],
                 "lever": [(.22, "rack_back"), (.48, "rack_fwd")], "slide": [(.045, "rack_fwd")], "bolt": [(.035, "bolt_down")], "hammer": []}
@@ -254,16 +255,16 @@ dump(f"{A}/sounds.json", sounds)
 lang_path = f"{A}/lang/en_us.json"
 lang = json.load(open(lang_path))
 lang = {k: v for k, v in lang.items() if not k.startswith("subtitles.blockarms.")}
-NAMES = {"scar_h": "FN SCAR-H", "awm": "AWM Sniper Rifle", "m249_saw": "M249 SAW", "colt_python": "Colt Python", "spas12": "SPAS-12", "kriss_vector": "Kriss Vector"}
+NAMES = {"scar_h": "FN SCAR-H", "awm": "AWM Sniper Rifle", "m249_saw": "M249 SAW", "colt_python": "Colt Python", "spas12": "SPAS-12", "kriss_vector": "Kriss Vector", "eclipse": "Eclipse"}
 lang.update({f"item.blockarms.{k}": v for k, v in NAMES.items()})
 lang.update({f"subtitles.blockarms.{k}": v for k, v in {"shot": "Gunfire", "reload": "Gun reloads", "empty": "Gun clicks", "radio": "Radio crackles",
              "wall": "Barrier deploys", "hit": "Bullet hits", "attach": "Gear straps on"}.items()})
 dump(lang_path, lang)
 
 K = {"P": "blockarms:gun_parts", "I": "minecraft:iron_ingot", "B": "minecraft:iron_block", "W": "#minecraft:planks", "K": "minecraft:black_dye",
-     "X": "minecraft:sand", "D": "minecraft:diamond", "G": "minecraft:gold_ingot"}
+     "X": "minecraft:sand", "D": "minecraft:diamond", "G": "minecraft:gold_ingot", "N": "minecraft:netherite_ingot", "S": "minecraft:nether_star"}
 for name, pattern in {"scar_h": ["IBP", "XKX"], "awm": ["DDA", "PBK"], "m249_saw": ["BBP", "IKI"], "colt_python": ["IIP", " GW"],
-                      "spas12": ["BIP", "IKK"], "kriss_vector": ["KIP", "BIK"]}.items():
+                      "spas12": ["BIP", "IKK"], "kriss_vector": ["KIP", "BIK"], "eclipse": ["NSN", "BPB"]}.items():
     pattern = [row.replace("A", "I") for row in pattern]
     dump(f"{D}/blockarms/recipe/{name}.json", {"type": "minecraft:crafting_shaped", "category": "equipment",
          "key": {k: K[k] for k in sorted({c for row in pattern for c in row if c != " "})}, "pattern": pattern, "result": {"id": f"blockarms:{name}"}})

@@ -3,7 +3,7 @@
 	"id": "blockarms",
 	"version": "${version}",
 	"name": "ArmedBlocks",
-	"description": "29 blocky guns, military gear, ballistic barriers, walkie-talkies, armed mobs and the SCRAMBLE helmet.",
+	"description": "30 blocky guns, military gear, ballistic barriers, walkie-talkies, armed mobs and the SCRAMBLE helmet.",
 	"license": "MIT",
 	"icon": "assets/blockarms/icon.png",
 	"environment": "*",

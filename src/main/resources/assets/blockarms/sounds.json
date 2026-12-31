@@ -388,5 +388,17 @@
   "sounds": [
    "blockarms:attach"
   ]
+ },
+ "shot_eclipse": {
+  "subtitle": "subtitles.blockarms.shot",
+  "sounds": [
+   "blockarms:shot_eclipse"
+  ]
+ },
+ "reload_eclipse": {
+  "subtitle": "subtitles.blockarms.reload",
+  "sounds": [
+   "blockarms:reload_eclipse"
+  ]
  }
 }

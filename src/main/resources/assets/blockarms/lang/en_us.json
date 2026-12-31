@@ -147,5 +147,8 @@
  "mission.blockarms.won": "Mission complete! Your reward is in your inventory.",
  "mission.blockarms.failed": "Mission failed.",
  "mission.blockarms.peaceful": "Missions need a difficulty other than Peaceful.",
- "mission.blockarms.already": "You are already on a mission"
+ "mission.blockarms.already": "You are already on a mission",
+ "item.blockarms.eclipse": "Eclipse",
+ "tooltip.blockarms.endless": "Infinite ammo, never reloads",
+ "tooltip.blockarms.aim_only": "Right-click to aim"
 }
