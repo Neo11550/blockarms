@@ -2,9 +2,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "R": "minecraft:redstone",
+  "I": "minecraft:iron_ingot",
   "P": "blockarms:gun_parts",
-  "I": "minecraft:iron_ingot"
+  "R": "minecraft:redstone"
  },
  "pattern": [
   "PPP",

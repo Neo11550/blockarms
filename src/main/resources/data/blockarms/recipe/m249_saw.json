@@ -4,14 +4,14 @@
  "key": {
   "B": "minecraft:iron_block",
   "I": "minecraft:iron_ingot",
-  "K": "minecraft:black_dye",
   "P": "blockarms:gun_parts"
  },
  "pattern": [
-  "BBP",
-  "IKI"
+  "IIP",
+  "IBP"
  ],
  "result": {
-  "id": "blockarms:m249_saw"
+  "id": "blockarms:m249_saw",
+  "count": 1
  }
 }

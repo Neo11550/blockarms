@@ -8,10 +8,11 @@
   "P": "blockarms:gun_parts"
  },
  "pattern": [
-  "KAK",
-  "IIP"
+  "IIP",
+  "KAK"
  ],
  "result": {
-  "id": "blockarms:hk_g36"
+  "id": "blockarms:hk_g36",
+  "count": 1
  }
 }

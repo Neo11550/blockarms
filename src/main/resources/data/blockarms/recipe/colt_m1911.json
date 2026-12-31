@@ -7,10 +7,11 @@
   "W": "#minecraft:planks"
  },
  "pattern": [
-  "IP",
-  " W"
+  "IIP",
+  "  W"
  ],
  "result": {
-  "id": "blockarms:colt_m1911"
+  "id": "blockarms:colt_m1911",
+  "count": 1
  }
 }

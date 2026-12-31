@@ -54,6 +54,7 @@ public class FeaturesClientTest implements FabricClientGameTest {
 			gear();
 			gadgets();
 			mobs();
+			recipes();
 		}
 
 		if (!this.failures.isEmpty()) {
@@ -714,6 +715,85 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		check(prize + held >= 1, "warlord did not drop the Eclipse");
 		run("kill @e[type=!minecraft:player]");
 		run("effect clear @a");
+	}
+
+	/** Every recipe, laid out in a crafting grid, makes its item and nothing else; and the player knows it. */
+	private void recipes() {
+		List<String> problems = this.server.computeOnServer(s -> {
+			List<String> bad = new ArrayList<>();
+			ServerPlayer player = player(s);
+			int checked = 0;
+
+			for (Item item : BuiltInRegistries.ITEM) {
+				var id = BuiltInRegistries.ITEM.getKey(item);
+				String name = id.getPath();
+				boolean unfriendly = name.endsWith("_spawn_egg") && !name.startsWith("bodyguard");
+
+				// The bullet is only what a shot looks like in the air, not something to own.
+				if (!id.getNamespace().equals("blockarms") || unfriendly || name.equals("bullet")) {
+					continue;
+				}
+
+				try (var stream = FeaturesClientTest.class.getResourceAsStream("/data/blockarms/recipe/" + name + ".json")) {
+					if (stream == null) {
+						bad.add(name + " has no recipe");
+						continue;
+					}
+
+					var json = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream)).getAsJsonObject();
+					var pattern = json.getAsJsonArray("pattern");
+					var key = json.getAsJsonObject("key");
+					int width = pattern.get(0).getAsString().length();
+					List<net.minecraft.world.item.ItemStack> grid = new ArrayList<>();
+
+					for (var row : pattern) {
+						for (char c : row.getAsString().toCharArray()) {
+							if (c == ' ') {
+								grid.add(net.minecraft.world.item.ItemStack.EMPTY);
+								continue;
+							}
+
+							String want = key.get(String.valueOf(c)).getAsString();
+							want = want.equals("#minecraft:planks") ? "minecraft:oak_planks"
+									: want.equals("#minecraft:wool") ? "minecraft:white_wool" : want;
+							grid.add(new net.minecraft.world.item.ItemStack(
+									BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(want))));
+						}
+					}
+
+					var input = net.minecraft.world.item.crafting.CraftingInput.of(width, pattern.size(), grid);
+					List<String> made = s.getRecipeManager().getRecipes().stream()
+							.filter(holder -> holder.value() instanceof net.minecraft.world.item.crafting.CraftingRecipe crafting
+									&& crafting.matches(input, player.level()))
+							.map(holder -> holder.id().identifier().toString())
+							.toList();
+
+					if (!made.equals(List.of("blockarms:" + name))) {
+						bad.add(name + " grid makes " + made);
+					}
+
+					var holder = s.getRecipeManager().getRecipes().stream()
+							.filter(r -> r.id().identifier().toString().equals("blockarms:" + name)).findFirst();
+
+					if (holder.isEmpty() || !player.getRecipeBook().contains(holder.get().id())) {
+						bad.add(name + " is not in the recipe book");
+					}
+
+					checked++;
+				} catch (java.io.IOException e) {
+					bad.add(name + ": " + e);
+				}
+			}
+
+			System.out.println("Checked " + checked + " recipes");
+
+			if (checked < 56) {
+				bad.add("only " + checked + " recipes were checked");
+			}
+
+			return bad;
+		});
+		check(problems.isEmpty(), "recipes: " + String.join(", ", problems));
 	}
 
 	private static int loose(MinecraftServer s, Item item) {

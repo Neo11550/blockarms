@@ -9,10 +9,12 @@
   "P": "blockarms:gun_parts"
  },
  "pattern": [
-  "ADA",
-  "BIP"
+  " A ",
+  "IIP",
+  " BD"
  ],
  "result": {
-  "id": "blockarms:barrett_m82"
+  "id": "blockarms:barrett_m82",
+  "count": 1
  }
 }

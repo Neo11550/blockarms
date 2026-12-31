@@ -2,14 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "P": "minecraft:paper",
-  "W": "#minecraft:wool"
+  "O": "#minecraft:wool",
+  "T": "minecraft:string"
  },
  "pattern": [
-  "PWP"
+  "TOT"
  ],
  "result": {
   "id": "blockarms:bandage",
-  "count": 3
+  "count": 4
  }
 }

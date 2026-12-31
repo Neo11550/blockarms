@@ -31,13 +31,13 @@ Hold a gun and point it at a villager (within 10 blocks). They drop emeralds and
 for 5 minutes, after which they can be robbed again. Babies are left alone.
 
 ## Things to do
-- **Practice Target**: right-click to set it up, then shoot it. The middle scores 10. Sneak + right-click with an empty hand to pick it up. Recipe: plank, redstone, plank on top, then two sticks down the middle.
-- **Mission Flare**: right-click to fight 5 waves of enemies for emeralds, diamonds, ammo and first aid kits. Recipe: redstone, gunpowder, paper in a column.
+- **Practice Target**: right-click to set it up, then shoot it. The middle scores 10. Sneak + right-click with an empty hand to pick it up.
+- **Mission Flare**: right-click to fight 5 waves of enemies for emeralds, diamonds, ammo and first aid kits.
 - **Goals**: press L to see the ArmedBlocks advancement tab.
 
 ## The Eclipse
 A black and white rifle: fires as fast as the M249, hits like the Barrett M82 (damage 60, 95% armour piercing) and never needs ammo or reloading.
-Recipe: netherite ingot, nether star, netherite ingot on top of iron block, gun parts, iron block.
+See the crafting table below for its recipe.
 
 ## Turrets and cannon
 Right-click to set one up. Normally a turret is yours: it guards you and shoots monsters. **Sneak while placing it** to make an
@@ -86,7 +86,7 @@ Right-click your bodyguard to switch between follow and stay. Use a bandage or f
 
 ## Boss: the Warlord
 
-The hardest fight in the mod. Call him with the **Warlord's Black Flare** (craft it: a Mission Flare in the middle, a block of gold left and right, a diamond above and below), or use his spawn egg in Creative.
+The hardest fight in the mod. Call him with the **Warlord's Black Flare** (recipe in the recipe book and the table below), or use his spawn egg in Creative.
 
 He has **1000 health**, and can lose at most 25 a second, so no gun ends the fight early.
 
@@ -120,57 +120,69 @@ He drops **the Eclipse**, 16 diamonds, 2 netherite ingots, 32 emeralds and 3 med
 - Leg: less damage, and slowness for 10 seconds.
 
 ## Survival crafting
-In the shape column, rows are separated by `/` and `_` is an empty slot.
+Every recipe is unlocked in the recipe book (the green book in the crafting screen) as soon as you join a world.
+Start with **Gun Parts: 4 iron ingots in a ring** (top, left, right and bottom; middle empty). Every gun needs them.
 
-| Item | Shape | Ingredients |
-|---|---|---|
-| AK-47 | `IIP / WSW` | I = iron ingot, P = Gun Parts, S = stick, W = planks |
-| AR-15 | `IIP / XIX` | I = iron ingot, P = Gun Parts, X = sand |
-| AWM Sniper Rifle | `DDI / PBK` | B = iron block, D = diamond, I = iron ingot, K = black dye, P = Gun Parts |
-| Ballistic Barrier x2 | `III / IBI / P_P` | I = iron ingot, B = iron block, P = Gun Parts |
-| Ballistic Helmet | `III / I_I / _L_` | L = leather, I = iron ingot |
-| Bandage x3 | `PWP` | P = paper, W = wool |
-| Barrett M82 | `ADA / BIP` | A = amethyst shard, B = iron block, D = diamond, I = iron ingot, P = Gun Parts |
-| Beretta 92FS | `IP / _N` | I = iron ingot, N = iron nugget, P = Gun Parts |
-| Bodyguard Spawn Egg | `EGE / PIP / EEE` | E = emerald, P = Gun Parts, G = golden apple, I = iron block |
-| Bullet Holder | `S_S / LPL / LLL` | L = leather, S = string, P = Gun Parts |
-| Colt M1911 | `IP / _W` | I = iron ingot, P = Gun Parts, W = planks |
-| Colt Python | `IIP / _GW` | G = gold ingot, I = iron ingot, P = Gun Parts, W = planks |
-| Combat Boots | `L_L / I_I` | L = leather, I = iron ingot |
-| Combat Pants | `WIW / W_W / W_W` | W = wool, I = iron ingot |
-| Desert Eagle | `BP / _K` | B = iron block, K = black dye, P = Gun Parts |
-| First Aid Kit | `LBL / BAB / LBL` | B = Bandage, A = golden apple, L = leather |
-| FN FAL | `IBP / W_I` | B = iron block, I = iron ingot, P = Gun Parts, W = planks |
-| FN P90 | `KIP / IOK` | I = iron ingot, K = black dye, O = slime ball, P = Gun Parts |
-| FN SCAR-H | `IBP / XKX` | B = iron block, I = iron ingot, K = black dye, P = Gun Parts, X = sand |
-| Gas Mask | `LLL / GIG / _C_` | L = leather, G = glass pane, C = charcoal, I = iron ingot |
-| Glock 17 | `IP / _K` | I = iron ingot, K = black dye, P = Gun Parts |
-| Gun Parts x2 | `ICI / IRI` | C = copper ingot, I = iron ingot, R = redstone |
-| Heavy Rounds x4 | any order | iron ingot, flint, flint, gold ingot |
-| Heckler & Koch G36 | `KAK / IIP` | A = amethyst shard, I = iron ingot, K = black dye, P = Gun Parts |
-| Kriss Vector | `KIP / BIK` | B = iron block, I = iron ingot, K = black dye, P = Gun Parts |
-| Lee-Enfield | `ANS / WIP` | A = amethyst shard, I = iron ingot, N = iron nugget, P = Gun Parts, S = stick, W = planks |
-| M16 | `IIP / KIK` | I = iron ingot, K = black dye, P = Gun Parts |
-| M249 SAW | `BBP / IKI` | B = iron block, I = iron ingot, K = black dye, P = Gun Parts |
-| M4 Carbine | `IIP / KSK` | I = iron ingot, K = black dye, P = Gun Parts, S = stick |
-| Mosin–Nagant | `SSF / WIP` | F = flint, I = iron ingot, P = Gun Parts, S = stick, W = planks |
-| Mossberg 500 | `IIP / K_K` | I = iron ingot, K = black dye, P = Gun Parts |
-| MP5 | `IIP / _IK` | I = iron ingot, K = black dye, P = Gun Parts |
-| Night Vision Goggles | `IRI / GEG` | I = iron ingot, G = green stained glass pane, R = redstone, E = ender pearl |
-| Plate Carrier Vest | `L_L / III / LIL` | L = leather, I = iron ingot |
-| Remington 870 | `IIP / W_W` | I = iron ingot, P = Gun Parts, W = planks |
-| Rifle Rounds x12 | any order | iron nugget, iron nugget, flint, copper ingot |
-| Ruger 10/22 | `NNP / _WW` | N = iron nugget, P = Gun Parts, W = planks |
-| SCRAMBLE Helmet | `TgT / EHE / RYR` | E = ender pearl, H = iron helmet, R = redstone, T = tinted glass, Y = yellow dye, g = gold nugget |
-| Shotgun Shells x8 | any order | iron nugget, flint, redstone |
-| SIG Sauer P226 | `IP / _L` | I = iron ingot, L = leather, P = Gun Parts |
-| Small Rounds x16 | any order | iron nugget, flint, copper ingot |
-| SPAS-12 | `BIP / IKK` | B = iron block, I = iron ingot, K = black dye, P = Gun Parts |
-| Steyr AUG | `MAM / IIP` | A = amethyst shard, I = iron ingot, M = green dye, P = Gun Parts |
-| Thompson Submachine Gun | `IIP / WBW` | B = iron block, I = iron ingot, P = Gun Parts, W = planks |
-| Uzi | `IP / _I` | I = iron ingot, P = Gun Parts |
-| Walkie-Talkie x2 | `_C_ / IRI / III` | I = iron ingot, R = redstone, C = copper ingot |
-| Winchester Model 1894 | `IIP / WGW` | G = gold ingot, I = iron ingot, P = Gun Parts, W = planks |
+Each row of the crafting grid is shown left to right, one line per row; · is an empty slot.
+
+| Item | Crafting grid |
+|---|---|
+| Gun Parts | · \| iron ingot \| ·<br>iron ingot \| · \| iron ingot<br>· \| iron ingot \| · |
+| Glock 17 | iron ingot \| iron ingot \| Gun Parts<br>· \| · \| black dye |
+| Beretta 92FS | iron nugget \| iron ingot \| Gun Parts<br>· \| · \| black dye |
+| SIG Sauer P226 | iron ingot \| iron ingot \| Gun Parts<br>· \| · \| leather |
+| Colt M1911 | iron ingot \| iron ingot \| Gun Parts<br>· \| · \| any planks |
+| Desert Eagle | gold ingot \| gold ingot \| Gun Parts<br>· \| · \| iron ingot |
+| Colt Python | iron ingot \| iron ingot \| Gun Parts<br>· \| copper ingot \| any planks |
+| Uzi | iron ingot \| iron ingot \| Gun Parts<br>· \| iron ingot \| ·<br>· \| iron ingot \| · |
+| MP5 | iron ingot \| iron ingot \| Gun Parts<br>· \| iron ingot \| black dye |
+| FN P90 | black dye \| iron ingot \| iron ingot<br>Gun Parts \| slime ball \| Gun Parts |
+| Thompson | iron ingot \| iron ingot \| Gun Parts<br>any planks \| copper ingot \| any planks |
+| Kriss Vector | iron ingot \| iron ingot \| Gun Parts<br>· \| Gun Parts \| black dye |
+| AK-47 | iron ingot \| iron ingot \| Gun Parts<br>any planks \| iron ingot \| any planks |
+| AR-15 | iron ingot \| iron ingot \| Gun Parts<br>stick \| iron ingot \| black dye |
+| M16 | iron ingot \| iron ingot \| Gun Parts<br>black dye \| iron ingot \| black dye |
+| M4 Carbine | iron ingot \| iron ingot \| Gun Parts<br>black dye \| stick \| black dye |
+| Steyr AUG | iron ingot \| iron ingot \| Gun Parts<br>green dye \| Gun Parts \| iron ingot |
+| Heckler & Koch G36 | iron ingot \| iron ingot \| Gun Parts<br>black dye \| amethyst shard \| black dye |
+| FN FAL | iron ingot \| iron ingot \| Gun Parts<br>any planks \| Gun Parts \| iron ingot |
+| FN SCAR-H | iron ingot \| iron ingot \| Gun Parts<br>sand \| Gun Parts \| iron ingot |
+| Winchester 1894 | iron ingot \| iron ingot \| Gun Parts<br>any planks \| gold ingot \| any planks |
+| Ruger 10/22 | iron nugget \| iron ingot \| Gun Parts<br>· \| any planks \| any planks |
+| Lee-Enfield | iron ingot \| iron ingot \| Gun Parts<br>stick \| any planks \| any planks |
+| Mosin-Nagant | iron ingot \| iron ingot \| Gun Parts<br>stick \| stick \| any planks |
+| Barrett M82 | · \| amethyst shard \| ·<br>iron ingot \| iron ingot \| Gun Parts<br>· \| iron block \| diamond |
+| AWM Sniper Rifle | · \| amethyst shard \| ·<br>iron ingot \| iron ingot \| Gun Parts<br>black dye \| any planks \| diamond |
+| M249 SAW | iron ingot \| iron ingot \| Gun Parts<br>iron ingot \| iron block \| Gun Parts |
+| Eclipse | netherite ingot \| nether star \| netherite ingot<br>Gun Parts \| Gun Parts \| Gun Parts<br>iron block \| · \| iron block |
+| Remington 870 | iron ingot \| iron ingot \| Gun Parts<br>any planks \| · \| any planks |
+| Mossberg 500 | iron ingot \| iron ingot \| Gun Parts<br>black dye \| · \| black dye |
+| SPAS-12 | iron ingot \| iron ingot \| Gun Parts<br>black dye \| Gun Parts \| black dye |
+| Small Rounds x16 | copper ingot<br>gunpowder<br>iron nugget |
+| Rifle Rounds x16 | copper ingot<br>gunpowder<br>iron ingot |
+| Heavy Rounds x8 | · \| iron ingot \| ·<br>copper ingot \| gunpowder \| copper ingot<br>copper ingot \| gunpowder \| copper ingot |
+| Shotgun Shells x8 | paper<br>gunpowder<br>copper ingot |
+| Cannonball x4 | iron ingot \| iron ingot<br>iron ingot \| gunpowder |
+| Sentry Turret | · \| Gun Parts \| ·<br>iron ingot \| redstone \| iron ingot<br>iron ingot \| · \| iron ingot |
+| Gatling Turret | Gun Parts \| Gun Parts \| Gun Parts<br>iron ingot \| redstone \| iron ingot<br>iron ingot \| · \| iron ingot |
+| Siege Turret | diamond \| Gun Parts \| diamond<br>iron block \| redstone \| iron block<br>iron ingot \| · \| iron ingot |
+| Cannon | iron block \| iron block \| iron block<br>· \| Gun Parts \| ·<br>any planks \| · \| any planks |
+| Bullet Holder | leather \| string \| leather<br>leather \| Gun Parts \| leather<br>leather \| leather \| leather |
+| Ballistic Barrier x2 | iron ingot \| iron ingot \| iron ingot<br>iron block \| Gun Parts \| iron block |
+| Walkie-Talkie x2 | · \| copper ingot \| ·<br>iron ingot \| redstone \| iron ingot<br>· \| iron ingot \| · |
+| Practice Target | · \| any planks \| ·<br>any planks \| redstone \| any planks<br>· \| stick \| · |
+| Mission Flare | paper<br>gunpowder<br>stick |
+| Warlord's Black Flare | diamond \| · \| diamond<br>· \| Mission Flare \| ·<br>gold block \| · \| gold block |
+| Bandage x4 | string \| any wool \| string |
+| First Aid Kit | · \| Bandage \| ·<br>Bandage \| golden apple \| Bandage<br>· \| Bandage \| · |
+| Ballistic Helmet | iron ingot \| leather \| iron ingot<br>iron ingot \| · \| iron ingot |
+| Plate Carrier Vest | iron ingot \| · \| iron ingot<br>leather \| iron ingot \| leather<br>leather \| iron ingot \| leather |
+| Combat Pants | leather \| iron ingot \| leather<br>any wool \| · \| any wool<br>any wool \| · \| any wool |
+| Combat Boots | iron ingot \| · \| iron ingot<br>leather \| · \| leather |
+| Night Vision Goggles | leather \| redstone \| leather<br>glass pane \| green dye \| glass pane |
+| Gas Mask | leather \| iron ingot \| leather<br>glass pane \| charcoal \| glass pane |
+| SCRAMBLE Helmet | yellow dye \| redstone \| yellow dye<br>ender pearl \| iron helmet \| ender pearl<br>tinted glass \| · \| tinted glass |
+| Bodyguard Spawn Egg | emerald \| Gun Parts \| emerald<br>emerald \| golden apple \| emerald<br>emerald \| iron block \| emerald |
 
 Gun stats are in `src/main/java/com/blockarms/ModItems.java`.
 

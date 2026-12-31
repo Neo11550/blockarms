@@ -2,14 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "D": "minecraft:diamond",
-  "G": "minecraft:gold_block",
-  "F": "blockarms:mission_flare"
+  "3": "minecraft:gold_block",
+  "7": "blockarms:mission_flare",
+  "D": "minecraft:diamond"
  },
  "pattern": [
-  " D ",
-  "GFG",
-  " D "
+  "D D",
+  " 7 ",
+  "3 3"
  ],
  "result": {
   "id": "blockarms:warlord_flare",

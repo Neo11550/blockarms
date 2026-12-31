@@ -2,12 +2,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "L": "minecraft:leather",
-  "I": "minecraft:iron_ingot"
+  "I": "minecraft:iron_ingot",
+  "L": "minecraft:leather"
  },
  "pattern": [
-  "L L",
-  "I I"
+  "I I",
+  "L L"
  ],
  "result": {
   "id": "blockarms:combat_boots",

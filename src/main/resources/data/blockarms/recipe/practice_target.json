@@ -2,13 +2,13 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "W": "minecraft:oak_planks",
+  "R": "minecraft:redstone",
   "S": "minecraft:stick",
-  "R": "minecraft:redstone"
+  "W": "#minecraft:planks"
  },
  "pattern": [
+  " W ",
   "WRW",
-  " S ",
   " S "
  ],
  "result": {

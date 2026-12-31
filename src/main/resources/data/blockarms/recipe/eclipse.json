@@ -2,16 +2,18 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
+  "1": "minecraft:netherite_ingot",
+  "2": "minecraft:nether_star",
   "B": "minecraft:iron_block",
-  "N": "minecraft:netherite_ingot",
-  "P": "blockarms:gun_parts",
-  "S": "minecraft:nether_star"
+  "P": "blockarms:gun_parts"
  },
  "pattern": [
-  "NSN",
-  "BPB"
+  "121",
+  "PPP",
+  "B B"
  ],
  "result": {
-  "id": "blockarms:eclipse"
+  "id": "blockarms:eclipse",
+  "count": 1
  }
 }

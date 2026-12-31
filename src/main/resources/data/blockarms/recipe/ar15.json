@@ -3,14 +3,16 @@
  "category": "equipment",
  "key": {
   "I": "minecraft:iron_ingot",
+  "K": "minecraft:black_dye",
   "P": "blockarms:gun_parts",
-  "X": "minecraft:sand"
+  "S": "minecraft:stick"
  },
  "pattern": [
   "IIP",
-  "XIX"
+  "SIK"
  ],
  "result": {
-  "id": "blockarms:ar15"
+  "id": "blockarms:ar15",
+  "count": 1
  }
 }

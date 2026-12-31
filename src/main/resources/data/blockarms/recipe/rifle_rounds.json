@@ -1,14 +1,18 @@
 {
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "equipment",
- "ingredients": [
-  "minecraft:iron_nugget",
-  "minecraft:iron_nugget",
-  "minecraft:flint",
-  "minecraft:copper_ingot"
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "I": "minecraft:iron_ingot",
+  "U": "minecraft:gunpowder"
+ },
+ "pattern": [
+  "C",
+  "U",
+  "I"
  ],
  "result": {
   "id": "blockarms:rifle_rounds",
-  "count": 12
+  "count": 16
  }
 }

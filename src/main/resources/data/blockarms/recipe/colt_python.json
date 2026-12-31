@@ -2,16 +2,17 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "G": "minecraft:gold_ingot",
+  "C": "minecraft:copper_ingot",
   "I": "minecraft:iron_ingot",
   "P": "blockarms:gun_parts",
   "W": "#minecraft:planks"
  },
  "pattern": [
   "IIP",
-  " GW"
+  " CW"
  ],
  "result": {
-  "id": "blockarms:colt_python"
+  "id": "blockarms:colt_python",
+  "count": 1
  }
 }

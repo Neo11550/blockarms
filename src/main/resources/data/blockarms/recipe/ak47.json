@@ -4,14 +4,14 @@
  "key": {
   "I": "minecraft:iron_ingot",
   "P": "blockarms:gun_parts",
-  "S": "minecraft:stick",
   "W": "#minecraft:planks"
  },
  "pattern": [
   "IIP",
-  "WSW"
+  "WIW"
  ],
  "result": {
-  "id": "blockarms:ak47"
+  "id": "blockarms:ak47",
+  "count": 1
  }
 }

@@ -6,10 +6,12 @@
   "P": "blockarms:gun_parts"
  },
  "pattern": [
-  "IP",
-  " I"
+  "IIP",
+  " I ",
+  " I "
  ],
  "result": {
-  "id": "blockarms:uzi"
+  "id": "blockarms:uzi",
+  "count": 1
  }
 }

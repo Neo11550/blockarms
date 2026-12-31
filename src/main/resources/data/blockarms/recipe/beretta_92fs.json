@@ -3,14 +3,16 @@
  "category": "equipment",
  "key": {
   "I": "minecraft:iron_ingot",
+  "K": "minecraft:black_dye",
   "N": "minecraft:iron_nugget",
   "P": "blockarms:gun_parts"
  },
  "pattern": [
-  "IP",
-  " N"
+  "NIP",
+  "  K"
  ],
  "result": {
-  "id": "blockarms:beretta_92fs"
+  "id": "blockarms:beretta_92fs",
+  "count": 1
  }
 }

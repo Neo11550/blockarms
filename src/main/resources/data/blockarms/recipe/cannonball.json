@@ -2,13 +2,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "G": "minecraft:gunpowder",
-  "I": "minecraft:iron_ingot"
+  "I": "minecraft:iron_ingot",
+  "U": "minecraft:gunpowder"
  },
  "pattern": [
-  " I ",
-  "IGI",
-  " I "
+  "II",
+  "IU"
  ],
  "result": {
   "id": "blockarms:cannonball",

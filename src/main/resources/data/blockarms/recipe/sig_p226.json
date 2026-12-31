@@ -7,10 +7,11 @@
   "P": "blockarms:gun_parts"
  },
  "pattern": [
-  "IP",
-  " L"
+  "IIP",
+  "  L"
  ],
  "result": {
-  "id": "blockarms:sig_p226"
+  "id": "blockarms:sig_p226",
+  "count": 1
  }
 }

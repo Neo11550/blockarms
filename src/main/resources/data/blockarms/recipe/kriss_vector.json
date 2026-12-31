@@ -2,16 +2,16 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "B": "minecraft:iron_block",
   "I": "minecraft:iron_ingot",
   "K": "minecraft:black_dye",
   "P": "blockarms:gun_parts"
  },
  "pattern": [
-  "KIP",
-  "BIK"
+  "IIP",
+  " PK"
  ],
  "result": {
-  "id": "blockarms:kriss_vector"
+  "id": "blockarms:kriss_vector",
+  "count": 1
  }
 }

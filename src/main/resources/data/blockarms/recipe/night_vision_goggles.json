@@ -2,14 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "I": "minecraft:iron_ingot",
-  "G": "minecraft:green_stained_glass_pane",
+  "L": "minecraft:leather",
+  "M": "minecraft:green_dye",
   "R": "minecraft:redstone",
-  "E": "minecraft:ender_pearl"
+  "V": "minecraft:glass_pane"
  },
  "pattern": [
-  "IRI",
-  "GEG"
+  "LRL",
+  "VMV"
  ],
  "result": {
   "id": "blockarms:night_vision_goggles",

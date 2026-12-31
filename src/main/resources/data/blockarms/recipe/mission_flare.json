@@ -2,14 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "G": "minecraft:gunpowder",
-  "R": "minecraft:redstone",
-  "P": "minecraft:paper"
+  "H": "minecraft:paper",
+  "S": "minecraft:stick",
+  "U": "minecraft:gunpowder"
  },
  "pattern": [
-  "R",
-  "G",
-  "P"
+  "H",
+  "U",
+  "S"
  ],
  "result": {
   "id": "blockarms:mission_flare",

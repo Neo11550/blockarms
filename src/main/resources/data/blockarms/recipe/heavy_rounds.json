@@ -1,14 +1,18 @@
 {
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "equipment",
- "ingredients": [
-  "minecraft:iron_ingot",
-  "minecraft:flint",
-  "minecraft:flint",
-  "minecraft:gold_ingot"
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "I": "minecraft:iron_ingot",
+  "U": "minecraft:gunpowder"
+ },
+ "pattern": [
+  " I ",
+  "CUC",
+  "CUC"
  ],
  "result": {
   "id": "blockarms:heavy_rounds",
-  "count": 4
+  "count": 8
  }
 }

@@ -2,16 +2,17 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "B": "minecraft:iron_block",
+  "C": "minecraft:copper_ingot",
   "I": "minecraft:iron_ingot",
   "P": "blockarms:gun_parts",
   "W": "#minecraft:planks"
  },
  "pattern": [
   "IIP",
-  "WBW"
+  "WCW"
  ],
  "result": {
-  "id": "blockarms:thompson"
+  "id": "blockarms:thompson",
+  "count": 1
  }
 }

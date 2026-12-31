@@ -7,10 +7,11 @@
   "P": "blockarms:gun_parts"
  },
  "pattern": [
-  "IP",
-  " K"
+  "IIP",
+  "  K"
  ],
  "result": {
-  "id": "blockarms:glock17"
+  "id": "blockarms:glock17",
+  "count": 1
  }
 }

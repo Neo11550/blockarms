@@ -2,17 +2,20 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "B": "minecraft:iron_block",
+  "A": "minecraft:amethyst_shard",
   "D": "minecraft:diamond",
   "I": "minecraft:iron_ingot",
   "K": "minecraft:black_dye",
-  "P": "blockarms:gun_parts"
+  "P": "blockarms:gun_parts",
+  "W": "#minecraft:planks"
  },
  "pattern": [
-  "DDI",
-  "PBK"
+  " A ",
+  "IIP",
+  "KWD"
  ],
  "result": {
-  "id": "blockarms:awm"
+  "id": "blockarms:awm",
+  "count": 1
  }
 }

@@ -2,13 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "W": "#minecraft:wool",
-  "I": "minecraft:iron_ingot"
+  "I": "minecraft:iron_ingot",
+  "L": "minecraft:leather",
+  "O": "#minecraft:wool"
  },
  "pattern": [
-  "WIW",
-  "W W",
-  "W W"
+  "LIL",
+  "O O",
+  "O O"
  ],
  "result": {
   "id": "blockarms:combat_pants",

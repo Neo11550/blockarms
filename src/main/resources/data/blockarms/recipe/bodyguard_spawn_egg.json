@@ -2,17 +2,18 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
+  "B": "minecraft:iron_block",
   "E": "minecraft:emerald",
-  "P": "blockarms:gun_parts",
-  "G": "minecraft:golden_apple",
-  "I": "minecraft:iron_block"
+  "F": "minecraft:golden_apple",
+  "P": "blockarms:gun_parts"
  },
  "pattern": [
-  "EGE",
-  "PIP",
-  "EEE"
+  "EPE",
+  "EFE",
+  "EBE"
  ],
  "result": {
-  "id": "blockarms:bodyguard_spawn_egg"
+  "id": "blockarms:bodyguard_spawn_egg",
+  "count": 1
  }
 }

@@ -2,14 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
+  "C": "minecraft:copper_ingot",
   "I": "minecraft:iron_ingot",
-  "R": "minecraft:redstone",
-  "C": "minecraft:copper_ingot"
+  "R": "minecraft:redstone"
  },
  "pattern": [
   " C ",
   "IRI",
-  "III"
+  " I "
  ],
  "result": {
   "id": "blockarms:walkie_talkie",

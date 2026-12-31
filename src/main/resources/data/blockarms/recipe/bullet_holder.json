@@ -3,15 +3,16 @@
  "category": "equipment",
  "key": {
   "L": "minecraft:leather",
-  "S": "minecraft:string",
-  "P": "blockarms:gun_parts"
+  "P": "blockarms:gun_parts",
+  "T": "minecraft:string"
  },
  "pattern": [
-  "S S",
+  "LTL",
   "LPL",
   "LLL"
  ],
  "result": {
-  "id": "blockarms:bullet_holder"
+  "id": "blockarms:bullet_holder",
+  "count": 1
  }
 }

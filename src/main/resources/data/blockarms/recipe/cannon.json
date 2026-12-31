@@ -2,13 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "I": "minecraft:iron_ingot",
   "B": "minecraft:iron_block",
+  "P": "blockarms:gun_parts",
   "W": "#minecraft:planks"
  },
  "pattern": [
   "BBB",
-  "WIW"
+  " P ",
+  "W W"
  ],
  "result": {
   "id": "blockarms:cannon",

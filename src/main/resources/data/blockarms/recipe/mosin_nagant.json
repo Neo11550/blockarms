@@ -2,17 +2,17 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "F": "minecraft:flint",
   "I": "minecraft:iron_ingot",
   "P": "blockarms:gun_parts",
   "S": "minecraft:stick",
   "W": "#minecraft:planks"
  },
  "pattern": [
-  "SSF",
-  "WIP"
+  "IIP",
+  "SSW"
  ],
  "result": {
-  "id": "blockarms:mosin_nagant"
+  "id": "blockarms:mosin_nagant",
+  "count": 1
  }
 }

@@ -2,15 +2,16 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "B": "minecraft:iron_block",
-  "K": "minecraft:black_dye",
+  "G": "minecraft:gold_ingot",
+  "I": "minecraft:iron_ingot",
   "P": "blockarms:gun_parts"
  },
  "pattern": [
-  "BP",
-  " K"
+  "GGP",
+  "  I"
  ],
  "result": {
-  "id": "blockarms:desert_eagle"
+  "id": "blockarms:desert_eagle",
+  "count": 1
  }
 }

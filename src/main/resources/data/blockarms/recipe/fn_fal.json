@@ -2,16 +2,16 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "B": "minecraft:iron_block",
   "I": "minecraft:iron_ingot",
   "P": "blockarms:gun_parts",
   "W": "#minecraft:planks"
  },
  "pattern": [
-  "IBP",
-  "W I"
+  "IIP",
+  "WPI"
  ],
  "result": {
-  "id": "blockarms:fn_fal"
+  "id": "blockarms:fn_fal",
+  "count": 1
  }
 }

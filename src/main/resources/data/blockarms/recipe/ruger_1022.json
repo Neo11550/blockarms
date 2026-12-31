@@ -2,15 +2,17 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
+  "I": "minecraft:iron_ingot",
   "N": "minecraft:iron_nugget",
   "P": "blockarms:gun_parts",
   "W": "#minecraft:planks"
  },
  "pattern": [
-  "NNP",
+  "NIP",
   " WW"
  ],
  "result": {
-  "id": "blockarms:ruger_1022"
+  "id": "blockarms:ruger_1022",
+  "count": 1
  }
 }
