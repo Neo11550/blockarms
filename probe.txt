@@ -1,12 +1,5 @@
-VillagerRenderer
-VillagerRenderState
-VillagerModel
-VillagerProfessionLayer
-Villager
-AbstractVillager
-AttachmentRegistry
-AttachmentRegistry$Builder
-AttachmentSyncPredicate
-AttachmentTarget
-FabricRenderState
-RenderStateDataKey
+LivingEntity
+EnderMan
+ThrowableItemProjectile
+ThrowableProjectile
+Projectile
