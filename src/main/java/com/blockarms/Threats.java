@@ -23,7 +23,7 @@ public final class Threats {
 			}
 
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-				if (player.getItemBySlot(EquipmentSlot.HEAD).getItem() != ModItems.SCRAMBLE_HELMET
+				if (!com.blockarms.gear.Gear.has(player.getItemBySlot(EquipmentSlot.HEAD), ModItems.SCRAMBLE_HELMET)
 						|| !ServerPlayNetworking.canSend(player, ThreatPayload.TYPE)) {
 					continue;
 				}

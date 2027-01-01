@@ -57,6 +57,10 @@ public class BlockArmsClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModMobs.WARLORD, context -> new GunnerRenderer<>(context, "warlord"));
 		EntityRendererRegistry.register(ModMobs.BODYGUARD, context -> new GunnerRenderer<>(context, "bodyguard"));
 		ArmorRenderer.register(new ScrambleHelmetRenderer(), ModItems.SCRAMBLE_HELMET);
+		EntityRendererRegistry.register(com.blockarms.explosive.Explosives.GRENADE_ENTITY, ThrownItemRenderer::new);
+		EntityRendererRegistry.register(com.blockarms.explosive.Explosives.FLASHBANG_ENTITY, ThrownItemRenderer::new);
+		EntityRendererRegistry.register(com.blockarms.explosive.Explosives.LANDMINE_ENTITY, com.blockarms.client.explosive.LandmineRenderer::new);
+		com.blockarms.client.explosive.FlashHud.initialize();
 
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
 			if (BuiltInRegistries.ENTITY_TYPE.getKey(entityType).toString().equals("minecraft:enderman")) {

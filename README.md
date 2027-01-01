@@ -163,6 +163,9 @@ Each row of the crafting grid is shown left to right, one line per row; · is an
 | Heavy Rounds x8 | · \| iron ingot \| ·<br>copper ingot \| gunpowder \| copper ingot<br>copper ingot \| gunpowder \| copper ingot |
 | Shotgun Shells x8 | paper<br>gunpowder<br>copper ingot |
 | Cannonball x4 | iron ingot \| iron ingot<br>iron ingot \| gunpowder |
+| Frag Grenade x2 | · \| iron nugget \| ·<br>iron ingot \| gunpowder \| iron ingot<br>· \| iron ingot \| · |
+| Flashbang x2 | · \| iron nugget \| ·<br>iron ingot \| glowstone dust \| iron ingot<br>· \| iron ingot \| · |
+| Landmine x2 | · \| redstone \| ·<br>iron ingot \| gunpowder \| iron ingot<br>iron ingot \| iron ingot \| iron ingot |
 | Sentry Turret | · \| Gun Parts \| ·<br>iron ingot \| redstone \| iron ingot<br>iron ingot \| · \| iron ingot |
 | Gatling Turret | Gun Parts \| Gun Parts \| Gun Parts<br>iron ingot \| redstone \| iron ingot<br>iron ingot \| · \| iron ingot |
 | Siege Turret | diamond \| Gun Parts \| diamond<br>iron block \| redstone \| iron block<br>iron ingot \| · \| iron ingot |

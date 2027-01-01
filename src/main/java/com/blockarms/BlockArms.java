@@ -29,6 +29,7 @@ public class BlockArms implements ModInitializer {
 		Threats.initialize();
 		Robbery.initialize();
 		com.blockarms.defense.Defenses.initialize();
+		com.blockarms.explosive.Explosives.initialize();
 		Recipes.initialize();
 		com.blockarms.play.PlayItems.initialize();
 	}

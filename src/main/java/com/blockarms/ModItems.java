@@ -67,7 +67,8 @@ public final class ModItems {
 			new Item.Properties()
 					.humanoidArmor(MilitaryMaterial.INSTANCE, ArmorType.CHESTPLATE)
 					.durability(ArmorType.CHESTPLATE.getDurability(MilitaryMaterial.BASE_DURABILITY)));
-	public static final Item BALLISTIC_HELMET = register("ballistic_helmet", Item::new, new Item.Properties()
+	public static final Item BALLISTIC_HELMET = register("ballistic_helmet",
+			properties -> new AttachmentItem(properties, EquipmentSlot.HEAD, "tooltip.blockarms.helmet"), new Item.Properties()
 			.humanoidArmor(MilitaryMaterial.INSTANCE, ArmorType.HELMET)
 			.durability(ArmorType.HELMET.getDurability(MilitaryMaterial.BASE_DURABILITY)));
 	public static final Item NIGHT_VISION_GOGGLES = register("night_vision_goggles",
@@ -76,10 +77,12 @@ public final class ModItems {
 	public static final Item GAS_MASK = register("gas_mask",
 			properties -> new AttachmentItem(properties, EquipmentSlot.HEAD, "tooltip.blockarms.gas_mask"),
 			headGear());
-	public static final Item COMBAT_PANTS = register("combat_pants", Item::new, new Item.Properties()
+	public static final Item COMBAT_PANTS = register("combat_pants",
+			properties -> new AttachmentItem(properties, EquipmentSlot.LEGS, "tooltip.blockarms.pants"), new Item.Properties()
 			.humanoidArmor(MilitaryMaterial.INSTANCE, ArmorType.LEGGINGS)
 			.durability(ArmorType.LEGGINGS.getDurability(MilitaryMaterial.BASE_DURABILITY)));
-	public static final Item COMBAT_BOOTS = register("combat_boots", Item::new, new Item.Properties()
+	public static final Item COMBAT_BOOTS = register("combat_boots",
+			properties -> new AttachmentItem(properties, EquipmentSlot.FEET, "tooltip.blockarms.boots"), new Item.Properties()
 			.humanoidArmor(MilitaryMaterial.INSTANCE, ArmorType.BOOTS)
 			.durability(ArmorType.BOOTS.getDurability(MilitaryMaterial.BASE_DURABILITY))
 			.attributes(ItemAttributeModifiers.builder()
@@ -104,7 +107,8 @@ public final class ModItems {
 	/** Only used to draw the flying bullet. */
 	public static final Item BULLET = register("bullet", Item::new, new Item.Properties());
 
-	public static final Item SCRAMBLE_HELMET = register("scramble_helmet", Item::new, new Item.Properties()
+	public static final Item SCRAMBLE_HELMET = register("scramble_helmet",
+			properties -> new com.blockarms.gear.AttachmentItem(properties, EquipmentSlot.HEAD, "tooltip.blockarms.scramble"), new Item.Properties()
 			.humanoidArmor(ScrambleMaterial.INSTANCE, ArmorType.HELMET)
 			.durability(ArmorType.HELMET.getDurability(ScrambleMaterial.BASE_DURABILITY))
 			.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)

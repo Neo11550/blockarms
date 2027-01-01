@@ -34,8 +34,8 @@ public class AttachmentItem extends Item {
 		ItemStack held = player.getItemInHand(hand);
 		ItemStack worn = player.getItemBySlot(this.slot);
 
-		if (worn.isEmpty() || worn.getItem() instanceof AttachmentItem) {
-			// Nothing to strap onto: put it on by itself (or swap it).
+		if (worn.isEmpty() || worn.getItem() == this) {
+			// Nothing to strap onto: put it on by itself.
 			return super.use(level, player, hand);
 		}
 

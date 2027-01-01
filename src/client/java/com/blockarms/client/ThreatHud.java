@@ -60,7 +60,7 @@ final class ThreatHud {
 		Minecraft client = Minecraft.getInstance();
 
 		if (client.player == null || client.level == null || threats.isEmpty()
-				|| client.player.getItemBySlot(EquipmentSlot.HEAD).getItem() != ModItems.SCRAMBLE_HELMET) {
+				|| !com.blockarms.gear.Gear.has(client.player.getItemBySlot(EquipmentSlot.HEAD), ModItems.SCRAMBLE_HELMET)) {
 			return;
 		}
 

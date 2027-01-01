@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -12,7 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 /** The worn SCRAMBLE helmet, built from 3D boxes that follow the head. */
-class ScrambleHelmetRenderer implements ArmorRenderer {
+public class ScrambleHelmetRenderer implements ArmorRenderer {
 	@Override
 	public void render(PoseStack poseStack, SubmitNodeCollector collector, ItemStack stack, HumanoidRenderState state,
 			EquipmentSlot slot, int light, HumanoidModel<HumanoidRenderState> contextModel) {
@@ -20,8 +21,17 @@ class ScrambleHelmetRenderer implements ArmorRenderer {
 			return;
 		}
 
+		draw(poseStack, collector, light, contextModel.head, 1.0F);
+	}
+
+	/** The helmet on a head; {@code grow} above 1 fits it over another helmet. */
+	public static void draw(PoseStack poseStack, SubmitNodeCollector collector, int light, ModelPart head, float grow) {
 		poseStack.pushPose();
-		contextModel.head.translateAndRotate(poseStack);
+		head.translateAndRotate(poseStack);
+		// Grown about the middle of the head, not the neck.
+		poseStack.translate(0.0F, -0.25F, 0.0F);
+		poseStack.scale(grow, grow, grow);
+		poseStack.translate(0.0F, 0.25F, 0.0F);
 		Boxes.box(poseStack, collector, light, 0xFF111215, -4.70F, -9.00F, -4.60F, 4.70F, -7.40F, 4.70F);
 		Boxes.box(poseStack, collector, light, 0xFF111215, -4.70F, -7.40F, 2.60F, 4.70F, -0.60F, 4.70F);
 		Boxes.box(poseStack, collector, light, 0xFF111215, 4.10F, -7.40F, -2.00F, 4.90F, -1.00F, 2.60F);

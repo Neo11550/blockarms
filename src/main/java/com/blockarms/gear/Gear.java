@@ -41,11 +41,11 @@ import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.core.NonNullList;
 
 /**
- * Attachments: a plate carrier straps over any chestplate, and goggles or a gas mask clip onto any helmet.
+ * Attachments: every piece of the mod's military gear straps on top of any armour in the same slot.
  * The attached items are stored on the armour piece underneath.
  */
 public final class Gear {
-	private static final int MAX_ATTACHED = 3;
+	private static final int MAX_ATTACHED = 4;
 
 	public static final DataComponentType<ItemContainerContents> ATTACHED = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE,
@@ -83,30 +83,57 @@ public final class Gear {
 
 	/** Whether {@code addon} can be strapped onto what is being worn in that slot. */
 	static boolean canHost(ItemStack host, ItemStack addon, EquipmentSlot slot) {
-		if (host.isEmpty() || host.getItem() instanceof AttachmentItem || host.getItem() == Items.ELYTRA) {
+		if (host.isEmpty() || host.getItem() == Items.ELYTRA) {
 			return false;
 		}
 
 		Equippable equippable = host.get(DataComponents.EQUIPPABLE);
-		return equippable != null && equippable.slot() == slot && !has(host, addon.getItem())
-				&& attached(host).size() < MAX_ATTACHED;
+		if (equippable == null || equippable.slot() != slot || has(host, addon.getItem())) {
+			return false;
+		}
+
+		// Whatever is already strapped to the new piece moves across with it, so that has to fit too.
+		List<ItemStack> riders = attached(addon);
+		return attached(host).size() + 1 + riders.size() <= MAX_ATTACHED
+				&& riders.stream().noneMatch(rider -> has(host, rider.getItem()));
 	}
 
 	static void attach(ItemStack host, ItemStack addon) {
+		ItemStack piece = addon.copyWithCount(1);
+		List<ItemStack> riders = detach(piece);
 		List<ItemStack> list = attached(host);
-		list.add(addon.copyWithCount(1));
+		list.add(piece);
+		list.addAll(riders);
 		host.set(ATTACHED, ItemContainerContents.fromItems(list));
+		protect(host, piece.getItem());
+		riders.forEach(rider -> protect(host, rider.getItem()));
+	}
 
-		if (addon.getItem() == ModItems.PLATE_CARRIER) {
-			ItemAttributeModifiers modifiers = host.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY)
-					.withModifierAdded(Attributes.ARMOR,
-							new AttributeModifier(BlockArms.id("vest_armor"), 5.0, AttributeModifier.Operation.ADD_VALUE),
-							EquipmentSlotGroup.CHEST)
-					.withModifierAdded(Attributes.ARMOR_TOUGHNESS,
-							new AttributeModifier(BlockArms.id("vest_toughness"), 2.0, AttributeModifier.Operation.ADD_VALUE),
-							EquipmentSlotGroup.CHEST);
-			host.set(DataComponents.ATTRIBUTE_MODIFIERS, modifiers);
+	/** Adds the protection of a strapped-on piece to the armour underneath. */
+	private static void protect(ItemStack host, Item piece) {
+		if (piece == ModItems.PLATE_CARRIER) {
+			bonus(host, "vest", 5.0, 2.0, EquipmentSlotGroup.CHEST);
+		} else if (piece == ModItems.BALLISTIC_HELMET) {
+			bonus(host, "gear_helmet", 3.0, 2.0, EquipmentSlotGroup.HEAD);
+		} else if (piece == ModItems.SCRAMBLE_HELMET) {
+			bonus(host, "gear_scramble", 3.0, 2.0, EquipmentSlotGroup.HEAD);
+		} else if (piece == ModItems.COMBAT_PANTS) {
+			bonus(host, "gear_pants", 4.0, 2.0, EquipmentSlotGroup.LEGS);
+		} else if (piece == ModItems.COMBAT_BOOTS) {
+			bonus(host, "gear_boots", 2.0, 2.0, EquipmentSlotGroup.FEET);
+			host.set(DataComponents.ATTRIBUTE_MODIFIERS, host.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY)
+					.withModifierAdded(Attributes.FALL_DAMAGE_MULTIPLIER,
+							new AttributeModifier(BlockArms.id("gear_boots_landing"), -0.4, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
+							EquipmentSlotGroup.FEET));
 		}
+	}
+
+	private static void bonus(ItemStack host, String name, double armor, double toughness, EquipmentSlotGroup slot) {
+		host.set(DataComponents.ATTRIBUTE_MODIFIERS, host.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY)
+				.withModifierAdded(Attributes.ARMOR,
+						new AttributeModifier(BlockArms.id(name + "_armor"), armor, AttributeModifier.Operation.ADD_VALUE), slot)
+				.withModifierAdded(Attributes.ARMOR_TOUGHNESS,
+						new AttributeModifier(BlockArms.id(name + "_toughness"), toughness, AttributeModifier.Operation.ADD_VALUE), slot));
 	}
 
 	/** Takes everything off a worn armour piece. Returns the items that came off. */
@@ -124,7 +151,8 @@ public final class Gear {
 		if (modifiers != null) {
 			host.set(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(modifiers.modifiers().stream()
 					.filter(entry -> !(entry.modifier().id().getNamespace().equals(BlockArms.MOD_ID)
-							&& entry.modifier().id().getPath().startsWith("vest_")))
+							&& (entry.modifier().id().getPath().startsWith("vest_")
+									|| entry.modifier().id().getPath().startsWith("gear_"))))
 					.toList()));
 		}
 
@@ -150,7 +178,7 @@ public final class Gear {
 		if (action == GearActionPayload.TAKE_OFF_ATTACHMENTS) {
 			boolean any = false;
 
-			for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.CHEST, EquipmentSlot.HEAD}) {
+			for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
 				for (ItemStack item : detach(player.getItemBySlot(slot))) {
 					any = true;
 

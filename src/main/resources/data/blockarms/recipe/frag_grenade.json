@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "N": "minecraft:iron_nugget",
+  "U": "minecraft:gunpowder"
+ },
+ "pattern": [
+  " N ",
+  "IUI",
+  " I "
+ ],
+ "result": {
+  "id": "blockarms:frag_grenade",
+  "count": 2
+ }
+}

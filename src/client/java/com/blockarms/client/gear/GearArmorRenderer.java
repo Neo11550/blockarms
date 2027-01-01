@@ -16,7 +16,7 @@ class GearArmorRenderer implements ArmorRenderer {
 	@Override
 	public void render(PoseStack poseStack, SubmitNodeCollector collector, ItemStack stack, HumanoidRenderState state,
 			EquipmentSlot slot, int light, HumanoidModel<HumanoidRenderState> model) {
-		GearModels.draw(stack.getItem(), stack, model, poseStack, collector, light);
+		GearModels.draw(stack.getItem(), stack, model, poseStack, collector, light, false);
 	}
 
 	@Override

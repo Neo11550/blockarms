@@ -187,7 +187,7 @@ public class WarlordMob extends SoldierMob {
 	public boolean canBeAffected(MobEffectInstance effect) {
 		// Nothing slows, weakens, bleeds or knocks out the Warlord.
 		if (effect.is(MobEffects.SLOWNESS) || effect.is(MobEffects.WEAKNESS) || effect.is(MobEffects.POISON) || effect.is(MobEffects.WITHER)
-				|| effect.is(ModEffects.BLEEDING) || effect.is(ModEffects.KNOCKED_OUT)) {
+				|| effect.is(ModEffects.BLEEDING) || effect.is(ModEffects.KNOCKED_OUT) || effect.is(ModEffects.FLASHED)) {
 			return false;
 		}
 

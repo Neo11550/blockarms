@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "N": "minecraft:iron_nugget",
+  "g": "minecraft:glowstone_dust"
+ },
+ "pattern": [
+  " N ",
+  "IgI",
+  " I "
+ ],
+ "result": {
+  "id": "blockarms:flashbang",
+  "count": 2
+ }
+}

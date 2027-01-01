@@ -187,5 +187,21 @@
  "message.blockarms.warlord.peaceful": "The Warlord will not come on Peaceful",
  "message.blockarms.warlord.no_room": "Not enough open space to call him here",
  "advancements.blockarms.warlord.title": "Long Live Nobody",
- "advancements.blockarms.warlord.description": "Defeat the Warlord"
+ "advancements.blockarms.warlord.description": "Defeat the Warlord",
+ "item.blockarms.frag_grenade": "Frag Grenade",
+ "item.blockarms.flashbang": "Flashbang",
+ "item.blockarms.landmine": "Landmine",
+ "entity.blockarms.frag_grenade": "Frag Grenade",
+ "entity.blockarms.flashbang": "Flashbang",
+ "entity.blockarms.landmine": "Landmine",
+ "effect.blockarms.flashed": "Flashed",
+ "tooltip.blockarms.frag_grenade": "Right-click to throw. Goes off after 3 seconds. Breaks no blocks.",
+ "tooltip.blockarms.flashbang": "Right-click to throw. Blinds players and stuns mobs. Look away!",
+ "tooltip.blockarms.landmine": "Right-click the ground. Arms after 2 seconds and never triggers for you.",
+ "tooltip.blockarms.landmine.back": "Sneak + right-click to take it back",
+ "message.blockarms.mine_not_yours": "That is not your mine",
+ "tooltip.blockarms.helmet": "Protects your head",
+ "tooltip.blockarms.pants": "Armoured trousers",
+ "tooltip.blockarms.boots": "Softens landings",
+ "tooltip.blockarms.scramble": "Marks who is after you and keeps Endermen calm"
 }

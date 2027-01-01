@@ -55,6 +55,8 @@ public class FeaturesClientTest implements FabricClientGameTest {
 			gadgets();
 			mobs();
 			recipes();
+			strappedGear();
+			explosives();
 		}
 
 		if (!this.failures.isEmpty()) {
@@ -794,13 +796,200 @@ public class FeaturesClientTest implements FabricClientGameTest {
 
 			System.out.println("Checked " + checked + " recipes");
 
-			if (checked < 56) {
+			if (checked < 59) {
 				bad.add("only " + checked + " recipes were checked");
 			}
 
 			return bad;
 		});
 		check(problems.isEmpty(), "recipes: " + String.join(", ", problems));
+	}
+
+	/** Every piece of military gear goes on top of a full set of netherite armour. */
+	private void strappedGear() {
+		clear();
+		run("gamemode survival @a");
+		face(0, 0);
+		run("item replace entity @a armor.head with minecraft:netherite_helmet");
+		run("item replace entity @a armor.chest with minecraft:netherite_chestplate");
+		run("item replace entity @a armor.legs with minecraft:netherite_leggings");
+		run("item replace entity @a armor.feet with minecraft:netherite_boots");
+		this.context.waitTicks(10);
+		int before = this.server.computeOnServer(s -> player(s).getArmorValue());
+		double tough = this.server.computeOnServer(s -> player(s).getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS));
+
+		for (String piece : new String[] {"ballistic_helmet", "night_vision_goggles", "gas_mask", "scramble_helmet",
+				"plate_carrier", "combat_pants", "combat_boots"}) {
+			hold("blockarms:" + piece);
+			use();
+		}
+
+		List<String> missing = this.server.computeOnServer(s -> {
+			List<String> lost = new ArrayList<>();
+			ServerPlayer player = player(s);
+			Item[] pieces = {ModItems.BALLISTIC_HELMET, ModItems.NIGHT_VISION_GOGGLES, ModItems.GAS_MASK, ModItems.SCRAMBLE_HELMET,
+					ModItems.PLATE_CARRIER, ModItems.COMBAT_PANTS, ModItems.COMBAT_BOOTS};
+			EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.HEAD, EquipmentSlot.HEAD, EquipmentSlot.HEAD,
+					EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+
+			for (int i = 0; i < pieces.length; i++) {
+				if (!Gear.has(player.getItemBySlot(slots[i]), pieces[i])) {
+					lost.add(BuiltInRegistries.ITEM.getKey(pieces[i]).getPath());
+				}
+			}
+
+			for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+				if (!BuiltInRegistries.ITEM.getKey(player.getItemBySlot(slot).getItem()).getPath().startsWith("netherite_")) {
+					lost.add("netherite in " + slot);
+				}
+			}
+
+			return lost;
+		});
+		check(missing.isEmpty(), "not worn over netherite: " + missing);
+		check(this.server.computeOnServer(s -> player(s).getArmorValue()) >= before, "strapping gear on lowered armour");
+		check(this.server.computeOnServer(s -> player(s).getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS))
+				> tough, "strapped gear added no protection");
+		check(this.server.computeOnServer(s -> !net.minecraft.world.entity.LivingEntity.PLAYER_NOT_WEARING_DISGUISE_ITEM.test(player(s))),
+				"Endermen see through a SCRAMBLE helmet strapped onto netherite");
+		// Goggles up, so the pictures are in normal light.
+		this.context.getInput().pressKey(InputConstants.KEY_N);
+		this.context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+		this.context.waitTicks(30);
+		shot("over-netherite-front");
+		this.context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+		this.context.waitTicks(10);
+		shot("over-netherite-back");
+		this.context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+
+		// H gives every piece back and leaves the netherite as it was.
+		this.context.getInput().pressKey(InputConstants.KEY_H);
+		this.context.waitTicks(10);
+		check(this.server.computeOnServer(s -> player(s).getArmorValue()) == before, "armour changed after taking the gear off");
+
+		for (Item piece : new Item[] {ModItems.BALLISTIC_HELMET, ModItems.NIGHT_VISION_GOGGLES, ModItems.GAS_MASK, ModItems.SCRAMBLE_HELMET,
+				ModItems.PLATE_CARRIER, ModItems.COMBAT_PANTS, ModItems.COMBAT_BOOTS}) {
+			check(this.server.computeOnServer(s -> player(s).getInventory().countItem(piece)) == 1,
+					"not given back: " + BuiltInRegistries.ITEM.getKey(piece).getPath());
+		}
+
+		// A military helmet that already carries goggles moves onto netherite with both.
+		run("clear @a");
+		run("item replace entity @a armor.head with blockarms:ballistic_helmet");
+		hold("blockarms:night_vision_goggles");
+		use();
+		this.server.runOnServer(s -> {
+			ServerPlayer player = player(s);
+			player.setItemSlot(EquipmentSlot.MAINHAND, player.getItemBySlot(EquipmentSlot.HEAD).copy());
+			player.setItemSlot(EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.NETHERITE_HELMET));
+		});
+		this.context.waitTicks(14);
+		use();
+		check(this.server.computeOnServer(s -> {
+			var head = player(s).getItemBySlot(EquipmentSlot.HEAD);
+			return head.getItem() == net.minecraft.world.item.Items.NETHERITE_HELMET && Gear.has(head, ModItems.BALLISTIC_HELMET)
+					&& Gear.has(head, ModItems.NIGHT_VISION_GOGGLES);
+		}), "helmet with goggles did not move onto netherite");
+		run("clear @a");
+	}
+
+	private int count(Class<? extends net.minecraft.world.entity.Entity> kind) {
+		return this.server.computeOnServer(s -> ((ServerLevel) player(s).level())
+				.getEntitiesOfClass(kind, player(s).getBoundingBox().inflate(32.0), net.minecraft.world.entity.Entity::isAlive).size());
+	}
+
+	private void explosives() {
+		// Grenade: lands among husks, hurts them, breaks nothing.
+		clear();
+		run("gamemode creative @a");
+		face(0, 25);
+		run("execute at @p run summon minecraft:husk ~-1 ~ ~6 {NoAI:1b}");
+		run("execute at @p run summon minecraft:husk ~1 ~ ~7 {NoAI:1b}");
+		var floor = this.server.computeOnServer(s -> player(s).level().getBlockState(player(s).blockPosition().offset(0, -1, 6)));
+		hold("blockarms:frag_grenade 4");
+		use();
+		check(count(com.blockarms.explosive.GrenadeEntity.class) == 1, "no grenade was thrown");
+		shot("grenade-thrown");
+		this.context.waitTicks(52);
+		shot("grenade-blast");
+		this.context.waitTicks(10);
+		check(count(com.blockarms.explosive.GrenadeEntity.class) == 0, "grenade never went off");
+		check(this.server.computeOnServer(s -> near(s).stream().allMatch(mob -> mob.getHealth() < mob.getMaxHealth())),
+				"grenade did not hurt the husks");
+		check(this.server.computeOnServer(s -> player(s).level().getBlockState(player(s).blockPosition().offset(0, -1, 6))) == floor,
+				"grenade broke the floor");
+
+		// Flashbang: dazes the mob and blinds the player looking at it.
+		clear();
+		run("gamemode survival @a");
+		run("effect give @a minecraft:resistance infinite 4 true");
+		face(0, 25);
+		run("execute at @p run summon minecraft:husk ~ ~ ~6");
+		hold("blockarms:flashbang");
+		use();
+		this.context.waitTicks(24);
+		shot("flashbang");
+		check(this.server.computeOnServer(s -> player(s).hasEffect(ModEffects.FLASHED)), "flashbang did not blind the player");
+		check(this.server.computeOnServer(s -> near(s).stream().anyMatch(mob -> mob.hasEffect(ModEffects.FLASHED) && mob.getTarget() == null)),
+				"flashbang did not daze the husk");
+		this.context.waitTicks(130);
+		check(!this.server.computeOnServer(s -> player(s).hasEffect(ModEffects.FLASHED)), "the flash never wore off");
+		run("effect clear @a");
+
+		// Landmine: safe for whoever laid it, deadly for a husk.
+		clear();
+		run("gamemode survival @a");
+		face(0, 55);
+		hold("blockarms:landmine 2");
+		use();
+		check(count(com.blockarms.explosive.LandmineEntity.class) == 1, "no landmine was laid");
+		this.context.waitTicks(40);
+		shot("landmine");
+		float health = this.server.computeOnServer(s -> player(s).getHealth());
+		this.server.runOnServer(s -> {
+			ServerPlayer player = player(s);
+			var mine = ((ServerLevel) player.level()).getEntitiesOfClass(com.blockarms.explosive.LandmineEntity.class,
+					player.getBoundingBox().inflate(16.0)).get(0);
+			player.teleportTo(mine.getX(), mine.getY(), mine.getZ());
+		});
+		this.context.waitTicks(20);
+		check(count(com.blockarms.explosive.LandmineEntity.class) == 1, "landmine went off under its owner");
+		check(this.server.computeOnServer(s -> player(s).getHealth()) == health, "owner was hurt by their own mine");
+
+		// Step back, take it back, lay another and walk a husk onto it.
+		this.server.runOnServer(s -> {
+			ServerPlayer player = player(s);
+			var mine = ((ServerLevel) player.level()).getEntitiesOfClass(com.blockarms.explosive.LandmineEntity.class,
+					player.getBoundingBox().inflate(16.0)).get(0);
+			player.setItemSlot(EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+			player.setShiftKeyDown(true);
+			mine.interact(player, net.minecraft.world.InteractionHand.MAIN_HAND, mine.position());
+			player.setShiftKeyDown(false);
+		});
+		this.context.waitTicks(5);
+		check(count(com.blockarms.explosive.LandmineEntity.class) == 0, "landmine could not be taken back");
+		run("execute at @p run tp @a ~ ~ ~-3");
+		face(0, 30);
+		hold("blockarms:landmine");
+		use();
+		this.context.waitTicks(45);
+		check(count(com.blockarms.explosive.LandmineEntity.class) == 1, "second landmine was not laid");
+		this.server.runOnServer(s -> {
+			ServerPlayer player = player(s);
+			var mine = ((ServerLevel) player.level()).getEntitiesOfClass(com.blockarms.explosive.LandmineEntity.class,
+					player.getBoundingBox().inflate(16.0)).get(0);
+			var husk = net.minecraft.world.entity.EntityType.HUSK.create((ServerLevel) player.level(),
+					net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+			husk.setNoAi(true);
+			husk.snapTo(mine.getX(), mine.getY(), mine.getZ(), 0, 0);
+			player.level().addFreshEntity(husk);
+		});
+		this.context.waitTicks(3);
+		shot("landmine-blast");
+		check(count(com.blockarms.explosive.LandmineEntity.class) == 0, "landmine did not go off under a husk");
+		check(this.server.computeOnServer(s -> near(s).stream().allMatch(mob -> mob.getHealth() < mob.getMaxHealth())), "landmine did no harm");
+		run("gamemode creative @a");
+		run("kill @e[type=!minecraft:player]");
 	}
 
 	private static int loose(MinecraftServer s, Item item) {

@@ -8,6 +8,7 @@ import java.util.Map;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import com.blockarms.ModItems;
+import com.blockarms.client.ScrambleHelmetRenderer;
 import com.blockarms.client.gun.Draw;
 import com.blockarms.client.gun.GunShapes;
 import com.blockarms.gear.Gear;
@@ -33,8 +34,16 @@ final class GearModels {
 		}
 
 		void draw(PoseStack poseStack, SubmitNodeCollector collector, int light, ModelPart part) {
+			draw(poseStack, collector, light, part, 1.0F, 1.0F, 1.0F, 0.0F);
+		}
+
+		/** Stretched about a point {@code centreY} pixels below the pivot, to sit over bulkier armour. */
+		void draw(PoseStack poseStack, SubmitNodeCollector collector, int light, ModelPart part, float x, float y, float z, float centreY) {
 			poseStack.pushPose();
 			part.translateAndRotate(poseStack);
+			poseStack.translate(0.0F, centreY / 16, 0.0F);
+			poseStack.scale(x, y, z);
+			poseStack.translate(0.0F, -centreY / 16, 0.0F);
 			this.materials.forEach((material, boxes) -> Draw.boxes(poseStack, collector, light, material, boxes));
 			poseStack.popPose();
 		}
@@ -161,22 +170,34 @@ final class GearModels {
 		return s;
 	}
 
-	/** Draws one piece of gear on the model, if it is one of ours. */
-	static void draw(Item piece, ItemStack host, HumanoidModel<?> model, PoseStack poseStack, SubmitNodeCollector collector, int light) {
+	/**
+	 * Draws one piece of gear on the model, if it is one of ours. {@code over} means it is strapped on top of
+	 * armour that is not one of these shapes, so it has to be a size up or it would be hidden inside.
+	 */
+	static void draw(Item piece, ItemStack host, HumanoidModel<?> model, PoseStack poseStack, SubmitNodeCollector collector, int light,
+			boolean over) {
+		// Helmets, goggles and masks sit around the middle of the head.
+		float head = over ? 1.15F : 1.0F;
+
 		if (piece == ModItems.PLATE_CARRIER) {
-			VEST.draw(poseStack, collector, light, model.body);
+			VEST.draw(poseStack, collector, light, model.body, over ? 1.16F : 1.0F, 1.0F, over ? 1.16F : 1.0F, 6.0F);
 		} else if (piece == ModItems.BALLISTIC_HELMET) {
-			HELMET.draw(poseStack, collector, light, model.head);
+			HELMET.draw(poseStack, collector, light, model.head, head, head, head, -4.0F);
+		} else if (piece == ModItems.SCRAMBLE_HELMET) {
+			ScrambleHelmetRenderer.draw(poseStack, collector, light, model.head, over ? 1.18F : 1.0F);
 		} else if (piece == ModItems.NIGHT_VISION_GOGGLES) {
-			(host.getOrDefault(Gear.GOGGLES_OFF, false) ? GOGGLES_UP : GOGGLES_DOWN).draw(poseStack, collector, light, model.head);
+			(host.getOrDefault(Gear.GOGGLES_OFF, false) ? GOGGLES_UP : GOGGLES_DOWN)
+					.draw(poseStack, collector, light, model.head, head, head, head, -4.0F);
 		} else if (piece == ModItems.GAS_MASK) {
-			GAS_MASK.draw(poseStack, collector, light, model.head);
+			GAS_MASK.draw(poseStack, collector, light, model.head, head, head, head, -4.0F);
 		} else if (piece == ModItems.COMBAT_PANTS) {
-			RIGHT_LEG.draw(poseStack, collector, light, model.rightLeg);
-			LEFT_LEG.draw(poseStack, collector, light, model.leftLeg);
+			float wide = over ? 1.25F : 1.0F;
+			RIGHT_LEG.draw(poseStack, collector, light, model.rightLeg, wide, 1.0F, wide, 0.0F);
+			LEFT_LEG.draw(poseStack, collector, light, model.leftLeg, wide, 1.0F, wide, 0.0F);
 		} else if (piece == ModItems.COMBAT_BOOTS) {
-			BOOT.draw(poseStack, collector, light, model.rightLeg);
-			BOOT.draw(poseStack, collector, light, model.leftLeg);
+			float wide = over ? 1.4F : 1.0F;
+			BOOT.draw(poseStack, collector, light, model.rightLeg, wide, 1.04F, wide, 0.0F);
+			BOOT.draw(poseStack, collector, light, model.leftLeg, wide, 1.04F, wide, 0.0F);
 		}
 	}
 

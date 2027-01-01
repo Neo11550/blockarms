@@ -33,7 +33,7 @@ class EnderCensorLayer<S extends EntityRenderState, M extends EntityModel<S>> ex
 	public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, S state, float yaw, float pitch) {
 		var player = Minecraft.getInstance().player;
 
-		if (player == null || player.getItemBySlot(EquipmentSlot.HEAD).getItem() != ModItems.SCRAMBLE_HELMET) {
+		if (player == null || !com.blockarms.gear.Gear.has(player.getItemBySlot(EquipmentSlot.HEAD), ModItems.SCRAMBLE_HELMET)) {
 			return;
 		}
 

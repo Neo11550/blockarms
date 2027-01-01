@@ -38,7 +38,7 @@ class GunAttackGoal extends Goal {
 	public boolean canUse() {
 		LivingEntity target = this.mob.getTarget();
 		return target != null && target.isAlive() && this.mob.getMainHandItem().getItem() instanceof GunItem
-				&& !this.mob.hasEffect(ModEffects.KNOCKED_OUT) && !this.gunner.holdFire();
+				&& !this.mob.hasEffect(ModEffects.KNOCKED_OUT) && !this.gunner.holdFire() && !this.mob.hasEffect(ModEffects.FLASHED);
 	}
 
 	@Override

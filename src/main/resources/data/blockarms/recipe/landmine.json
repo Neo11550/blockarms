@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "R": "minecraft:redstone",
+  "U": "minecraft:gunpowder"
+ },
+ "pattern": [
+  " R ",
+  "IUI",
+  "III"
+ ],
+ "result": {
+  "id": "blockarms:landmine",
+  "count": 2
+ }
+}

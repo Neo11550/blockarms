@@ -37,6 +37,31 @@ public final class ModEffects {
 	public static final Holder<MobEffect> BLEEDING = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
 			BlockArms.id("bleeding"), new Bleeding());
 
+	/** Dazzled by a flashbang: a player sees white, a mob loses track of what it was doing. */
+	public static final Holder<MobEffect> FLASHED = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
+			BlockArms.id("flashed"), new Flashed());
+
+	private static class Flashed extends MobEffect {
+		Flashed() {
+			super(MobEffectCategory.HARMFUL, 0xFFFFFF);
+		}
+
+		@Override
+		public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+			return true;
+		}
+
+		@Override
+		public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
+			if (entity instanceof Mob mob) {
+				mob.setTarget(null);
+				mob.getNavigation().stop();
+			}
+
+			return true;
+		}
+	}
+
 	private static class Bleeding extends MobEffect {
 		Bleeding() {
 			super(MobEffectCategory.HARMFUL, 0x8A0303);

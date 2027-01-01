@@ -20,6 +20,7 @@ KEY = {
     "F": ("minecraft:golden_apple", "golden apple"), "1": ("minecraft:netherite_ingot", "netherite ingot"),
     "2": ("minecraft:nether_star", "nether star"), "3": ("minecraft:gold_block", "gold block"),
     "4": ("minecraft:iron_helmet", "iron helmet"), "5": ("minecraft:slime_ball", "slime ball"),
+    "g": ("minecraft:glowstone_dust", "glowstone dust"),
     "P": ("blockarms:gun_parts", "Gun Parts"), "6": ("blockarms:bandage", "Bandage"),
     "7": ("blockarms:mission_flare", "Mission Flare"),
 }
@@ -68,6 +69,10 @@ RECIPES = {
     "heavy_rounds": ("Heavy Rounds", [" I ", "CUC", "CUC"], 8),
     "shotgun_shells": ("Shotgun Shells", ["H", "U", "C"], 8),
     "cannonball": ("Cannonball", ["II", "IU"], 4),
+    # Things that go bang.
+    "frag_grenade": ("Frag Grenade", [" N ", "IUI", " I "], 2),
+    "flashbang": ("Flashbang", [" N ", "IgI", " I "], 2),
+    "landmine": ("Landmine", [" R ", "IUI", "III"], 2),
     # Turrets and gadgets.
     "sentry_turret": ("Sentry Turret", [" P ", "IRI", "I I"], 1),
     "gatling_turret": ("Gatling Turret", ["PPP", "IRI", "I I"], 1),
