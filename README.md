@@ -17,7 +17,7 @@ The jar is built and tested automatically by GitHub Actions. Download it from th
 | R | Reload (an empty gun also reloads when you shoot) |
 | Y | Open the radio |
 | N | Flip night vision goggles up or down |
-| H | Take off the vest, goggles and gas mask you strapped on |
+| H | Take off all the military gear you strapped on |
 
 All keys can be changed in Options > Controls.
 
@@ -57,11 +57,21 @@ and it breaks at most 5 blocks. Obsidian and bedrock survive.
 Holds up to 8 stacks of any mix of ammo. Right-click to open it. Guns reload straight from it.
 
 ## Gear
+**All of the mod's military gear can be worn on top of other armour**, netherite included: wear your armour first, then hold the gear and right-click. This goes for the Ballistic Helmet, Night Vision Goggles, Gas Mask, SCRAMBLE helmet, Plate Carrier Vest, Combat Pants and Combat Boots. If you are already wearing the gear and want armour under it, put the armour on, then right-click with the gear again.
+
 - **Plate Carrier Vest**: right-click while wearing a chestplate. It straps on over it (+5 armour, +2 toughness).
 - **Night Vision Goggles** and **Gas Mask**: strap onto whatever helmet you wear.
 - **Ballistic Helmet, Combat Pants, Combat Boots**: worn as normal armour.
 - **Bandage** stops bleeding. **First Aid Kit** also fixes wounded limbs and heals. Hold right-click to use.
 - If a chestplate or helmet breaks, whatever is strapped to it is lost with it.
+
+## Grenades and landmines
+
+- **Frag Grenade**: right-click to throw. It bounces, and explodes after 3 seconds. It can hurt you too.
+- **Flashbang**: explodes after 1.5 seconds. Mobs nearby freeze for 6 seconds and players see white. Looking away shortens it, and walls block it. The Warlord is immune.
+- **Landmine**: right-click the ground. It arms after 2 seconds and goes off under anyone but you and bodyguards (that includes friends and animals). Shooting it also sets it off. Sneak + right-click to take it back.
+
+None of them break blocks. Their recipes are in the table below.
 
 ## Ballistic Barrier
 Right-click to stand a 3 wide, 2.5 tall steel wall in front of you. The item is used up.
