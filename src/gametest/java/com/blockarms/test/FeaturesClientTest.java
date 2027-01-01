@@ -979,6 +979,36 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		shot("landmine-blast");
 		check(count(com.blockarms.explosive.LandmineEntity.class) == 0, "landmine did not go off under a husk");
 		check(this.server.computeOnServer(s -> near(s).stream().allMatch(mob -> mob.getHealth() < mob.getMaxHealth())), "landmine did no harm");
+		// Outdoors: click on grass and on snow, then let a husk walk onto the mine by itself.
+		for (String cover : new String[] {"short_grass", "snow"}) {
+			clear();
+			run("gamemode survival @a");
+			run("effect give @a minecraft:resistance infinite 4 true");
+			face(0, 30);
+
+			if (cover.equals("short_grass")) {
+				run("execute at @p run fill ~-1 ~-1 ~1 ~1 ~-1 ~4 minecraft:grass_block");
+			}
+
+			run("execute at @p run fill ~-1 ~ ~2 ~1 ~ ~3 minecraft:" + cover);
+			hold("blockarms:landmine");
+			use();
+			this.context.waitTicks(45);
+			check(count(com.blockarms.explosive.LandmineEntity.class) == 1, "no landmine on " + cover);
+			check(this.server.computeOnServer(s -> {
+				var mines = ((ServerLevel) player(s).level()).getEntitiesOfClass(com.blockarms.explosive.LandmineEntity.class,
+						player(s).getBoundingBox().inflate(16.0));
+				return !mines.isEmpty() && mines.get(0).armed() && Math.abs(mines.get(0).getY() - player(s).getY()) < 0.01;
+			}), "landmine on " + cover + " is not armed on the ground");
+			shot("landmine-" + cover);
+			// Straight behind the mine, so that the way to the player is over it.
+			run("execute at @e[type=blockarms:landmine] run summon minecraft:husk ~ ~ ~4");
+			this.context.waitTicks(100);
+			check(count(com.blockarms.explosive.LandmineEntity.class) == 0, "a walking husk did not set off the landmine on " + cover);
+			run("execute at @p run fill ~-1 ~ ~-1 ~1 ~ ~6 minecraft:air");
+		}
+
+		run("effect clear @a");
 		run("gamemode creative @a");
 		run("kill @e[type=!minecraft:player]");
 	}
