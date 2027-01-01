@@ -75,7 +75,7 @@ RECIPES = {
     "cannon": ("Cannon", ["BBB", " P ", "W W"], 1),
     "bullet_holder": ("Bullet Holder", ["LTL", "LPL", "LLL"], 1),
     "wall_deployer": ("Ballistic Barrier", ["III", "BPB"], 2),
-    "walkie_talkie": ("Walkie-Talkie", [" C ", "IRI", " I "], 2),
+    "walkie_talkie": ("Walkie-Talkie", [" C ", "IRI", " I "], 1),
     "practice_target": ("Practice Target", [" W ", "WRW", " S "], 1),
     "mission_flare": ("Mission Flare", ["H", "U", "S"], 1),
     "warlord_flare": ("Warlord's Black Flare", ["D D", " 7 ", "3 3"], 1),

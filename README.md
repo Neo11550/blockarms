@@ -169,7 +169,7 @@ Each row of the crafting grid is shown left to right, one line per row; · is an
 | Cannon | iron block \| iron block \| iron block<br>· \| Gun Parts \| ·<br>any planks \| · \| any planks |
 | Bullet Holder | leather \| string \| leather<br>leather \| Gun Parts \| leather<br>leather \| leather \| leather |
 | Ballistic Barrier x2 | iron ingot \| iron ingot \| iron ingot<br>iron block \| Gun Parts \| iron block |
-| Walkie-Talkie x2 | · \| copper ingot \| ·<br>iron ingot \| redstone \| iron ingot<br>· \| iron ingot \| · |
+| Walkie-Talkie | · \| copper ingot \| ·<br>iron ingot \| redstone \| iron ingot<br>· \| iron ingot \| · |
 | Practice Target | · \| any planks \| ·<br>any planks \| redstone \| any planks<br>· \| stick \| · |
 | Mission Flare | paper<br>gunpowder<br>stick |
 | Warlord's Black Flare | diamond \| · \| diamond<br>· \| Mission Flare \| ·<br>gold block \| · \| gold block |

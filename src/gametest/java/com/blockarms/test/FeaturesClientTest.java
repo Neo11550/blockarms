@@ -768,6 +768,13 @@ public class FeaturesClientTest implements FabricClientGameTest {
 							.map(holder -> holder.id().identifier().toString())
 							.toList();
 
+					// A result bigger than one stack cannot be crafted at all.
+					var result = json.getAsJsonObject("result");
+
+					if (result.get("count").getAsInt() > new net.minecraft.world.item.ItemStack(item).getMaxStackSize()) {
+						bad.add(name + " makes more than fits in a stack");
+					}
+
 					if (!made.equals(List.of("blockarms:" + name))) {
 						bad.add(name + " grid makes " + made);
 					}
