@@ -1,0 +1,197 @@
+Compiled from "VillagerRenderer.java"
+public class net.minecraft.client.renderer.entity.VillagerRenderer extends net.minecraft.client.renderer.entity.AgeableMobRenderer<net.minecraft.world.entity.npc.villager.Villager, net.minecraft.client.renderer.entity.state.VillagerRenderState, net.minecraft.client.model.npc.VillagerModel> {
+  private static final net.minecraft.resources.Identifier VILLAGER_BASE_LOCATION;
+
+  private static final net.minecraft.resources.Identifier VILLAGER_BABY_LOCATION;
+
+  public static final net.minecraft.client.renderer.entity.layers.CustomHeadLayer$Transforms CUSTOM_HEAD_TRANSFORMS;
+
+  public net.minecraft.client.renderer.entity.VillagerRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: new           #1                  // class net/minecraft/client/model/npc/VillagerModel
+         5: dup
+         6: aload_1
+         7: getstatic     #3                  // Field net/minecraft/client/model/geom/ModelLayers.VILLAGER:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        10: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        13: invokespecial #15                 // Method net/minecraft/client/model/npc/VillagerModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        16: new           #19                 // class net/minecraft/client/model/npc/BabyVillagerModel
+        19: dup
+        20: aload_1
+        21: getstatic     #21                 // Field net/minecraft/client/model/geom/ModelLayers.VILLAGER_BABY:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        24: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        27: invokespecial #24                 // Method net/minecraft/client/model/npc/BabyVillagerModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        30: ldc           #25                 // float 0.5f
+        32: invokespecial #26                 // Method net/minecraft/client/renderer/entity/AgeableMobRenderer."<init>":(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;F)V
+        35: aload_0
+        36: new           #31                 // class net/minecraft/client/renderer/entity/layers/CustomHeadLayer
+        39: dup
+        40: aload_0
+        41: aload_1
+        42: invokevirtual #33                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getModelSet:()Lnet/minecraft/client/model/geom/EntityModelSet;
+        45: aload_1
+        46: invokevirtual #37                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getPlayerSkinRenderCache:()Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+        49: getstatic     #41                 // Field CUSTOM_HEAD_TRANSFORMS:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+        52: invokespecial #47                 // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/model/geom/EntityModelSet;Lnet/minecraft/client/renderer/PlayerSkinRenderCache;Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;)V
+        55: invokevirtual #50                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+        58: pop
+        59: aload_0
+        60: new           #54                 // class net/minecraft/client/renderer/entity/layers/VillagerProfessionLayer
+        63: dup
+        64: aload_0
+        65: aload_1
+        66: invokevirtual #56                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getResourceManager:()Lnet/minecraft/server/packs/resources/ResourceManager;
+        69: ldc           #60                 // String villager
+        71: new           #1                  // class net/minecraft/client/model/npc/VillagerModel
+        74: dup
+        75: aload_1
+        76: getstatic     #62                 // Field net/minecraft/client/model/geom/ModelLayers.VILLAGER_NO_HAT:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        79: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        82: invokespecial #15                 // Method net/minecraft/client/model/npc/VillagerModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        85: new           #19                 // class net/minecraft/client/model/npc/BabyVillagerModel
+        88: dup
+        89: aload_1
+        90: getstatic     #65                 // Field net/minecraft/client/model/geom/ModelLayers.VILLAGER_BABY_NO_HAT:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        93: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        96: invokespecial #24                 // Method net/minecraft/client/model/npc/BabyVillagerModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        99: invokespecial #68                 // Method net/minecraft/client/renderer/entity/layers/VillagerProfessionLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/server/packs/resources/ResourceManager;Ljava/lang/String;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+       102: invokevirtual #50                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+       105: pop
+       106: aload_0
+       107: new           #71                 // class net/minecraft/client/renderer/entity/layers/CrossedArmsItemLayer
+       110: dup
+       111: aload_0
+       112: invokespecial #73                 // Method net/minecraft/client/renderer/entity/layers/CrossedArmsItemLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+       115: invokevirtual #50                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+       118: pop
+       119: return
+
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.VillagerRenderState);
+    Code:
+         0: aload_1
+         1: getfield      #76                 // Field net/minecraft/client/renderer/entity/state/VillagerRenderState.isBaby:Z
+         4: ifeq          13
+         7: getstatic     #82                 // Field VILLAGER_BABY_LOCATION:Lnet/minecraft/resources/Identifier;
+        10: goto          16
+        13: getstatic     #86                 // Field VILLAGER_BASE_LOCATION:Lnet/minecraft/resources/Identifier;
+        16: areturn
+
+  protected float getShadowRadius(net.minecraft.client.renderer.entity.state.VillagerRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #89                 // Method net/minecraft/client/renderer/entity/AgeableMobRenderer.getShadowRadius:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)F
+         5: fstore_2
+         6: aload_1
+         7: getfield      #76                 // Field net/minecraft/client/renderer/entity/state/VillagerRenderState.isBaby:Z
+        10: ifeq          18
+        13: fload_2
+        14: ldc           #25                 // float 0.5f
+        16: fmul
+        17: freturn
+        18: fload_2
+        19: freturn
+
+  public net.minecraft.client.renderer.entity.state.VillagerRenderState createRenderState();
+    Code:
+         0: new           #77                 // class net/minecraft/client/renderer/entity/state/VillagerRenderState
+         3: dup
+         4: invokespecial #93                 // Method net/minecraft/client/renderer/entity/state/VillagerRenderState."<init>":()V
+         7: areturn
+
+  public void extractRenderState(net.minecraft.world.entity.npc.villager.Villager, net.minecraft.client.renderer.entity.state.VillagerRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: fload_3
+         4: invokespecial #96                 // Method net/minecraft/client/renderer/entity/AgeableMobRenderer.extractRenderState:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V
+         7: aload_1
+         8: aload_2
+         9: aload_0
+        10: getfield      #100                // Field itemModelResolver:Lnet/minecraft/client/renderer/item/ItemModelResolver;
+        13: invokestatic  #104                // Method net/minecraft/client/renderer/entity/state/HoldingEntityRenderState.extractHoldingEntityRenderState:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/HoldingEntityRenderState;Lnet/minecraft/client/renderer/item/ItemModelResolver;)V
+        16: aload_2
+        17: aload_1
+        18: invokevirtual #110                // Method net/minecraft/world/entity/npc/villager/Villager.getUnhappyCounter:()I
+        21: ifle          28
+        24: iconst_1
+        25: goto          29
+        28: iconst_0
+        29: putfield      #116                // Field net/minecraft/client/renderer/entity/state/VillagerRenderState.isUnhappy:Z
+        32: aload_2
+        33: aload_1
+        34: invokevirtual #119                // Method net/minecraft/world/entity/npc/villager/Villager.getVillagerData:()Lnet/minecraft/world/entity/npc/villager/VillagerData;
+        37: putfield      #123                // Field net/minecraft/client/renderer/entity/state/VillagerRenderState.villagerData:Lnet/minecraft/world/entity/npc/villager/VillagerData;
+        40: return
+
+  protected float getShadowRadius(net.minecraft.client.renderer.entity.state.LivingEntityRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #77                 // class net/minecraft/client/renderer/entity/state/VillagerRenderState
+         5: invokevirtual #127                // Method getShadowRadius:(Lnet/minecraft/client/renderer/entity/state/VillagerRenderState;)F
+         8: freturn
+
+  public void extractRenderState(net.minecraft.world.entity.LivingEntity, net.minecraft.client.renderer.entity.state.LivingEntityRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #111                // class net/minecraft/world/entity/npc/villager/Villager
+         5: aload_2
+         6: checkcast     #77                 // class net/minecraft/client/renderer/entity/state/VillagerRenderState
+         9: fload_3
+        10: invokevirtual #130                // Method extractRenderState:(Lnet/minecraft/world/entity/npc/villager/Villager;Lnet/minecraft/client/renderer/entity/state/VillagerRenderState;F)V
+        13: return
+
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.LivingEntityRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #77                 // class net/minecraft/client/renderer/entity/state/VillagerRenderState
+         5: invokevirtual #133                // Method getTextureLocation:(Lnet/minecraft/client/renderer/entity/state/VillagerRenderState;)Lnet/minecraft/resources/Identifier;
+         8: areturn
+
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #111                // class net/minecraft/world/entity/npc/villager/Villager
+         5: aload_2
+         6: checkcast     #77                 // class net/minecraft/client/renderer/entity/state/VillagerRenderState
+         9: fload_3
+        10: invokevirtual #130                // Method extractRenderState:(Lnet/minecraft/world/entity/npc/villager/Villager;Lnet/minecraft/client/renderer/entity/state/VillagerRenderState;F)V
+        13: return
+
+  public net.minecraft.client.renderer.entity.state.EntityRenderState createRenderState();
+    Code:
+         0: aload_0
+         1: invokevirtual #137                // Method createRenderState:()Lnet/minecraft/client/renderer/entity/state/VillagerRenderState;
+         4: areturn
+
+  protected float getShadowRadius(net.minecraft.client.renderer.entity.state.EntityRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #77                 // class net/minecraft/client/renderer/entity/state/VillagerRenderState
+         5: invokevirtual #127                // Method getShadowRadius:(Lnet/minecraft/client/renderer/entity/state/VillagerRenderState;)F
+         8: freturn
+
+  static {};
+    Code:
+         0: ldc           #141                // String textures/entity/villager/villager.png
+         2: invokestatic  #143                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         5: putstatic     #86                 // Field VILLAGER_BASE_LOCATION:Lnet/minecraft/resources/Identifier;
+         8: ldc           #149                // String textures/entity/villager/villager_baby.png
+        10: invokestatic  #143                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        13: putstatic     #82                 // Field VILLAGER_BABY_LOCATION:Lnet/minecraft/resources/Identifier;
+        16: new           #151                // class net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms
+        19: dup
+        20: ldc           #153                // float -0.1171875f
+        22: ldc           #154                // float -0.07421875f
+        24: fconst_1
+        25: invokespecial #155                // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms."<init>":(FFF)V
+        28: putstatic     #41                 // Field CUSTOM_HEAD_TRANSFORMS:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+        31: return
+}
