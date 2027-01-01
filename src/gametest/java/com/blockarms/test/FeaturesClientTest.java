@@ -974,16 +974,7 @@ public class FeaturesClientTest implements FabricClientGameTest {
 		use();
 		this.context.waitTicks(45);
 		check(count(com.blockarms.explosive.LandmineEntity.class) == 1, "second landmine was not laid");
-		this.server.runOnServer(s -> {
-			ServerPlayer player = player(s);
-			var mine = ((ServerLevel) player.level()).getEntitiesOfClass(com.blockarms.explosive.LandmineEntity.class,
-					player.getBoundingBox().inflate(16.0)).get(0);
-			var husk = net.minecraft.world.entity.EntityType.HUSK.create((ServerLevel) player.level(),
-					net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-			husk.setNoAi(true);
-			husk.snapTo(mine.getX(), mine.getY(), mine.getZ(), 0, 0);
-			player.level().addFreshEntity(husk);
-		});
+		run("execute at @e[type=blockarms:landmine] run summon minecraft:husk ~ ~ ~ {NoAI:1b}");
 		this.context.waitTicks(3);
 		shot("landmine-blast");
 		check(count(com.blockarms.explosive.LandmineEntity.class) == 0, "landmine did not go off under a husk");
